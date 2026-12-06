@@ -164,6 +164,13 @@ export default async function LocaleLayout({
             </main>
           </TagManagerProvider>
         </NextIntlClientProvider>
+
+        {/* Loona: atribución de clics de anuncios (Google/Meta) */}
+        <script
+          async
+          src="https://loona.com.ar/ads.js"
+          data-key="lna_pk_vnswm4f2fre3xyo37eschvhf"
+        />
       </body>
     </html>
   )
