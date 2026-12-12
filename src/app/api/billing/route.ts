@@ -5,7 +5,7 @@ import { BillingTemplate } from "@/components/billing-email-template"
 
 export async function POST(req: Request) {
   if (req.method !== "POST") {
-    return NextResponse.json({ message: "Method not allowed", status: 405 })
+    return NextResponse.json({ message: "Method not allowed", status: 405 }, { status: 405 })
   }
 
   try {
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
       return NextResponse.json({
         message: "No data provided",
         status: 400,
-      })
+      }, { status: 400 })
     }
 
     const {
@@ -40,7 +40,7 @@ export async function POST(req: Request) {
       return NextResponse.json({
         message: "Por favor, complete todos los campos",
         status: 400,
-      })
+      }, { status: 400 })
     }
 
     const { data: emailData, error } = await resend.emails.send({
@@ -70,7 +70,7 @@ export async function POST(req: Request) {
       return NextResponse.json({
         message: "Error al enviar el email",
         status: 500,
-      })
+      }, { status: 500 })
     }
 
     console.log(emailData)
@@ -78,12 +78,12 @@ export async function POST(req: Request) {
     return NextResponse.json({
       message: "El mensaje ha sido enviado correctamente.",
       status: 200,
-    })
+    }, { status: 200 })
   } catch (error) {
     console.log(error)
     return NextResponse.json({
       message: "Error al enviar el email, por favor intente nuevamente",
       status: 500,
-    })
+    }, { status: 500 })
   }
 }

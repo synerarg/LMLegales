@@ -9,13 +9,11 @@ import { BrandFormSchema } from "@/lib/validations/Forms"
 import { ZodError } from "zod"
 import { toast } from "react-toastify"
 import { useTranslations } from "next-intl"
+import { calculateBasePrice, calculateBrandPrice } from "@/lib/pricing"
 
 type BrandFormProps = {
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>
 }
-
-// Base price charged per each selected Nice class
-const PRICE_PER_CLASS = 300000
 
 const BrandForm = ({ setIsOpen }: BrandFormProps) => {
   // Each number of the grid is a class number (1 to 45), not an amount.
@@ -29,11 +27,11 @@ const BrandForm = ({ setIsOpen }: BrandFormProps) => {
   })
 
   const numberOfClasses = selectedClasses.length
-  const basePrice = numberOfClasses * PRICE_PER_CLASS
+  const basePrice = calculateBasePrice(numberOfClasses)
 
-  // Precio base: PRICE_PER_CLASS por clase seleccionada + IVA (21%)
+  // Precio por clase seleccionada + IVA (misma formula que usa el servidor al cobrar).
   // El informe de viabilidad es gratis, solo se cobra la solicitud de marca
-  const price = basePrice > 0 ? basePrice + basePrice * 0.21 : 0
+  const price = calculateBrandPrice(numberOfClasses)
 
   const handleNextStep = (e: React.FormEvent) => {
     e.preventDefault()
