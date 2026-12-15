@@ -22,7 +22,7 @@ const Newsletter = ({ label, accept, submit }: Props) => {
   const [isChecked, setIsChecked] = useState(false)
 
   const FormAction = async (formData: FormData) => {
-    const email = formData.get("email")
+    const email = formData.get("newsletterEmail")
 
     const values = {
       email: email as string,
@@ -58,8 +58,10 @@ const Newsletter = ({ label, accept, submit }: Props) => {
       <div className="w-full flex flex-col gap-2">
         <h3>{label}</h3>
         <input
-          name="email"
+          // No se llama "email" a proposito: forms-capture.js de Loona mandaria la suscripcion al CRM como contacto.
+          name="newsletterEmail"
           type="text"
+          autoComplete="email"
           className="bg-transparent border-b border-border-control-on-dark text-fg-on-dark text-sm p-1 focus-visible:border-focus-ring-on-dark"
         />
       </div>

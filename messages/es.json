@@ -84,6 +84,7 @@
     "title": "Trabajamos para darle una respuesta pronto.",
     "name": "Nombre completo*",
     "email": "Correo electrónico*",
+    "phone": "Teléfono",
     "subject": "Asunto",
     "message": "Mensaje*",
     "btn": "Enviar",
