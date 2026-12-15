@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
@@ -93,6 +93,7 @@ const AvailabilityForm = ({ locale }: { locale: string }) => {
   const [error, setError] = useState<string | null>(null)
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle")
   const [honeypot, setHoneypot] = useState("")
+  const crmFormRef = useRef<HTMLFormElement>(null)
 
   const step = STEPS[stepIndex]
   const isLast = stepIndex === STEPS.length - 1
@@ -169,6 +170,11 @@ const AvailabilityForm = ({ locale }: { locale: string }) => {
           }),
         })
         if (!res.ok) throw new Error(`status ${res.status}`)
+        // Aviso al CRM, antes de que la pantalla final desmonte el formulario oculto. Es solo el evento
+        // que escucha el script de Loona: no envia ni navega a ningun lado.
+        crmFormRef.current?.dispatchEvent(
+          new Event("submit", { bubbles: true, cancelable: true })
+        )
         setStatus("done")
         window.scrollTo({ top: 0 })
       } catch (err) {
@@ -292,6 +298,28 @@ const AvailabilityForm = ({ locale }: { locale: string }) => {
         </div>
       </motion.div>
     )
+  }
+
+  // Texto de la opcion elegida, tal como la vio la persona.
+  const optionLabel = (id: ChoiceStep["id"], option: string) => {
+    const { options } = STEPS.find((s) => s.id === id) as ChoiceStep
+    const letter = LETTERS[options.indexOf(option)]
+    return letter ? t(`${id}.${letter.toLowerCase()}`) : ""
+  }
+
+  // Respuestas para el CRM. Loona solo lee los `name` que esten mapeados en la conexion.
+  const crmFields = {
+    name: values.name.trim(),
+    email: values.email.trim(),
+    phone: `${values.phoneCode} ${values.phone.trim()}`,
+    brand: values.brand.trim(),
+    offer: optionLabel("offer", values.offer),
+    description: values.description.trim(),
+    stage: optionLabel("stage", values.stage),
+    holder: optionLabel("holder", values.holder),
+    countries: values.countries
+      .map((c) => optionLabel("countries", c))
+      .join(", "),
   }
 
   const title = t(`${step.id}.title`)
@@ -571,6 +599,14 @@ const AvailabilityForm = ({ locale }: { locale: string }) => {
           aria-hidden="true"
           className="absolute -left-[9999px] w-px h-px opacity-0"
         />
+
+        {/* Loona (CRM) lee los campos de un <form> al enviarse, y aca se muestra una pregunta por vez.
+            Este formulario oculto junta todas las respuestas (ver submit). */}
+        <form ref={crmFormRef} hidden>
+          {Object.entries(crmFields).map(([name, value]) => (
+            <textarea key={name} name={name} value={value} readOnly />
+          ))}
+        </form>
       </div>
 
     </div>
