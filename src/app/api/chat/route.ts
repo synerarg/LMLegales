@@ -4,8 +4,31 @@ import { responses } from "@/lib/chat/responses"
 // Se utiliza el modelo openai
 import { openai } from "@ai-sdk/openai"
 
+// Limites para que un cliente no pueda mandar conversaciones enormes (cada request cuesta tokens).
+const MAX_MESSAGES = 30
+const MAX_CHARS = 4000
+
+const textLength = (m: UIMessage) =>
+  (m.parts ?? []).reduce(
+    (n, p) => n + (p.type === "text" ? p.text.length : 0),
+    0
+  )
+
 export async function POST(request: Request) {
-  const { messages }: { messages: Array<UIMessage> } = await request.json()
+  let messages: Array<UIMessage>
+  try {
+    ;({ messages } = await request.json())
+  } catch {
+    return Response.json({ error: "Invalid JSON" }, { status: 400 })
+  }
+  if (!Array.isArray(messages) || messages.length === 0) {
+    return Response.json({ error: "Missing messages" }, { status: 400 })
+  }
+  // Solo se mandan al modelo los ultimos mensajes, y ninguno puede ser gigante.
+  messages = messages.slice(-MAX_MESSAGES)
+  if (messages.some((m) => textLength(m) > MAX_CHARS)) {
+    return Response.json({ error: "Message too long" }, { status: 413 })
+  }
 
   const result = streamText({
     model: openai("gpt-4o-mini"),

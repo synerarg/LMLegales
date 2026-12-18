@@ -1,4 +1,3 @@
-import FAQ from "../faq/FAQ"
 import FinalCTA from "../landing/FinalCTA"
 import { buttonVariants } from "@/components/ui/button"
 import { useTranslations } from "next-intl"

@@ -21,7 +21,7 @@ const CtaButton = ({
       href={"/" + (locale || "") + url}
       className={cn(buttonVariants({ variant }), className)}
     >
-      <h3>{text || "Nada"}</h3>
+      <span>{text}</span>
     </Link>
   )
 }

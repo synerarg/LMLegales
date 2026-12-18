@@ -6,6 +6,7 @@
     "contacto": "Contact"
   },
   "Hero": {
+    "title": "Legal advice that matches your business.",
     "head1": "Get advice from legal experts,",
     "head2": "we bring value to your",
     "type1": "ideas.",
@@ -127,7 +128,7 @@
     "eyebrow": "Instagram",
     "title": "Connect with us",
     "subtitle": "Discover our latest publications, achievements and events. Stay informed.",
-    "alt": "instagram image",
+    "alt": "Litvin Marzorati Legales post on Instagram",
     "cta": "See more posts"
   },
   "FAQ": {
@@ -264,7 +265,12 @@
   "chatbot": {
     "welcome": "Hello, I am the LM Legales virtual assistant. How may I help you?",
     "loader": "Thinking...",
-    "placeholder": "Your message..."
+    "placeholder": "Your message...",
+    "title": "Virtual assistant",
+    "online": "Online",
+    "open": "Open the virtual assistant",
+    "close": "Close the virtual assistant",
+    "send": "Send message"
   },
   "payment-status": {
     "back-home": "Back to home",
@@ -344,6 +350,73 @@
       "title": "Feasibility search in progress!",
       "text": "We received your request. Our team will review the brand and get in touch with you shortly.",
       "cta": "Back to home"
+    }
+  },
+  "Metadata": {
+    "siteName": "Litvin Marzorati Legales",
+    "home": {
+      "title": "Trademark & Patent Attorneys in Argentina | Litvin Marzorati Legales",
+      "description": "Intellectual property and technology law firm in Buenos Aires. We register and defend trademarks, patents, software and copyright in Argentina and abroad."
+    },
+    "about": {
+      "title": "Our IP lawyers and trademark agents",
+      "description": "Meet the lawyers and IP agents of Litvin Marzorati Legales, a Buenos Aires law firm recognized by Chambers, Legal 500 and WTR 1000."
+    },
+    "contact": {
+      "title": "Contact us",
+      "description": "Reach us through the form, WhatsApp (+54 9 11 6360-6526) or info@lmlegales.com.ar. Office at Av. del Libertador 5990, 3rd floor, Buenos Aires, Argentina."
+    },
+    "availability": {
+      "title": "Free trademark availability check",
+      "description": "Find out for free whether your trademark is available before filing in Argentina. Fill in the form and our intellectual property team will get back to you."
+    },
+    "brandRegister": {
+      "title": "Register your trademark online",
+      "description": "Start your trademark registration in Argentina: pick your Nice classes, enter your details and pay online. Includes a viability report and full handling of the filing."
+    },
+    "serviceIP": {
+      "title": "Trademark, patent and copyright services",
+      "description": "Intellectual property advice: trademark registration and watch, patents, utility models, copyright, software and licensing agreements in Argentina and abroad."
+    },
+    "serviceGeneral": {
+      "title": "Corporate and business legal advice",
+      "description": "Business-focused legal advice for companies: contracts, day-to-day matters, international agreements and litigation."
+    },
+    "serviceInternet": {
+      "title": "Internet, e-commerce and social media lawyers",
+      "description": "Internet and technology law: terms of use, privacy policies, e-commerce, domain names, digital franchises and social media marketing."
+    },
+    "serviceStartups": {
+      "title": "Lawyers for entrepreneurs and startups",
+      "description": "We support entrepreneurs and startups from the idea to growth: brand protection, company setup, contracts and intellectual property."
+    },
+    "serviceAI": {
+      "title": "Artificial intelligence and metaverse lawyers",
+      "description": "Legal advice on artificial intelligence and the metaverse: IP in AI-generated content, contracts, digital assets and trademark protection."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "How Litvin Marzorati Legales collects, uses and protects the personal data of site visitors and people who contact us, and how to exercise your rights."
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "description": "Scope and limitations of the information published on the Litvin Marzorati Legales website. Site content is not legal advice."
+    },
+    "terms": {
+      "title": "Terms of use",
+      "description": "Terms and conditions governing access to and use of the Litvin Marzorati Legales website."
+    },
+    "payment": {
+      "title": "Confirm purchase",
+      "description": "Review your trademark application details before paying."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "The page you are looking for does not exist or has moved.",
+      "heading": "We couldn't find this page",
+      "body": "The link may be broken or the page may have moved. Here are a few places to go next:",
+      "home": "Go to home",
+      "contact": "Contact us"
     }
   }
 }

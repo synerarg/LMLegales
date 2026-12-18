@@ -19,7 +19,7 @@ const Services = () => {
     const columns = [services.slice(0, half), services.slice(half)];
 
     return (
-        <section className="main-padding py-20 lg:py-28 text-fg-primary">
+        <section id="servicios" className="main-padding py-20 lg:py-28 text-fg-primary">
             {/* Tres tramos: una columna en celular; de tablet a laptop chica, la bajada va bajo el titulo y la lista
                 en dos columnas; recien desde xl aparece la columna angosta de IMK, que necesita ancho para no estirarse. */}
             <div className="grid gap-x-10 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)_minmax(0,2.4fr)]">

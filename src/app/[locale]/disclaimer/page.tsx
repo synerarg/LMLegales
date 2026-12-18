@@ -1,11 +1,20 @@
 import Nav from "@/components/Nav"
 import Heading from "@/components/text/Heading"
-import { useTranslations, useLocale } from "next-intl"
+import { useTranslations } from "next-intl"
+import { asLocale, buildMetadata, type LocalePageProps } from "@/lib/seo"
+import { setRequestLocale } from "next-intl/server"
+import { use } from "react"
 
-const Disclaimer = () => {
+export async function generateMetadata({ params }: LocalePageProps) {
+  const { locale } = await params
+  return buildMetadata("disclaimer", asLocale(locale))
+}
+
+const Disclaimer = ({ params }: LocalePageProps) => {
+  const locale = asLocale(use(params).locale)
+  setRequestLocale(locale)
   const tNav = useTranslations("Nav")
   const t = useTranslations("Disclaimer")
-  const locale = useLocale()
   const txt = {
     txt1: "Our website is provided on an As-Is and As-Available basis. You agree that your use of our site and services will be at your own risk. To the greatest extent permitted by law, we disclaim all warranties, whether express or implied, in connection with the site and their use thereof without limitation.",
     txt2: "We make no warranties in relation to the accuracy or completeness of the site's content or the content of any website linked to the site and will assume no liability or responsibility for any: (1) personal injury or property damage of any nature resulting from your use and/or access to the site; (2) errors, mistakes or inaccuracies of any information or content; (3) bugs or viruses or the like that may be transmitted to/through the site by a third party; (4) any interruption to or from the site; (5), any unauthorised access to our servers and/or any personal or financial information stored within it; (6) any omissions/errors in any content and materials or for any loss or damage incurred as a result of the use of content made available via the site.",
@@ -23,7 +32,7 @@ const Disclaimer = () => {
         tServicios={tNav("servicios")}
       ></Nav>
       <div className="w-full flex flex-col items-center justify-center pt-44 pb-24 main-padding gap-6">
-        <Heading title={t("title")} notCentered={true}></Heading>
+        <Heading as="h1" title={t("title")} notCentered={true}></Heading>
         <div className="text-justify grid gap-4 text-sm">
           <p>{txt.txt1}</p>
           <p>{txt.txt2}</p>

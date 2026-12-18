@@ -1,11 +1,20 @@
 import Nav from "@/components/Nav"
 import Heading from "@/components/text/Heading"
-import { useTranslations, useLocale } from "next-intl"
+import { useTranslations } from "next-intl"
+import { asLocale, buildMetadata, type LocalePageProps } from "@/lib/seo"
+import { setRequestLocale } from "next-intl/server"
+import { use } from "react"
 
-const PrivacyPolicy = () => {
+export async function generateMetadata({ params }: LocalePageProps) {
+  const { locale } = await params
+  return buildMetadata("privacy", asLocale(locale))
+}
+
+const PrivacyPolicy = ({ params }: LocalePageProps) => {
+  const locale = asLocale(use(params).locale)
+  setRequestLocale(locale)
   const tNav = useTranslations("Nav")
   const t = useTranslations("Privacidad")
-  const locale = useLocale()
   const txt = {
     txt1: "At Litvin Marzorati Legales, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by Litvin Marzorati Legales and how we use it. This Privacy Policy aims to comply with the terms set out in the General Data Protection Regulation (GDPR).",
     txt2: "COLLECTION OF DATA",
@@ -65,7 +74,7 @@ const PrivacyPolicy = () => {
         tServicios={tNav("servicios")}
       ></Nav>
       <div className="w-full flex flex-col items-center justify-center pt-44 pb-24 main-padding gap-6">
-        <Heading title={t("title")} notCentered={true}></Heading>
+        <Heading as="h1" title={t("title")} notCentered={true}></Heading>
         <div className="text-justify grid gap-4 text-sm">
           <p>{txt.txt1}</p>
           <h3>{txt.txt2}</h3>

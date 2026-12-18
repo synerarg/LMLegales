@@ -1,20 +1,31 @@
 import Nav from "@/components/Nav"
 import AboutCards from "@/components/sections/about/AboutCards"
 import Team from "@/components/sections/about/Team"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
+import { asLocale, buildMetadata, type LocalePageProps } from "@/lib/seo"
+import { setRequestLocale } from "next-intl/server"
+import { use } from "react"
 
-export default function About() {
+
+export async function generateMetadata({ params }: LocalePageProps) {
+  const { locale } = await params
+  return buildMetadata("about", asLocale(locale))
+}
+
+export default function About({ params }: LocalePageProps) {
+  const locale = asLocale(use(params).locale)
+  setRequestLocale(locale)
   const tNav = useTranslations("Nav")
   return (
     <>
       <Nav
-        locale={useLocale()}
+        locale={locale}
         tInicio={tNav("inicio")}
         tAbout={tNav("sobreNos")}
         tContacto={tNav("contacto")}
         tServicios={tNav("servicios")}
       />
-      <AboutCards />
+      <AboutCards as="h1" />
       <Team />
     </>
   )

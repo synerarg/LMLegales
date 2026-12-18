@@ -13,7 +13,7 @@ const ServiceHero = ({title, subtitle}: Props) => {
                         <h1 className="font-dmSerif font-normal 3xl:text-[4.75rem] 2xl:text-[4rem] sm:text-[3rem] text-[2.75rem] text-left">
                             {title}
                         </h1>
-                        <h2 className="font-poppins sm:text-[1.5rem] text-[1.25rem] font-medium">{subtitle}</h2>
+                        <p className="font-poppins sm:text-[1.5rem] text-[1.25rem] font-medium">{subtitle}</p>
                     </div>
                 </div>
             </div>

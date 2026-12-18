@@ -26,7 +26,7 @@ const Footer = () => {
         <div className="flex flex-col gap-12">
           <Image
             src={logo}
-            alt="Litvin Marzorati Legales logo"
+            alt="Litvin Marzorati Legales"
             width={200}
             className="h-[120.59px] w-[200px] object-contain object-left-top"
           ></Image>
@@ -95,6 +95,7 @@ const Footer = () => {
               <Link
                 href={"https://calendly.com/ip-lmlegales"}
                 target="_blank"
+                rel="noopener noreferrer"
                 className="text-fg-on-dark"
               >
                 {t("reunion")}
@@ -110,17 +111,18 @@ const Footer = () => {
                 Mail: info@lmlegales.com.ar
               </a>
               <p>
-                Avenida del Libertador 5990, piso 3, Buenos Aires, Argentina
+                Av. del Libertador 5990, piso 3, of. 308, Buenos Aires, Argentina
               </p>
             </div>
             <div className="mt-6 flex gap-3 invert items-center opacity-70 w-fit">
               <Link
                 href={"https://www.instagram.com/lmlegales/"}
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 <Image
                   src={insta}
-                  alt="instagram link"
+                  alt="Instagram"
                   className="w-6 h-6 object-contain"
                 ></Image>
               </Link>
@@ -129,17 +131,22 @@ const Footer = () => {
                   "https://www.linkedin.com/company/litvin-marzorati-legales/?originalSubdomain=ar"
                 }
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 <Image
                   src={linkedin}
-                  alt="linkedin link"
+                  alt="LinkedIn"
                   className="w-6 h-6 object-contain"
                 ></Image>
               </Link>
-              <Link href={"https://www.facebook.com/Lmlegales"} target="_blank">
+              <Link
+                href={"https://www.facebook.com/Lmlegales"}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Image
                   src={facebook}
-                  alt="facebook socials"
+                  alt="Facebook"
                   className="w-6 h-6 object-contain"
                 ></Image>
               </Link>

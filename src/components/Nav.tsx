@@ -52,7 +52,7 @@ const Nav = ({
   }`
 
   return (
-    <div
+    <header
       className={`w-full h-20 fixed top-0 left-0 z-50 main-padding flex items-center justify-between duration-200 border-b ${
         scrollPosition > 20
           ? "bg-surface-page text-fg-primary border-border-hairline"
@@ -125,6 +125,9 @@ const Nav = ({
               : pathname.replace("/en", "/es")
           }
           className={linkClass}
+          hrefLang={locale === "es" ? "en" : "es"}
+          lang={locale === "es" ? "en" : "es"}
+          aria-label={locale === "es" ? "English version" : "Versión en español"}
         >
           {locale === "es" ? "EN" : "ES"}
         </Link>
@@ -171,7 +174,10 @@ const Nav = ({
       </nav>
       {/* For mobile */}
       <button
+        type="button"
         onClick={handleClick}
+        aria-expanded={isOpen}
+        aria-label={locale === "es" ? "Abrir o cerrar el menú" : "Open or close the menu"}
         className="md:hidden flex flex-col justify-center items-center"
       >
         <span
@@ -226,7 +232,7 @@ const Nav = ({
           isOpen ? "opacity-100" : "opacity-0 hidden"
         }`}
       ></div>
-    </div>
+    </header>
   )
 }
 

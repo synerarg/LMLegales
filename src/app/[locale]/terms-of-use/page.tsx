@@ -1,11 +1,20 @@
 import Nav from "@/components/Nav"
 import Heading from "@/components/text/Heading"
-import { useTranslations, useLocale } from "next-intl"
+import { useTranslations } from "next-intl"
+import { asLocale, buildMetadata, type LocalePageProps } from "@/lib/seo"
+import { setRequestLocale } from "next-intl/server"
+import { use } from "react"
 
-const TermsOfUse = () => {
+export async function generateMetadata({ params }: LocalePageProps) {
+  const { locale } = await params
+  return buildMetadata("terms", asLocale(locale))
+}
+
+const TermsOfUse = ({ params }: LocalePageProps) => {
+  const locale = asLocale(use(params).locale)
+  setRequestLocale(locale)
   const tNav = useTranslations("Nav")
   const t = useTranslations("Terms")
-  const locale = useLocale()
   const txt = {
     txt1: "AGREEMENT TO TERMS",
     txt2: "These Terms of Use constitute a legally binding agreement made between you, whether personally or on behalf of an entity, and Litvin Marzorati Legales, concerning your access and use of the website https://www.lmlegales.com.ar/, as well as any other media form, media channel, mobile website, or mobile application related, linked, or otherwise connected thereto. You agree that by accessing the Site, you have read, understood, and agreed to be bound by all of these Terms of Use. If you do not agree with all of these Terms of Use, then you are expressly prohibited from using the Site and you must discontinue use immediately.",
@@ -105,7 +114,7 @@ const TermsOfUse = () => {
         tServicios={tNav("servicios")}
       ></Nav>
       <div className="w-full flex flex-col items-center justify-center pt-44 pb-24 main-padding gap-6">
-        <Heading title={t("title")} notCentered={true}></Heading>
+        <Heading as="h1" title={t("title")} notCentered={true}></Heading>
         <div className="text-justify grid gap-4 text-sm">
           <h3>{txt.txt1}</h3>
           <p>{txt.txt2}</p>

@@ -1,12 +1,21 @@
 import Nav from "@/components/Nav";
 import Heading from "@/components/text/Heading";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl"
+import { asLocale, buildMetadata, type LocalePageProps } from "@/lib/seo"
+import { setRequestLocale } from "next-intl/server"
+import { use } from "react"
 
-export default function Condiciones() {
+export async function generateMetadata({ params }: LocalePageProps) {
+  const { locale } = await params
+  return buildMetadata("terms", asLocale(locale))
+}
+
+export default function Condiciones({ params }: LocalePageProps) {
+  const locale = asLocale(use(params).locale)
+  setRequestLocale(locale)
 
     const tNav = useTranslations('Nav');
     const t = useTranslations("Terms");
-    const locale = useLocale();
     let txt =
     {
       "txt1": "ACUERDO A LOS TÉRMINOS",
@@ -133,7 +142,7 @@ export default function Condiciones() {
       <div>
          <Nav locale={locale} tInicio={tNav("inicio")} tAbout={tNav("sobreNos")} tContacto={tNav("contacto")} tServicios={tNav("servicios")}></Nav>
         <div className="w-full flex flex-col items-center justify-center pt-44 pb-24 main-padding gap-6">
-            <Heading title={t("title")} notCentered={true}></Heading>
+            <Heading as="h1" title={t("title")} notCentered={true}></Heading>
             <div className="text-justify grid gap-4 text-sm">
                 <h3>{txt.txt1}</h3>
                 <p>{txt.txt2}</p>

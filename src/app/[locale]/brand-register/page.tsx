@@ -1,18 +1,30 @@
 import Nav from "@/components/Nav"
-import { useTranslations, useLocale } from "next-intl"
+import { useTranslations } from "next-intl"
+import { asLocale, buildMetadata, type LocalePageProps } from "@/lib/seo"
+import { setRequestLocale } from "next-intl/server"
+import { use } from "react"
 import React from "react"
 import SectionContainer from "./SectionContainer"
 import { ToastContainer } from "react-toastify"
 
-const BrandRegister = () => {
+
+export async function generateMetadata({ params }: LocalePageProps) {
+  const { locale } = await params
+  return buildMetadata("brandRegister", asLocale(locale))
+}
+
+const BrandRegister = ({ params }: LocalePageProps) => {
+  const locale = asLocale(use(params).locale)
+  setRequestLocale(locale)
   const tNav = useTranslations("Nav")
   return (
     <>
-      <ToastContainer
+      <ToastContainer
+
         autoClose={3000}
       />
       <Nav
-        locale={useLocale()}
+        locale={locale}
         tInicio={tNav("inicio")}
         tAbout={tNav("sobreNos")}
         tContacto={tNav("contacto")}

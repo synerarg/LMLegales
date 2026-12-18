@@ -1,11 +1,21 @@
 import Nav from "@/components/Nav"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
+import { asLocale, buildMetadata, type LocalePageProps } from "@/lib/seo"
+import { setRequestLocale } from "next-intl/server"
+import { use } from "react"
 import AvailabilityForm from "./AvailabilityForm"
 
 // Consulta gratuita de disponibilidad de marca. Fondo limpio, sin foto: solo el header y el formulario paso a paso.
-const ConsultaDisponibilidad = () => {
+
+export async function generateMetadata({ params }: LocalePageProps) {
+  const { locale } = await params
+  return buildMetadata("availability", asLocale(locale))
+}
+
+const ConsultaDisponibilidad = ({ params }: LocalePageProps) => {
+  const locale = asLocale(use(params).locale)
+  setRequestLocale(locale)
   const tNav = useTranslations("Nav")
-  const locale = useLocale()
 
   return (
     <>

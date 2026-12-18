@@ -10,7 +10,7 @@ import { useTranslations } from "next-intl"
 import { motion, AnimatePresence } from "framer-motion"
 import { Bot } from "@/components/animate-ui/icons/bot"
 
-export default function Chat() {
+export default function Chat({ defaultOpen = false }: { defaultOpen?: boolean }) {
   const t = useTranslations("chatbot")
   const [input, setInput] = useState("")
   const { messages, sendMessage, status } = useChat<UIMessage>({
@@ -31,7 +31,7 @@ export default function Chat() {
     setInput("")
   }
 
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(defaultOpen)
 
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
@@ -65,6 +65,7 @@ export default function Chat() {
             whileTap={{ scale: 0.95 }}
             transition={{ type: "spring", stiffness: 400, damping: 25 }}
             onClick={() => setOpen(true)}
+            aria-label={t("open")}
             // En positivo: relleno crema e icono espresso. Un espresso pleno se perdia sobre el footer y las
             // fotos oscuras; el borde espresso lo mantiene visible tambien sobre el crema de la pagina.
             className="group relative w-16 h-16 bg-action-inverse-bg hover:bg-action-inverse-bg-hover active:bg-action-inverse-bg-active border-2 border-border-strong rounded-full shadow-lg motion-safe:transition-colors duration-300 flex items-center justify-center focus-visible:ring-2 focus-visible:ring-focus-ring-on-dark"
@@ -98,17 +99,18 @@ export default function Chat() {
                   />
                 </motion.div>
                 <div>
-                  <h4 className="text-fg-on-dark font-semibold text-base">
-                    Asistente Virtual
-                  </h4>
+                  <p className="text-fg-on-dark font-semibold text-base">
+                    {t("title")}
+                  </p>
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 bg-fg-on-dark-2 rounded-full animate-pulse"></div>
-                    <p className="text-fg-on-dark-2 text-sm">En línea</p>
+                    <p className="text-fg-on-dark-2 text-sm">{t("online")}</p>
                   </div>
                 </div>
               </div>
               <motion.button
                 onClick={() => setOpen(false)}
+                aria-label={t("close")}
                 className="w-9 h-9 bg-fg-on-dark/10 hover:bg-fg-on-dark/20 rounded-full flex items-center justify-center transition-colors duration-200 group backdrop-blur-xs"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
@@ -117,7 +119,7 @@ export default function Chat() {
               </motion.button>
             </motion.header>
 
-            <main className="flex-1 overflow-hidden flex flex-col">
+            <div className="flex-1 overflow-hidden flex flex-col">
               <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
                 {messages.map((m, index) => (
                   <motion.div
@@ -235,12 +237,15 @@ export default function Chat() {
                   <input
                     value={input}
                     placeholder={t("placeholder")}
+                    aria-label={t("placeholder")}
+                    maxLength={1000}
                     className="flex-1 bg-transparent text-fg-primary text-sm outline-hidden placeholder:text-fg-placeholder font-medium"
                     onChange={(e) => setInput(e.target.value)}
                     disabled={status === "streaming" || status === "submitted"}
                   />
                   <motion.button
                     type="submit"
+                    aria-label={t("send")}
                     disabled={status === "streaming" || !input.trim()}
                     className={cn(
                       "w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-200 relative overflow-hidden shadow-sm",
@@ -270,7 +275,7 @@ export default function Chat() {
                   </motion.button>
                 </div>
               </motion.form>
-            </main>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

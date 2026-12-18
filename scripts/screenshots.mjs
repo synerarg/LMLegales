@@ -65,7 +65,7 @@ const STATES = [
     path: "/es",
     viewport: "mobile",
     action: async (page) => {
-      await page.locator("div.fixed.top-0 button").first().click()
+      await page.locator("header.fixed.top-0 button").first().click()
       await page.waitForTimeout(600)
     },
   },

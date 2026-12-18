@@ -82,14 +82,14 @@ const MobileMenu = ({scrollPosition, isOpen, white, tAbout, tContacto, tInicio, 
         </div>
         <span className="w-full h-px bg-border-hairline"></span>
         <div className="flex gap-2">
-        <Link href={'https://www.instagram.com/lmlegales/'} target="_blank">
-            <Image src={Insta} alt="Instagram socials" className={`w-6 h-6 object-contain ${scrollPosition > 20 ? 'filter-none' : `${(white && !isOpen) && 'filter invert-100'}` }`}></Image>
+        <Link href={'https://www.instagram.com/lmlegales/'} target="_blank" rel="noopener noreferrer">
+            <Image src={Insta} alt="Instagram" className={`w-6 h-6 object-contain ${scrollPosition > 20 ? 'filter-none' : `${(white && !isOpen) && 'filter invert-100'}` }`}></Image>
         </Link>
-        <Link href={'https://www.linkedin.com/company/litvin-marzorati-legales/?originalSubdomain=ar'} target="_blank">
-            <Image src={Linked} alt="LinkedIn socials" className={`w-6 h-6 object-contain ${scrollPosition > 20 ? 'filter-none' : `${(white && !isOpen) && 'filter invert-100'}` }`}></Image>
+        <Link href={'https://www.linkedin.com/company/litvin-marzorati-legales/?originalSubdomain=ar'} target="_blank" rel="noopener noreferrer">
+            <Image src={Linked} alt="LinkedIn" className={`w-6 h-6 object-contain ${scrollPosition > 20 ? 'filter-none' : `${(white && !isOpen) && 'filter invert-100'}` }`}></Image>
         </Link>
-        <Link href={'https://www.facebook.com/Lmlegales'} target="_blank">
-            <Image src={Facebook} alt="LinkedIn socials" className={`w-6 h-6 object-contain ${scrollPosition > 20 ? 'filter-none' : `${(white && !isOpen) && 'filter invert-100'}` }`}></Image>
+        <Link href={'https://www.facebook.com/Lmlegales'} target="_blank" rel="noopener noreferrer">
+            <Image src={Facebook} alt="Facebook" className={`w-6 h-6 object-contain ${scrollPosition > 20 ? 'filter-none' : `${(white && !isOpen) && 'filter invert-100'}` }`}></Image>
         </Link>
         </div>
     </div>

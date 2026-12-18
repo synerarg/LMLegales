@@ -7,17 +7,33 @@ import Hero from "@/components/sections/landing/Hero"
 import AwardsStrip from "@/components/sections/landing/AwardsStrip"
 import Media from "@/components/sections/landing/Media"
 import Services from "@/components/sections/landing/Services"
-import { useLocale, useTranslations } from "next-intl"
+import JsonLd from "@/components/seo/JsonLd"
+import { asLocale, buildMetadata, type LocalePageProps } from "@/lib/seo"
+import { faqSchema } from "@/lib/structured-data"
+import { useTranslations } from "next-intl"
+import { setRequestLocale } from "next-intl/server"
+import { preload } from "react-dom"
+import { use } from "react"
 
-export default function Home() {
+export async function generateMetadata({ params }: LocalePageProps) {
+  const { locale } = await params
+  return buildMetadata("home", asLocale(locale))
+}
+
+export default function Home({ params }: LocalePageProps) {
+  const locale = asLocale(use(params).locale)
+  setRequestLocale(locale)
+  // El fondo del hero es el elemento LCP y vive en CSS: sin esto el navegador lo descubre tarde.
+  preload("/assets/heroBg.webp", { as: "image", fetchPriority: "high" })
+
   const tNav = useTranslations("Nav")
   const tHero = useTranslations("Hero")
   const tMedia = useTranslations("Media")
-  const locale = useLocale()
   const tFAQ = useTranslations("FAQ")
 
   return (
     <div>
+      <JsonLd data={faqSchema(locale)} />
       <Nav
         locale={locale}
         tInicio={tNav("inicio")}
@@ -27,15 +43,7 @@ export default function Home() {
       />
       <Hero
         locale={locale}
-        title={locale === "es" ? tHero("title") : undefined}
-        head1={tHero("head1")}
-        head2={tHero("head2")}
-        type1={tHero("type1")}
-        type2={tHero("type2")}
-        type3={tHero("type3")}
-        type4={tHero("type4")}
-        type5={tHero("type5")}
-        type6={tHero("type6")}
+        title={tHero("title")}
         fact1={tHero("fact1")}
         fact2={tHero("fact2")}
         fact3={tHero("fact3")}

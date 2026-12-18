@@ -129,7 +129,7 @@
     "eyebrow": "Instagram",
     "title": "Conectate con nosotros",
     "subtitle": "Mantenete al tanto de las últimas novedades y noticias de nuestro estudio.",
-    "alt": "imagen de instagram",
+    "alt": "Publicación de Litvin Marzorati Legales en Instagram",
     "cta": "Ver mas publicaciones"
   },
   "FAQ": {
@@ -266,7 +266,12 @@
   "chatbot": {
     "welcome": "Hola, soy el asistente virtual de LM Legales. ¿En qué puedo ayudarte?",
     "loader": "Pensando...",
-    "placeholder": "Tu mensaje..."
+    "placeholder": "Tu mensaje...",
+    "title": "Asistente virtual",
+    "online": "En línea",
+    "open": "Abrir el asistente virtual",
+    "close": "Cerrar el asistente virtual",
+    "send": "Enviar mensaje"
   },
   "payment-status": {
     "back-home": "Volver al inicio",
@@ -346,6 +351,73 @@
       "title": "¡Búsqueda de factibilidad en proceso!",
       "text": "Recibimos su consulta. Nuestro equipo va a analizar la marca y se va a contactar con usted en breve.",
       "cta": "Volver al inicio"
+    }
+  },
+  "Metadata": {
+    "siteName": "Litvin Marzorati Legales",
+    "home": {
+      "title": "Registro de marcas y patentes en Argentina | Litvin Marzorati Legales",
+      "description": "Estudio jurídico de propiedad intelectual y tecnología en Buenos Aires. Registramos y defendemos marcas, patentes, software y derechos de autor. Consultá gratis."
+    },
+    "about": {
+      "title": "Abogados de propiedad intelectual",
+      "description": "Conocé a los abogados y agentes de propiedad industrial de Litvin Marzorati Legales, estudio de Buenos Aires reconocido por Chambers, Legal 500 y WTR 1000."
+    },
+    "contact": {
+      "title": "Contacto",
+      "description": "Escribinos por formulario, WhatsApp (+54 9 11 6360-6526) o a info@lmlegales.com.ar. Oficina en Av. del Libertador 5990, piso 3, Buenos Aires."
+    },
+    "availability": {
+      "title": "Consulta gratis de disponibilidad de marca",
+      "description": "Averiguá sin cargo si tu marca está disponible antes de registrarla en Argentina. Completá el formulario y nuestro equipo de propiedad intelectual te responde."
+    },
+    "brandRegister": {
+      "title": "Registrá tu marca online",
+      "description": "Iniciá el registro de tu marca en Argentina: elegí las clases de Niza, completá tus datos y pagá online. Incluye informe de viabilidad y gestión completa del trámite."
+    },
+    "serviceIP": {
+      "title": "Registro de marcas, patentes y derechos de autor",
+      "description": "Asesoramiento en propiedad intelectual: registro y vigilancia de marcas, patentes, modelos de utilidad, derecho de autor, software y contratos de licencia."
+    },
+    "serviceGeneral": {
+      "title": "Asesoramiento legal para empresas",
+      "description": "Asesoramiento legal comercial para empresas: contratos, consultas cotidianas, acuerdos internacionales y litigios, con un enfoque orientado al negocio."
+    },
+    "serviceInternet": {
+      "title": "Abogados de internet, comercio electrónico y redes",
+      "description": "Derecho de internet y tecnología: términos y condiciones, políticas de privacidad, comercio electrónico, dominios, franquicias digitales y marketing en redes sociales."
+    },
+    "serviceStartups": {
+      "title": "Abogados para emprendedores y startups",
+      "description": "Acompañamos a emprendedores y startups desde la idea hasta el crecimiento: protección de marca, sociedades, contratos y propiedad intelectual del proyecto."
+    },
+    "serviceAI": {
+      "title": "Abogados de inteligencia artificial y metaverso",
+      "description": "Asesoramiento legal en inteligencia artificial y metaverso: propiedad intelectual de contenidos generados con IA, contratos, activos digitales y protección de marcas."
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "description": "Cómo Litvin Marzorati Legales recopila, usa y protege los datos personales de quienes visitan el sitio y nos contactan, y cómo ejercer tus derechos."
+    },
+    "disclaimer": {
+      "title": "Descargo de responsabilidad",
+      "description": "Alcance y limitaciones de la información publicada en el sitio de Litvin Marzorati Legales. El contenido del sitio no constituye asesoramiento legal."
+    },
+    "terms": {
+      "title": "Condiciones de uso",
+      "description": "Términos y condiciones que rigen el acceso y uso del sitio web de Litvin Marzorati Legales."
+    },
+    "payment": {
+      "title": "Confirmar compra",
+      "description": "Revisá los datos de tu solicitud de registro de marca antes de pagar."
+    },
+    "notFound": {
+      "title": "Página no encontrada",
+      "description": "La página que buscás no existe o cambió de dirección.",
+      "heading": "No encontramos esta página",
+      "body": "Puede que el enlace esté roto o que la página haya cambiado de dirección. Estos son algunos lugares por donde seguir:",
+      "home": "Ir al inicio",
+      "contact": "Contactarnos"
     }
   }
 }

@@ -1,11 +1,20 @@
 import Nav from "@/components/Nav"
 import Heading from "@/components/text/Heading"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
+import { asLocale, buildMetadata, type LocalePageProps } from "@/lib/seo"
+import { setRequestLocale } from "next-intl/server"
+import { use } from "react"
 
-const PrivacyPolicy = () => {
+export async function generateMetadata({ params }: LocalePageProps) {
+  const { locale } = await params
+  return buildMetadata("disclaimer", asLocale(locale))
+}
+
+const PrivacyPolicy = ({ params }: LocalePageProps) => {
+  const locale = asLocale(use(params).locale)
+  setRequestLocale(locale)
   const tNav = useTranslations("Nav")
   const t = useTranslations("Disclaimer")
-  const locale = useLocale()
   let txt = {
     txt1: "Nuestro sitio web se proporciona de forma as-is y as-available. Usted acepta que su uso de nuestro sitio y servicios será bajo su propio riesgo. En la mayor medida permitida por la ley, renunciamos a todas las garantías, ya sean expresas o implícitas, en relación con el sitio y su uso del mismo sin limitación.",
     txt2: "No ofrecemos garantías en relación con la exactitud o integridad del contenido del sitio o el contenido de cualquier sitio web vinculado al sitio y no asumiremos ninguna responsabilidad por: (1) lesiones personales o daños a la propiedad de cualquier naturaleza resultantes de su uso y/o acceso al sitio; (2) errores, errores o inexactitudes de cualquier información o contenido; (3) errores o virus o similares que puedan ser transmitidos a/a través del sitio por un tercero; (4) cualquier interrupción hacia o desde el sitio; (5), cualquier acceso no autorizado a nuestros servidores y/o cualquier información personal o financiera almacenada en él; (6) cualquier omisión/error en cualquier contenido y material o por cualquier pérdida o daño incurrido como resultado del uso del contenido puesto a disposición a través del sitio.",
@@ -32,7 +41,7 @@ const PrivacyPolicy = () => {
         tServicios={tNav("servicios")}
       ></Nav>
       <div className="w-full flex flex-col items-center justify-center pt-44 pb-24 main-padding gap-6">
-        <Heading title={t("title")} notCentered={true}></Heading>
+        <Heading as="h1" title={t("title")} notCentered={true}></Heading>
         <div className="text-justify grid gap-4 text-sm">
           <p>{txt.txt1}</p>
           <p>{txt.txt2}</p>
