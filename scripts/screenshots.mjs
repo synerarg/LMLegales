@@ -18,28 +18,47 @@ const VIEWPORTS = {
   mobile: { width: 390, height: 844 },
 }
 
-const services = [
-  "asesoramiento-general",
-  "emprendedores",
-  "internet",
-  "metaverso-e-ia",
-  "propiedad-intelectual",
-]
+// URLs publicas (localizadas): ver src/i18n/pathnames.mjs.
+const PATHS = {
+  es: {
+    about: "/sobre-nosotros",
+    contacto: "/contacto",
+    "brand-register": "/registro-de-marca-online",
+    "consulta-disponibilidad": "/consulta-disponibilidad",
+    guia: "/como-registrar-una-marca",
+    niza: "/clases-de-niza",
+    "servicios-propiedad-intelectual": "/servicios/propiedad-intelectual",
+    "servicios-asesoramiento-general": "/servicios/asesoramiento-general",
+    "servicios-internet": "/servicios/internet",
+    "servicios-emprendedores": "/servicios/emprendedores",
+    "servicios-metaverso-e-ia": "/servicios/metaverso-e-ia",
+    privacidad: "/politica-privacidad",
+    descargo: "/descargo-de-responsabilidad",
+    condiciones: "/condiciones-de-uso",
+  },
+  en: {
+    about: "/about",
+    contacto: "/contact",
+    "brand-register": "/register-trademark-online",
+    "consulta-disponibilidad": "/trademark-availability-check",
+    guia: "/how-to-register-a-trademark-in-argentina",
+    niza: "/nice-classification",
+    "servicios-propiedad-intelectual": "/services/intellectual-property",
+    "servicios-asesoramiento-general": "/services/business-legal-advice",
+    "servicios-internet": "/services/internet-law",
+    "servicios-emprendedores": "/services/startups-and-entrepreneurs",
+    "servicios-metaverso-e-ia": "/services/ai-and-metaverse",
+    privacidad: "/privacy-policy",
+    descargo: "/disclaimer",
+    condiciones: "/terms-of-use",
+  },
+}
 
 const PAGES = [
   ...["es", "en"].flatMap((l) => [
     { slug: `${l}-home`, path: `/${l}` },
-    { slug: `${l}-about`, path: `/${l}/about` },
-    { slug: `${l}-contacto`, path: `/${l}/contacto` },
-    { slug: `${l}-brand-register`, path: `/${l}/brand-register` },
-    ...services.map((s) => ({ slug: `${l}-servicios-${s}`, path: `/${l}/servicios/${s}` })),
+    ...Object.entries(PATHS[l]).map(([name, path]) => ({ slug: `${l}-${name}`, path: `/${l}${path}` })),
   ]),
-  { slug: "es-politica-privacidad", path: "/es/politica-privacidad" },
-  { slug: "es-descargo", path: "/es/descargo-de-responsabilidad" },
-  { slug: "es-condiciones", path: "/es/condiciones-de-uso" },
-  { slug: "en-privacy-policy", path: "/en/privacy-policy" },
-  { slug: "en-disclaimer", path: "/en/disclaimer" },
-  { slug: "en-terms-of-use", path: "/en/terms-of-use" },
   {
     slug: "es-payment",
     path: "/es/payment?name=Prueba&email=prueba%40lmlegales.com.ar&registration=20-12345678-9&enterprisePhone=1140000000&price=150000",

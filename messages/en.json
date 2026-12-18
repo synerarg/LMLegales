@@ -350,7 +350,8 @@
       "title": "Feasibility search in progress!",
       "text": "We received your request. Our team will review the brand and get in touch with you shortly.",
       "cta": "Back to home"
-    }
+    },
+    "pageTitle": "Free trademark availability check"
   },
   "Metadata": {
     "siteName": "Litvin Marzorati Legales",
@@ -417,6 +418,168 @@
       "body": "The link may be broken or the page may have moved. Here are a few places to go next:",
       "home": "Go to home",
       "contact": "Contact us"
+    },
+    "guide": {
+      "title": "How to register a trademark in Argentina: steps, timing, cost",
+      "description": "Guide to registering a trademark in Argentina: who can file, steps before INPI, 18-month timeline, 10-year term, oppositions, Nice classes and costs."
+    },
+    "niceClasses": {
+      "title": "Nice Classification: the 45 trademark classes",
+      "description": "The 45 Nice Classification classes for registering a trademark in Argentina: 34 for goods and 11 for services. What each one covers and how to choose."
     }
+  },
+  "Guide": {
+    "eyebrow": "Practical guide",
+    "title": "How to register a trademark in Argentina",
+    "intro": "What can be registered, the steps before INPI (Argentina's trademark office), how long it takes, how long protection lasts and what it costs with us. All on one page.",
+    "summaryTitle": "At a glance",
+    "summary": [
+      "Estimated timeline: around 18 months if there are no oppositions.",
+      "Term: 10 years from grant, renewable indefinitely for further 10-year periods.",
+      "Oppositions: any third party may oppose within 30 days of publication.",
+      "Classes: 45 in the Nice Classification (34 for goods and 11 for services). Each application covers one class.",
+      "Scope: territorial. A trademark registered in Argentina is protected only in Argentina.",
+      "Cost with Litvin Marzorati Legales: {price} per class, plus VAT and official fees. The viability report is free for every class."
+    ],
+    "sections": [
+      {
+        "id": "what-is",
+        "title": "What is a trademark and why register it?",
+        "body": [
+          "A trademark is a distinctive sign that sets a product or service apart from others in the market.",
+          "Registration grants ownership and exclusive use of the sign: you can use it, defend it against unauthorised use by third parties, license it, sell it in whole or in part, and take any legal action needed to protect it."
+        ]
+      },
+      {
+        "id": "who-can",
+        "title": "Who can register a trademark and what can be registered?",
+        "body": [
+          "Any individual or legal entity can apply to register a trademark. Some sectors also require proof of registration to operate, such as Argentina's National Customs Directorate.",
+          "A wide range of signs can be registered as long as they are distinctive: words, images, logos and colour combinations, among others."
+        ]
+      }
+    ],
+    "stepsTitle": "Step by step",
+    "steps": [
+      {
+        "name": "Availability check",
+        "text": "Before filing, we analyse whether the trademark is available and can be registered in the classes you need. With us, the viability report is free."
+      },
+      {
+        "name": "Choosing the classes",
+        "text": "We define the Nice Classification classes that match your goods or services. Each class is a separate application."
+      },
+      {
+        "name": "Preparation and filing",
+        "text": "The application is prepared and filed with the National Institute of Industrial Property (INPI)."
+      },
+      {
+        "name": "Publication",
+        "text": "The application is published in the official bulletin so that third parties can learn about it."
+      },
+      {
+        "name": "Opposition period",
+        "text": "During the 30 days following publication, anyone who considers themselves affected may file an opposition."
+      },
+      {
+        "name": "Follow-up and grant",
+        "text": "We follow the application until the registration is granted. Without oppositions, the process usually takes around 18 months."
+      },
+      {
+        "name": "Term, declaration of use and renewal",
+        "text": "Registration lasts 10 years from grant and can be renewed indefinitely for equal periods. We let you know when the declaration of use and the renewal are due."
+      }
+    ],
+    "sections2": [
+      {
+        "id": "classes",
+        "title": "The Nice classes",
+        "body": [
+          "Each trademark application targets a specific class of goods or services under the Nice Classification, which has 34 classes for goods and 11 for services. If your brand covers different fields, it may need more than one class."
+        ]
+      },
+      {
+        "id": "oppositions",
+        "title": "What if someone tries to register a similar trademark?",
+        "body": [
+          "You can oppose any application for a similar or identical trademark within 30 days of its publication. We support you throughout the opposition and in defending your rights."
+        ]
+      },
+      {
+        "id": "use",
+        "title": "When should I start using the trademark?",
+        "body": [
+          "It is advisable to start using the trademark once registration has been granted, to secure full legal protection."
+        ]
+      },
+      {
+        "id": "abroad",
+        "title": "Is the registration valid in other countries?",
+        "body": [
+          "No. Trademark registration is territorial: it protects the mark in the country where it is granted. If you need international protection, we handle registration in each country where you want to protect your brand."
+        ]
+      }
+    ],
+    "costTitle": "How much does it cost to register a trademark with us?",
+    "costBody": "Registration costs {price} per class, plus VAT and official fees. The viability report in Argentina is free for every class. You can start online by choosing your classes and paying with Mercado Pago.",
+    "includesTitle": "What is included",
+    "includes": [
+      "Preparation and filing of the application",
+      "Follow-up of the procedure",
+      "Notice of the trademark's publication in the official bulletin",
+      "Alerts on possible third-party oppositions for 10 years",
+      "Trademark custody",
+      "Reminders for the declaration of use and renewal",
+      "Professional fees"
+    ],
+    "ctaTitle": "Shall we start with your brand?",
+    "ctaBody": "Check for free whether it is available, or start your registration online.",
+    "ctaPrimary": "Check availability for free",
+    "ctaSecondary": "Register your trademark online",
+    "ctaNice": "See the 45 Nice classes",
+    "disclaimer": "General information. It does not replace advice on your specific case."
+  },
+  "Nice": {
+    "eyebrow": "Trademark registration",
+    "title": "Nice Classification: the 45 trademark classes",
+    "intro": "To register a trademark in Argentina you must state in which classes of the International Nice Classification it will be used. There are 45: classes 1 to 34 cover goods and classes 35 to 45 cover services. Each class is a separate application.",
+    "howTitle": "How to choose your classes",
+    "how": [
+      "Think about everything you will offer under the brand, not only your main product. A single brand may need several classes: for example, clothing (class 25) and its advertising or retail (class 35).",
+      "If in doubt, use our free availability check: we review your business and tell you which classes apply."
+    ],
+    "products": "Goods (classes 1 to 34)",
+    "services": "Services (classes 35 to 45)",
+    "classLabel": "Class {n}",
+    "source": "Abbreviated headings of the International Nice Classification (WIPO). For the full list of goods and services in each class, see the current edition.",
+    "ctaTitle": "Not sure which classes your brand needs?",
+    "ctaBody": "Tell us what you do and we will reply free of charge with the classes that apply and whether the trademark is available.",
+    "ctaPrimary": "Check availability for free",
+    "ctaSecondary": "Register your trademark online",
+    "guideLink": "Guide: how to register a trademark in Argentina"
+  },
+  "Breadcrumbs": {
+    "label": "Breadcrumb",
+    "home": "Home",
+    "services": "Services",
+    "guide": "How to register a trademark",
+    "nice": "Nice classes"
+  },
+  "OtherServices": {
+    "title": "Other services",
+    "guide": "Guide: how to register a trademark in Argentina",
+    "nice": "The 45 Nice classes"
+  },
+  "ContactInfo": {
+    "title": "Contact details",
+    "address": "Address",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "addressValue": "Av. del Libertador 5990, 3rd floor, office 308, Buenos Aires, Argentina"
+  },
+  "BrandHelp": {
+    "nice": "Which class? See the 45 Nice classes",
+    "guide": "How the process works, step by step"
   }
 }

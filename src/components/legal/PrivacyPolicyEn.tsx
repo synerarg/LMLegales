@@ -1,18 +1,10 @@
 import Nav from "@/components/Nav"
 import Heading from "@/components/text/Heading"
-import { useTranslations } from "next-intl"
-import { asLocale, buildMetadata, type LocalePageProps } from "@/lib/seo"
-import { setRequestLocale } from "next-intl/server"
-import { use } from "react"
+import { useLocale, useTranslations } from "next-intl"
 
-export async function generateMetadata({ params }: LocalePageProps) {
-  const { locale } = await params
-  return buildMetadata("privacy", asLocale(locale))
-}
-
-const PrivacyPolicy = ({ params }: LocalePageProps) => {
-  const locale = asLocale(use(params).locale)
-  setRequestLocale(locale)
+// Texto en ingles de la pagina legal. Lo muestra src/app/[locale]/politica-privacidad/page.tsx cuando el idioma es "en".
+const PrivacyPolicyEn = () => {
+  const locale = useLocale()
   const tNav = useTranslations("Nav")
   const t = useTranslations("Privacidad")
   const txt = {
@@ -124,4 +116,4 @@ const PrivacyPolicy = ({ params }: LocalePageProps) => {
   )
 }
 
-export default PrivacyPolicy
+export default PrivacyPolicyEn

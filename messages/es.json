@@ -351,7 +351,8 @@
       "title": "¡Búsqueda de factibilidad en proceso!",
       "text": "Recibimos su consulta. Nuestro equipo va a analizar la marca y se va a contactar con usted en breve.",
       "cta": "Volver al inicio"
-    }
+    },
+    "pageTitle": "Consulta gratuita de disponibilidad de marca"
   },
   "Metadata": {
     "siteName": "Litvin Marzorati Legales",
@@ -418,6 +419,168 @@
       "body": "Puede que el enlace esté roto o que la página haya cambiado de dirección. Estos son algunos lugares por donde seguir:",
       "home": "Ir al inicio",
       "contact": "Contactarnos"
+    },
+    "guide": {
+      "title": "Cómo registrar una marca en Argentina: pasos, plazos y costos",
+      "description": "Guía para registrar una marca en Argentina: quién puede hacerlo, pasos ante el INPI, plazo de 18 meses, vigencia de 10 años, oposiciones, clases de Niza y costos."
+    },
+    "niceClasses": {
+      "title": "Clasificación de Niza: las 45 clases de marcas",
+      "description": "Las 45 clases de la Clasificación de Niza para registrar una marca en Argentina: 34 de productos y 11 de servicios. Qué abarca cada una y cómo elegir."
     }
+  },
+  "Guide": {
+    "eyebrow": "Guía práctica",
+    "title": "Cómo registrar una marca en Argentina",
+    "intro": "Qué se puede registrar, cuáles son los pasos ante el INPI, cuánto tarda, cuánto dura la protección y cuánto cuesta hacerlo con nosotros. Todo en una página.",
+    "summaryTitle": "En resumen",
+    "summary": [
+      "Plazo estimado: alrededor de 18 meses si no hay oposiciones.",
+      "Vigencia: 10 años desde la concesión, renovables indefinidamente por períodos de 10 años.",
+      "Oposiciones: cualquier tercero puede oponerse dentro de los 30 días de la publicación.",
+      "Clases: 45 en la Clasificación de Niza (34 de productos y 11 de servicios). Cada solicitud cubre una clase.",
+      "Validez: territorial. Una marca registrada en Argentina protege solo en Argentina.",
+      "Costo con Litvin Marzorati Legales: {price} por clase, más IVA y tasas oficiales. El informe de viabilidad es gratis en todas las clases."
+    ],
+    "sections": [
+      {
+        "id": "que-es",
+        "title": "¿Qué es una marca y por qué registrarla?",
+        "body": [
+          "Una marca es un signo distintivo que permite diferenciar un producto o servicio de otros en el mercado.",
+          "Registrarla otorga la propiedad y el uso exclusivo del signo: podés usarla, defenderla contra usos no autorizados de terceros, licenciar su uso, venderla total o parcialmente y ejercer las acciones legales necesarias para protegerla."
+        ]
+      },
+      {
+        "id": "quien-puede",
+        "title": "¿Quién puede registrar una marca y qué se puede registrar?",
+        "body": [
+          "Cualquier persona física o jurídica puede solicitar el registro de una marca. Algunos sectores, además, exigen acreditar el registro para operar, como la Dirección Nacional de Aduanas en Argentina.",
+          "Se puede registrar una amplia variedad de signos, siempre que tengan capacidad distintiva: palabras, imágenes, logotipos y combinaciones de colores, entre otros."
+        ]
+      }
+    ],
+    "stepsTitle": "Paso a paso",
+    "steps": [
+      {
+        "name": "Consulta de disponibilidad",
+        "text": "Antes de presentar, se analiza si la marca está disponible y si puede registrarse en las clases que te interesan. Con nosotros, el informe de viabilidad es gratis."
+      },
+      {
+        "name": "Elección de las clases",
+        "text": "Se definen las clases de la Clasificación de Niza que corresponden a tus productos o servicios. Cada clase es una solicitud."
+      },
+      {
+        "name": "Preparación y presentación",
+        "text": "Se prepara la solicitud y se presenta ante el Instituto Nacional de la Propiedad Industrial (INPI)."
+      },
+      {
+        "name": "Publicación",
+        "text": "La solicitud se publica en el boletín oficial para que terceros puedan conocerla."
+      },
+      {
+        "name": "Plazo de oposición",
+        "text": "Durante los 30 días siguientes a la publicación, quien se considere afectado puede presentar una oposición."
+      },
+      {
+        "name": "Seguimiento y concesión",
+        "text": "Se sigue el trámite hasta la concesión del registro. Si no hay oposiciones, el proceso suele tomar alrededor de 18 meses."
+      },
+      {
+        "name": "Vigencia, declaración de uso y renovación",
+        "text": "El registro vale 10 años desde la concesión y se renueva indefinidamente por períodos iguales. Te avisamos cuando corresponde presentar la declaración de uso y la renovación."
+      }
+    ],
+    "sections2": [
+      {
+        "id": "clases",
+        "title": "Las clases de Niza",
+        "body": [
+          "Cada solicitud de marca se dirige a una clase específica de productos o servicios según la Clasificación de Niza, que tiene 34 clases de productos y 11 de servicios. Si tu marca abarca rubros distintos, puede necesitar más de una clase."
+        ]
+      },
+      {
+        "id": "oposiciones",
+        "title": "¿Qué pasa si alguien intenta registrar una marca parecida a la mía?",
+        "body": [
+          "Podés oponerte a cualquier solicitud de registro de una marca similar o idéntica dentro de los 30 días de su publicación. Te acompañamos en todo el proceso de oposición y en la defensa de tus derechos."
+        ]
+      },
+      {
+        "id": "uso",
+        "title": "¿Cuándo conviene empezar a usar la marca?",
+        "body": [
+          "Es aconsejable empezar a usar la marca una vez obtenido el registro, para asegurar la protección legal completa."
+        ]
+      },
+      {
+        "id": "exterior",
+        "title": "¿El registro vale en otros países?",
+        "body": [
+          "No. El registro de marcas tiene validez territorial: protege en el país donde se otorga. Si necesitás protección internacional, gestionamos el registro en cada país donde quieras proteger tu marca."
+        ]
+      }
+    ],
+    "costTitle": "¿Cuánto cuesta registrar una marca con nosotros?",
+    "costBody": "El registro cuesta {price} por clase, más IVA y tasas oficiales. El informe de viabilidad en Argentina es gratis en todas las clases. Podés iniciarlo online eligiendo las clases y pagando con Mercado Pago.",
+    "includesTitle": "Qué incluye",
+    "includes": [
+      "Preparación y presentación de la solicitud",
+      "Seguimiento del trámite",
+      "Aviso de publicación de la marca en el boletín oficial",
+      "Avisos de posibles oposiciones de terceros durante 10 años",
+      "Custodia de la marca",
+      "Aviso de declaración de uso y de renovación",
+      "Honorarios profesionales"
+    ],
+    "ctaTitle": "¿Empezamos por tu marca?",
+    "ctaBody": "Consultá gratis si está disponible o iniciá el registro online.",
+    "ctaPrimary": "Consultá disponibilidad gratis",
+    "ctaSecondary": "Registrá tu marca online",
+    "ctaNice": "Ver las 45 clases de Niza",
+    "disclaimer": "Información general. No reemplaza el asesoramiento sobre tu caso concreto."
+  },
+  "Nice": {
+    "eyebrow": "Registro de marcas",
+    "title": "Clasificación de Niza: las 45 clases de marcas",
+    "intro": "Para registrar una marca en Argentina hay que indicar en qué clases de la Clasificación Internacional de Niza se va a usar. Son 45: de la 1 a la 34 corresponden a productos y de la 35 a la 45, a servicios. Cada clase es una solicitud de registro.",
+    "howTitle": "¿Cómo elegir las clases?",
+    "how": [
+      "Pensá en todo lo que vas a ofrecer con la marca, no solo en tu producto principal. Una misma marca puede necesitar varias clases: por ejemplo, ropa (clase 25) y su publicidad o comercialización (clase 35).",
+      "Si tenés dudas, hacé la consulta gratuita de disponibilidad: revisamos tu actividad y te indicamos qué clases corresponden."
+    ],
+    "products": "Productos (clases 1 a 34)",
+    "services": "Servicios (clases 35 a 45)",
+    "classLabel": "Clase {n}",
+    "source": "Títulos abreviados de la Clasificación Internacional de Niza (OMPI). Para la lista completa de productos y servicios de cada clase, consultá la edición vigente.",
+    "ctaTitle": "¿No sabés qué clases necesita tu marca?",
+    "ctaBody": "Contanos a qué te dedicás y te respondemos sin cargo con las clases que corresponden y si la marca está disponible.",
+    "ctaPrimary": "Consultá disponibilidad gratis",
+    "ctaSecondary": "Registrá tu marca online",
+    "guideLink": "Guía: cómo registrar una marca en Argentina"
+  },
+  "Breadcrumbs": {
+    "label": "Ruta de navegación",
+    "home": "Inicio",
+    "services": "Servicios",
+    "guide": "Cómo registrar una marca",
+    "nice": "Clases de Niza"
+  },
+  "OtherServices": {
+    "title": "Otros servicios",
+    "guide": "Guía: cómo registrar una marca en Argentina",
+    "nice": "Las 45 clases de Niza"
+  },
+  "ContactInfo": {
+    "title": "Datos de contacto",
+    "address": "Dirección",
+    "phone": "Teléfono",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "addressValue": "Av. del Libertador 5990, piso 3, oficina 308, Ciudad Autónoma de Buenos Aires, Argentina"
+  },
+  "BrandHelp": {
+    "nice": "¿Qué clase elegir? Ver las 45 clases de Niza",
+    "guide": "Cómo es el trámite paso a paso"
   }
 }

@@ -1,46 +1,46 @@
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import { routing } from "@/i18n/routing"
+import { type AppPathname, routing } from "@/i18n/routing"
 
-// Dominio canonico. Todas las URLs absolutas (canonical, hreflang, sitemap, JSON-LD, Open Graph)
+// Dominio canonico, sin www (en Vercel, www y lmlegales.vercel.app ya redirigen aca). Todas las URLs absolutas (canonical, hreflang, sitemap, JSON-LD, Open Graph)
 // salen de aca. Se puede pisar con NEXT_PUBLIC_SITE_URL (por ejemplo en un preview de Vercel).
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.lmlegales.com.ar"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://lmlegales.com.ar"
 ).replace(/\/$/, "")
 
 export const SITE_NAME = "Litvin Marzorati Legales"
 
 export type Locale = (typeof routing.locales)[number]
 
-// Cada pagina indexable con su ruta en cada idioma. Las legales tienen slug propio por idioma;
-// la version cruzada (/en/politica-privacidad, /es/terms-of-use) redirige en next.config.js.
+// Cada pagina indexable y su ruta interna (carpeta en src/app/[locale]). El slug publico de cada
+// idioma sale de routing.pathnames (src/i18n/routing.ts): hay una sola fuente de verdad.
 export const PAGES = {
-  home: { es: "", en: "" },
-  about: { es: "/about", en: "/about" },
-  contact: { es: "/contacto", en: "/contacto" },
-  availability: {
-    es: "/consulta-disponibilidad",
-    en: "/consulta-disponibilidad",
-  },
-  brandRegister: { es: "/brand-register", en: "/brand-register" },
-  serviceIP: {
-    es: "/servicios/propiedad-intelectual",
-    en: "/servicios/propiedad-intelectual",
-  },
-  serviceGeneral: {
-    es: "/servicios/asesoramiento-general",
-    en: "/servicios/asesoramiento-general",
-  },
-  serviceInternet: { es: "/servicios/internet", en: "/servicios/internet" },
-  serviceStartups: {
-    es: "/servicios/emprendedores",
-    en: "/servicios/emprendedores",
-  },
-  serviceAI: { es: "/servicios/metaverso-e-ia", en: "/servicios/metaverso-e-ia" },
-  privacy: { es: "/politica-privacidad", en: "/privacy-policy" },
-  disclaimer: { es: "/descargo-de-responsabilidad", en: "/disclaimer" },
-  terms: { es: "/condiciones-de-uso", en: "/terms-of-use" },
-} as const satisfies Record<string, Record<Locale, string>>
+  home: "/",
+  about: "/about",
+  contact: "/contacto",
+  availability: "/consulta-disponibilidad",
+  brandRegister: "/brand-register",
+  guide: "/como-registrar-una-marca",
+  niceClasses: "/clases-de-niza",
+  serviceIP: "/servicios/propiedad-intelectual",
+  serviceGeneral: "/servicios/asesoramiento-general",
+  serviceInternet: "/servicios/internet",
+  serviceStartups: "/servicios/emprendedores",
+  serviceAI: "/servicios/metaverso-e-ia",
+  privacy: "/politica-privacidad",
+  disclaimer: "/descargo-de-responsabilidad",
+  terms: "/condiciones-de-uso",
+} as const satisfies Record<string, AppPathname>
+
+/**
+ * Ruta publica (con prefijo de idioma) de una ruta interna: localePath("es", "/about") -> "/es/sobre-nosotros".
+ * Acepta tambien rutas que no estan en el mapa (las devuelve con el prefijo) y un ancla opcional.
+ */
+export const localePath = (locale: string, href: string, hash?: string) => {
+  const entry = (routing.pathnames as Record<string, string | Record<string, string>>)[href]
+  const slug = entry === undefined ? href : typeof entry === "string" ? entry : entry[locale]
+  return `/${locale}${slug === "/" ? "" : slug}${hash ? `#${hash}` : ""}`
+}
 
 export type PageKey = keyof typeof PAGES
 
@@ -54,7 +54,7 @@ export const SERVICE_PAGES = [
 
 /** URL absoluta de una pagina en un idioma. */
 export const pageUrl = (page: PageKey, locale: Locale) =>
-  `${SITE_URL}/${locale}${PAGES[page][locale]}`
+  `${SITE_URL}${localePath(locale, PAGES[page])}`
 
 /** hreflang de una pagina: un enlace por idioma mas x-default (espanol, el idioma por defecto). */
 export const pageAlternates = (page: PageKey) => ({
@@ -86,7 +86,7 @@ export const ogImages = (locale: Locale) => [
 export async function buildMetadata(
   page: PageKey,
   locale: Locale,
-  options: { noindex?: boolean } = {}
+  options: { noindex?: boolean; absoluteTitle?: boolean } = {}
 ): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "Metadata" })
   const title = t(`${page}.title`)
@@ -95,8 +95,8 @@ export async function buildMetadata(
   const images = ogImages(locale)
 
   return {
-    // La home lleva el titulo completo, sin el sufijo de la plantilla.
-    title: page === "home" ? { absolute: title } : title,
+    // La home (y los titulos largos de las guias) van completos, sin el sufijo de la plantilla.
+    title: page === "home" || options.absoluteTitle ? { absolute: title } : title,
     description,
     alternates: {
       canonical: url,
@@ -133,3 +133,9 @@ export type LocalePageProps = { params: Promise<{ locale: string }> }
 
 /** El layout ya devolvio 404 para cualquier otro valor: aca el locale siempre es valido. */
 export const asLocale = (locale: string) => locale as Locale
+
+/** Precio formateado para mostrar ("$300.000" en espanol, "ARS 300,000" en ingles). */
+export const formatArs = (value: number, locale: string) =>
+  locale === "es"
+    ? "$" + value.toLocaleString("es-AR", { maximumFractionDigits: 0 })
+    : "ARS " + value.toLocaleString("en-US", { maximumFractionDigits: 0 })

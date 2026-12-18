@@ -3,6 +3,8 @@ import { useTranslations } from "next-intl"
 import { asLocale, buildMetadata, type LocalePageProps } from "@/lib/seo"
 import { setRequestLocale } from "next-intl/server"
 import { use } from "react"
+import JsonLd from "@/components/seo/JsonLd"
+import { trademarkOfferSchema } from "@/lib/structured-data"
 import React from "react"
 import SectionContainer from "./SectionContainer"
 import { ToastContainer } from "react-toastify"
@@ -19,6 +21,7 @@ const BrandRegister = ({ params }: LocalePageProps) => {
   const tNav = useTranslations("Nav")
   return (
     <>
+      <JsonLd data={trademarkOfferSchema(locale)} />
       <ToastContainer
 
         autoClose={3000}

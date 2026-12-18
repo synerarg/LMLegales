@@ -46,7 +46,6 @@ export default async function OpengraphImage({
           fontFamily: "Poppins",
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={logoSrc} width={204} height={120} alt="" />
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ fontFamily: "DM Serif", fontSize: 64, lineHeight: 1.1, maxWidth: 960 }}>

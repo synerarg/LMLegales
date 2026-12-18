@@ -6,7 +6,9 @@ import {
 } from "@/components/ui/accordion"
 import { buttonVariants } from "@/components/ui/button"
 import { Mail, Plus } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
+import { ArrowRight } from "lucide-react"
+import { localePath } from "@/lib/seo"
 import Link from "next/link"
 
 export type Question = {
@@ -55,6 +57,8 @@ const WhatsappIcon = () => (
 )
 
 export default function FAQ({ questions, subtitle, title }: FAQProps) {
+  const locale = useLocale()
+  const tOther = useTranslations("OtherServices")
   return (
     <section className="main-padding py-20 lg:py-28">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-24">
@@ -99,6 +103,19 @@ export default function FAQ({ questions, subtitle, title }: FAQProps) {
               </Link>
             </div>
           </div>
+
+          {/* Enlace a la guia completa: lleva autoridad de la home a la pagina que responde en detalle. */}
+          <Link
+            href={localePath(locale, "/como-registrar-una-marca")}
+            className="group inline-flex items-center gap-2 w-fit text-base font-medium text-fg-primary border-b border-border-control pb-1 hover:border-fg-primary motion-safe:transition-colors"
+          >
+            {tOther("guide")}
+            <ArrowRight
+              aria-hidden="true"
+              strokeWidth={1.5}
+              className="h-5 w-5 motion-safe:transition-transform duration-200 group-hover:translate-x-1"
+            />
+          </Link>
         </div>
 
         {/* Columna derecha: un solo acordeon para que haya una unica respuesta abierta a la vez. */}

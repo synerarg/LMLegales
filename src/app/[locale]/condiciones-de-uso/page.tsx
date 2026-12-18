@@ -1,6 +1,7 @@
 import Nav from "@/components/Nav";
 import Heading from "@/components/text/Heading";
 import { useTranslations } from "next-intl"
+import TermsOfUseEn from "@/components/legal/TermsOfUseEn"
 import { asLocale, buildMetadata, type LocalePageProps } from "@/lib/seo"
 import { setRequestLocale } from "next-intl/server"
 import { use } from "react"
@@ -10,16 +11,14 @@ export async function generateMetadata({ params }: LocalePageProps) {
   return buildMetadata("terms", asLocale(locale))
 }
 
-export default function Condiciones({ params }: LocalePageProps) {
-  const locale = asLocale(use(params).locale)
-  setRequestLocale(locale)
+const TermsOfUseEs = ({ locale }: { locale: string }) => {
 
     const tNav = useTranslations('Nav');
     const t = useTranslations("Terms");
     let txt =
     {
       "txt1": "ACUERDO A LOS TÉRMINOS",
-      "txt2": "Estos Términos de uso constituyen un acuerdo legalmente vinculante hecho entre usted, ya sea personalmente o en nombre de una entidad, y Litvin Marzorati Legales,en relación con su acceso y uso del sitio web https://www.lmlegales.com.ar/, así como cualquier otro formulario de medios o canal relacionado, vinculado o conectado a los mismos. Usted acepta que al acceder al Sitio, ha leído, entendido y aceptado estar obligado por todos estos Términos de uso. Si no está de acuerdo con todos estos Términos de uso, entonces se le prohíbe usar el Sitio y debe interrumpir el uso inmediatamente.",
+      "txt2": "Estos Términos de uso constituyen un acuerdo legalmente vinculante hecho entre usted, ya sea personalmente o en nombre de una entidad, y Litvin Marzorati Legales,en relación con su acceso y uso del sitio web https://lmlegales.com.ar/, así como cualquier otro formulario de medios o canal relacionado, vinculado o conectado a los mismos. Usted acepta que al acceder al Sitio, ha leído, entendido y aceptado estar obligado por todos estos Términos de uso. Si no está de acuerdo con todos estos Términos de uso, entonces se le prohíbe usar el Sitio y debe interrumpir el uso inmediatamente.",
       "txt3": "Los términos y condiciones suplementarios o documentos que se pueden publicar en el Sitio de vez en cuando se incorporan expresamente en el presente documento por referencia. Nos reservamos el derecho de realizar cambios o modificaciones en estos Términos en cualquier momento por cualquier motivo. Es su responsabilidad revisar periódicamente estos Términos de uso para mantenerse informado de las actualizaciones. Usted estará sujeto a los cambios en cualquier Términos de uso revisado del sitio después de la fecha en que se publiquen.",
       "txt4": "La información proporcionada en el sitio no está destinada a su distribución o uso por ninguna persona o entidad en ninguna jurisdicción o país donde dicha distribución o uso sería contrario a la ley o regulación o que nos sometería a cualquier requisito de registro. Aquellos que eligen acceder al sitio desde otros lugares lo hacen por iniciativa propia y son los únicos responsables del cumplimiento de las leyes locales.",
       "txt5": "DERECHOS DE PROPIEDAD INTELECTUAL",
@@ -80,7 +79,7 @@ export default function Condiciones({ params }: LocalePageProps) {
         txt = 
         {
             "txt1": "AGREEMENT TO TERMS",
-            "txt2": "These Terms of Use constitute a legally binding agreement made between you, whether personally or on behalf of an entity, and Litvin Marzorati Legales, concerning your access and use of the website https://www.lmlegales.com.ar/, as well as any other media form, media channel, mobile website, or mobile application related, linked, or otherwise connected thereto. You agree that by accessing the Site, you have read, understood, and agreed to be bound by all of these Terms of Use. If you do not agree with all of these Terms of Use, then you are expressly prohibited from using the Site and you must discontinue use immediately.",
+            "txt2": "These Terms of Use constitute a legally binding agreement made between you, whether personally or on behalf of an entity, and Litvin Marzorati Legales, concerning your access and use of the website https://lmlegales.com.ar/, as well as any other media form, media channel, mobile website, or mobile application related, linked, or otherwise connected thereto. You agree that by accessing the Site, you have read, understood, and agreed to be bound by all of these Terms of Use. If you do not agree with all of these Terms of Use, then you are expressly prohibited from using the Site and you must discontinue use immediately.",
             "txt3": "Supplemental terms and conditions or documents that may be posted on the Site from time to time are hereby expressly incorporated herein by reference. We reserve the right, in our sole discretion, to make changes or modifications to these Terms at any time and for any reason. It is your responsibility to periodically review these Terms of Use to stay informed of updates. You will be subject to, and will be deemed to have been made aware of and to have accepted, the changes in any revised Terms of Use by your continued use of the Site after the date such revised Terms of Use are posted.",
             "txt4": "The information provided on the Site is not intended for distribution to or use by any person or entity in any jurisdiction or country where such distribution or use would be contrary to law or regulation or which would subject us to any registration requirement within such jurisdiction or country. Those who choose to access the Site from other locations do so on their own initiative and are solely responsible for compliance with local laws.",
             "txt5": "INTELLECTUAL PROPERTY RIGHTS",
@@ -111,7 +110,7 @@ export default function Condiciones({ params }: LocalePageProps) {
             "txt30": "SITE MANAGEMENT",
             "txt31": "We reserve the right, but not the obligation, to: (1) monitor the Site for violations of these Terms of Use; (2) take appropriate legal action against anyone who, in our sole discretion, violates the law or these Terms of Use, including without limitation, reporting such user to law enforcement authorities; (3) in our sole discretion and without limitation, refuse, restrict access to, limit the availability of, or disable (to the extent technologically feasible) any of your Contributions or any portion thereof; (4) in our sole discretion and without limitation, notice, or liability, to remove from the Site or otherwise disable all files and content that are excessive in size or are in any way burdensome to our systems; and (5) otherwise manage the Site in a manner designed to protect our rights and property and to facilitate the proper functioning of the Site.",
             "txt32": "PRIVACY POLICY",
-            "txt33": "We care about data privacy and security. Please review our Privacy Policy: www.lmlegales.com.ar/privacy-policy. By using the Site, you agree to be bound by our Privacy Policy, which is incorporated into these Terms of Use. Please be advised the Site is hosted in Argentina. If you access the Site from any other region of the world with laws or other requirements governing personal data collection, use, or disclosure that differ from applicable laws in Argentina, then through your continued use of the Site, you are transferring your data to Argentina, and you agree to have your data transferred to and processed in Argentina.",
+            "txt33": "We care about data privacy and security. Please review our Privacy Policy: lmlegales.com.ar/en/privacy-policy. By using the Site, you agree to be bound by our Privacy Policy, which is incorporated into these Terms of Use. Please be advised the Site is hosted in Argentina. If you access the Site from any other region of the world with laws or other requirements governing personal data collection, use, or disclosure that differ from applicable laws in Argentina, then through your continued use of the Site, you are transferring your data to Argentina, and you agree to have your data transferred to and processed in Argentina.",
             "txt34": "TERM AND TERMINATION",
             "txt35": "These Terms of Use shall remain in full force and effect while you use the Site. WITHOUT LIMITING ANY OTHER PROVISION OF THESE TERMS OF USE, WE RESERVE THE RIGHT TO, IN OUR SOLE DISCRETION AND WITHOUT NOTICE OR LIABILITY, DENY ACCESS TO AND USE OF THE SITE (INCLUDING BLOCKING CERTAIN IP ADDRESSES), TO ANY PERSON FOR ANY REASON OR FOR NO REASON, INCLUDING WITHOUT LIMITATION FOR BREACH OF ANY REPRESENTATION, WARRANTY, OR COVENANT CONTAINED IN THESE TERMS OF USE OR OF ANY APPLICABLE LAW OR REGULATION. WE MAY TERMINATE YOUR USE OR PARTICIPATION IN THE SITE OR DELETE YOUR ACCOUNT AND ANY CONTENT OR INFORMATION THAT YOU POSTED AT ANY TIME, WITHOUT WARNING, IN OUR SOLE DISCRETION.",
             "txt36": "If we terminate or suspend your account for any reason, you are prohibited from registering and creating a new account under your name, a fake or borrowed name, or the name of any third party, even if you may be acting on behalf of the third party. In addition to terminating or suspending your account, we reserve the right to take appropriate legal action, including without limitation pursuing civil, criminal, and injunctive redress.",
@@ -207,3 +206,9 @@ export default function Condiciones({ params }: LocalePageProps) {
       </div>
     )
   }
+
+export default function Page({ params }: LocalePageProps) {
+  const locale = asLocale(use(params).locale)
+  setRequestLocale(locale)
+  return locale === "en" ? <TermsOfUseEn /> : <TermsOfUseEs locale={locale} />
+}

@@ -14,7 +14,30 @@ const textLength = (m: UIMessage) =>
     0
   )
 
+// Limite de frecuencia por IP en memoria: frena el abuso simple. En Vercel cada instancia lleva su
+// propia cuenta, asi que no es un limite global; para eso, Vercel Firewall (rate limiting) o Upstash.
+const WINDOW_MS = 10 * 60 * 1000
+const MAX_REQUESTS = 30
+const hits = new Map<string, number[]>()
+
+function rateLimited(ip: string) {
+  const now = Date.now()
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS)
+  recent.push(now)
+  hits.set(ip, recent)
+  if (hits.size > 5000) hits.clear()
+  return recent.length > MAX_REQUESTS
+}
+
 export async function POST(request: Request) {
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip") ||
+    "unknown"
+  if (rateLimited(ip)) {
+    return Response.json({ error: "Too many requests" }, { status: 429 })
+  }
+
   let messages: Array<UIMessage>
   try {
     ;({ messages } = await request.json())

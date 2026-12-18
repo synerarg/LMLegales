@@ -25,7 +25,7 @@ export default function NotFound() {
         </h1>
         <p className="text-fg-secondary text-lg max-w-xl">{t("body")}</p>
         <div className="flex flex-col sm:flex-row gap-4 pt-2">
-          <CtaButton url="" locale={locale} text={t("home")} />
+          <CtaButton url="/" locale={locale} text={t("home")} />
           <CtaButton variant="outline" url="/contacto" locale={locale} text={t("contact")} />
         </div>
       </section>

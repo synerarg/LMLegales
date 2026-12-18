@@ -1,6 +1,7 @@
 import Nav from "@/components/Nav"
 import Heading from "@/components/text/Heading"
 import { useTranslations } from "next-intl"
+import PrivacyPolicyEn from "@/components/legal/PrivacyPolicyEn"
 import { asLocale, buildMetadata, type LocalePageProps } from "@/lib/seo"
 import { setRequestLocale } from "next-intl/server"
 import { use } from "react"
@@ -10,9 +11,7 @@ export async function generateMetadata({ params }: LocalePageProps) {
   return buildMetadata("privacy", asLocale(locale))
 }
 
-const PrivacyPolicy = ({ params }: LocalePageProps) => {
-  const locale = asLocale(use(params).locale)
-  setRequestLocale(locale)
+const PrivacyPolicyEs = ({ locale }: { locale: string }) => {
   const tNav = useTranslations("Nav")
   const t = useTranslations("Privacidad")
   let txt = {
@@ -180,4 +179,8 @@ const PrivacyPolicy = ({ params }: LocalePageProps) => {
   )
 }
 
-export default PrivacyPolicy
+export default function Page({ params }: LocalePageProps) {
+  const locale = asLocale(use(params).locale)
+  setRequestLocale(locale)
+  return locale === "en" ? <PrivacyPolicyEn /> : <PrivacyPolicyEs locale={locale} />
+}

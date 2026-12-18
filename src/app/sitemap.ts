@@ -14,6 +14,8 @@ const PRIORITY: Record<PageKey, number> = {
   serviceGeneral: 0.8,
   availability: 0.8,
   brandRegister: 0.8,
+  guide: 0.9,
+  niceClasses: 0.8,
   about: 0.7,
   contact: 0.7,
   privacy: 0.2,

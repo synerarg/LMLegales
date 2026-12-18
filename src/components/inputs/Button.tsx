@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 import type { VariantProps } from "class-variance-authority"
 import Link from "next/link"
+import { localePath } from "@/lib/seo"
 
 const CtaButton = ({
   text,
@@ -18,7 +19,7 @@ const CtaButton = ({
 }) => {
   return (
     <Link
-      href={"/" + (locale || "") + url}
+      href={localePath(locale, url)}
       className={cn(buttonVariants({ variant }), className)}
     >
       <span>{text}</span>

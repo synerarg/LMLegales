@@ -1,14 +1,32 @@
 import createNextIntlPlugin from "next-intl/plugin"
+import { pathnames } from "./src/i18n/pathnames.mjs"
 
 const withNextIntl = createNextIntlPlugin()
 
-// Las paginas legales tienen un slug por idioma. La version cruzada (/en/politica-privacidad,
-// /es/terms-of-use) mostraba el texto en otro idioma y duplicaba contenido: ahora redirige.
-const legalSlugs = [
-  { es: "politica-privacidad", en: "privacy-policy" },
-  { es: "descargo-de-responsabilidad", en: "disclaimer" },
-  { es: "condiciones-de-uso", en: "terms-of-use" },
-]
+// Redirecciones 308 hacia el slug localizado de cada pagina (src/i18n/pathnames.mjs):
+// - la ruta interna vieja: /es/about -> /es/sobre-nosotros, /en/servicios/internet -> /en/services/internet-law
+// - el slug del otro idioma: /es/privacy-policy -> /es/politica-privacidad, /en/contacto -> /en/contact
+// El middleware de next-intl ya redirige, pero con 307 (temporal); estas son permanentes y pasan la
+// autoridad de las URLs ya indexadas.
+const locales = ["es", "en"]
+const localizedRedirects = () => {
+  const bySource = new Map()
+  for (const [internal, value] of Object.entries(pathnames)) {
+    const slug = (locale) => (typeof value === "string" ? value : value[locale])
+    for (const locale of locales) {
+      const target = slug(locale)
+      const candidates = [internal, ...locales.map(slug)]
+      for (const from of candidates) {
+        if (from === target || from === "/") continue
+        const source = `/${locale}${from}`
+        if (!bySource.has(source)) {
+          bySource.set(source, { source, destination: `/${locale}${target}`, permanent: true })
+        }
+      }
+    }
+  }
+  return [...bySource.values()]
+}
 
 // Imagenes de /public sin hash en el nombre: se cachean una semana y se revalidan en segundo plano.
 // Si se reemplaza una imagen conviene cambiarle el nombre para que se vea al instante.
@@ -48,7 +66,7 @@ const nextConfig = {
       },
       {
         source: "/nosotros",
-        destination: "/es/about",
+        destination: "/es/sobre-nosotros",
         permanent: true,
       },
       {
@@ -61,10 +79,7 @@ const nextConfig = {
         destination: "/:locale",
         permanent: true,
       },
-      ...legalSlugs.flatMap(({ es, en }) => [
-        { source: `/en/${es}`, destination: `/en/${en}`, permanent: true },
-        { source: `/es/${en}`, destination: `/es/${es}`, permanent: true },
-      ]),
+      ...localizedRedirects(),
     ]
   },
   async headers() {

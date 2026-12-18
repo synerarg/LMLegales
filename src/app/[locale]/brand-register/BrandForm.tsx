@@ -8,7 +8,9 @@ import { Button } from "@/components/ui/button"
 import { BrandFormSchema } from "@/lib/validations/Forms"
 import { ZodError } from "zod"
 import { toast } from "react-toastify"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
+import Link from "next/link"
+import { localePath } from "@/lib/seo"
 import { calculateBasePrice, calculateBrandPrice } from "@/lib/pricing"
 
 type BrandFormProps = {
@@ -20,6 +22,8 @@ const BrandForm = ({ setIsOpen }: BrandFormProps) => {
   // The quantity of classes is how many of them are checked.
   const [selectedClasses, setSelectedClasses] = useState<number[]>([])
   const tBrandRegister = useTranslations("brand-register")
+  const tHelp = useTranslations("BrandHelp")
+  const locale = useLocale()
   const [formData, setFormData] = useState({
     name: "",
     type: "",
@@ -99,6 +103,22 @@ const BrandForm = ({ setIsOpen }: BrandFormProps) => {
               />
               <p className="text-sm text-fg-secondary">
                 {tBrandRegister("chatbot-help")}
+              </p>
+              <p className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                <Link
+                  href={localePath(locale, "/clases-de-niza")}
+                  target="_blank"
+                  className="font-medium text-fg-primary underline underline-offset-4"
+                >
+                  {tHelp("nice")}
+                </Link>
+                <Link
+                  href={localePath(locale, "/como-registrar-una-marca")}
+                  target="_blank"
+                  className="font-medium text-fg-primary underline underline-offset-4"
+                >
+                  {tHelp("guide")}
+                </Link>
               </p>
               <CheckboxGrid
                 selectedClasses={selectedClasses}

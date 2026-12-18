@@ -1,8 +1,9 @@
 import { getTranslations } from "next-intl/server"
 import { teamData } from "@/utils/team-data"
+import { NICE_CLASSES } from "@/utils/nice-classes"
+import { PRICE_PER_CLASS } from "./pricing"
 import {
   type Locale,
-  type PageKey,
   SERVICE_PAGES,
   SITE_NAME,
   SITE_URL,
@@ -152,59 +153,108 @@ export async function siteSchema(locale: Locale) {
   }
 }
 
-/** Migas de pan: Inicio > [intermedias] > pagina actual. */
-export async function breadcrumbSchema(
-  locale: Locale,
-  trail: { page: PageKey; name: string }[]
-) {
-  const tNav = await getTranslations({ locale, namespace: "Nav" })
-  const items = [{ name: tNav("inicio"), url: pageUrl("home", locale) }].concat(
-    trail.map((t) => ({ name: t.name, url: pageUrl(t.page, locale) }))
-  )
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: item.url,
-    })),
-  }
-}
-
-/** Pagina de servicio: el Service, quien lo presta y sus migas de pan. */
+/** Pagina de servicio: el Service y quien lo presta. Las migas de pan las pone <Breadcrumbs>. */
 export async function serviceSchema(
   locale: Locale,
   page: (typeof SERVICE_PAGES)[number],
   name: string
 ) {
   const tMeta = await getTranslations({ locale, namespace: "Metadata" })
-  const tNav = await getTranslations({ locale, namespace: "Nav" })
-  return [
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "@id": `${pageUrl(page, locale)}#service`,
-      name,
-      serviceType: name,
-      description: tMeta(`${page}.description`),
-      url: pageUrl(page, locale),
-      inLanguage: locale,
-      provider: { "@id": ORG_ID },
-      areaServed: { "@type": "Country", name: "Argentina" },
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${pageUrl(page, locale)}#service`,
+    name,
+    serviceType: name,
+    description: tMeta(`${page}.description`),
+    url: pageUrl(page, locale),
+    inLanguage: locale,
+    provider: { "@id": ORG_ID },
+    areaServed: { "@type": "Country", name: "Argentina" },
+  }
+}
+
+/** Registro de marca online: el servicio con su precio por clase (el mismo que cobra el checkout). */
+export async function trademarkOfferSchema(locale: Locale) {
+  const tMeta = await getTranslations({ locale, namespace: "Metadata" })
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${pageUrl("brandRegister", locale)}#service`,
+    name: tMeta("brandRegister.title"),
+    serviceType: locale === "es" ? "Registro de marca" : "Trademark registration",
+    description: tMeta("brandRegister.description"),
+    url: pageUrl("brandRegister", locale),
+    provider: { "@id": ORG_ID },
+    areaServed: { "@type": "Country", name: "Argentina" },
+    offers: {
+      "@type": "Offer",
+      url: pageUrl("brandRegister", locale),
+      priceCurrency: "ARS",
+      price: PRICE_PER_CLASS,
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: PRICE_PER_CLASS,
+        priceCurrency: "ARS",
+        valueAddedTaxIncluded: false,
+        unitText: locale === "es" ? "por clase de Niza, más IVA y tasas oficiales" : "per Nice class, plus VAT and official fees",
+      },
+      seller: { "@id": ORG_ID },
     },
-    await breadcrumbSchema(locale, [
-      { page: "home", name: tNav("servicios") },
-      { page, name },
-    ]).then((b) => ({
-      // "Servicios" no tiene pagina propia: la miga intermedia apunta a la seccion de la home.
-      ...b,
-      itemListElement: b.itemListElement.map((i) =>
-        i.position === 2 ? { ...i, item: `${pageUrl("home", locale)}#servicios` } : i
-      ),
+  }
+}
+
+/** Guia de registro: HowTo con los pasos (los mismos que se ven en la pagina). */
+export async function guideSchema(locale: Locale) {
+  const t = await getTranslations({ locale, namespace: "Guide" })
+  const tMeta = await getTranslations({ locale, namespace: "Metadata" })
+  const steps = t.raw("steps") as { name: string; text: string }[]
+  const url = pageUrl("guide", locale)
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "@id": `${url}#howto`,
+    name: t("title"),
+    description: tMeta("guide.description"),
+    inLanguage: locale,
+    url,
+    publisher: { "@id": ORG_ID },
+    estimatedCost: {
+      "@type": "MonetaryAmount",
+      currency: "ARS",
+      value: PRICE_PER_CLASS,
+    },
+    step: steps.map((s, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      name: s.name,
+      text: s.text,
+      url: `${url}#paso-${i + 1}`,
     })),
-  ]
+  }
+}
+
+/** Clases de Niza como conjunto de terminos definidos: facil de citar para buscadores con IA. */
+export async function niceSchema(locale: Locale) {
+  const t = await getTranslations({ locale, namespace: "Nice" })
+  const url = pageUrl("niceClasses", locale)
+  return {
+    "@context": "https://schema.org",
+    "@type": "DefinedTermSet",
+    "@id": `${url}#classes`,
+    name: t("title"),
+    description: t("intro"),
+    inLanguage: locale,
+    url,
+    publisher: { "@id": ORG_ID },
+    hasDefinedTerm: NICE_CLASSES.map((c) => ({
+      "@type": "DefinedTerm",
+      termCode: String(c.n),
+      name: t("classLabel", { n: c.n }),
+      description: c[locale],
+      url: `${url}#clase-${c.n}`,
+    })),
+  }
 }
 
 /** FAQPage a partir de las preguntas frecuentes de messages/{locale}.json. */

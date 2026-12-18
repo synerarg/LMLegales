@@ -22,7 +22,8 @@ This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-opti
 
 ## SEO y GEO
 
-- Dominio canónico: `NEXT_PUBLIC_SITE_URL` (por defecto `https://www.lmlegales.com.ar`).
+- Dominio canónico: `NEXT_PUBLIC_SITE_URL` (por defecto `https://lmlegales.com.ar`, sin www).
+- Slugs por idioma y sus redirecciones 308: `src/i18n/pathnames.mjs`. Para enlazar: `localePath(locale, "/ruta-interna")`.
 - Títulos y descripciones por página: `messages/{es,en}.json` → `Metadata`.
 - Rutas, canonical y hreflang: `src/lib/seo.ts`. Datos estructurados (JSON-LD): `src/lib/structured-data.ts`.
 - Archivos generados: `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/manifest.webmanifest`, `/{es,en}/opengraph-image`.

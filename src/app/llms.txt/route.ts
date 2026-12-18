@@ -1,8 +1,10 @@
 import es from "../../../messages/es.json"
 import en from "../../../messages/en.json"
 import { teamData } from "@/utils/team-data"
+import { NICE_CLASSES } from "@/utils/nice-classes"
+import { PRICE_PER_CLASS } from "@/lib/pricing"
 import { CONTACT, SOCIAL } from "@/lib/structured-data"
-import { type Locale, type PageKey, SERVICE_PAGES, SITE_NAME, SITE_URL, pageUrl } from "@/lib/seo"
+import { type Locale, type PageKey, SERVICE_PAGES, SITE_NAME, SITE_URL, formatArs, pageUrl } from "@/lib/seo"
 
 // llms.txt (https://llmstxt.org): resumen en Markdown para asistentes y buscadores con IA.
 // Se arma con los mismos textos del sitio (messages/*.json), asi no queda desactualizado.
@@ -66,10 +68,24 @@ function section(locale: Locale) {
     isEs ? "## Páginas principales" : "## Main pages",
     "",
     link("home", locale),
+    link("guide", locale),
+    link("niceClasses", locale),
     link("availability", locale),
     link("brandRegister", locale),
     link("about", locale),
     link("contact", locale),
+    "",
+    isEs ? "## Registro de marca en Argentina" : "## Trademark registration in Argentina",
+    "",
+    ...(m.Guide.summary as string[]).map((line) => `- ${line.replace("{price}", formatArs(PRICE_PER_CLASS, locale))}`),
+    "",
+    ...(m.Guide.steps as { name: string; text: string }[]).map(
+      (step, i) => `${i + 1}. ${step.name}: ${step.text}`
+    ),
+    "",
+    isEs ? "## Clases de Niza" : "## Nice classes",
+    "",
+    ...NICE_CLASSES.map((c) => `- ${isEs ? "Clase" : "Class"} ${c.n}: ${c[locale]}`),
     "",
     isEs ? "## Equipo" : "## Team",
     "",
