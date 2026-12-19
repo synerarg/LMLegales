@@ -1,15 +1,16 @@
 interface Props {
-   num: string,
-   title: string,
+  num: string
+  title: string
 }
 
-const HeroFact = ({num, title}: Props) => {
-    return (
-        <div className="flex flex-col items-start">
-            <h2 className="text-2xl sm:text-[2rem] font-semibold text-fg-primary">{num}</h2>
-            <h3 className="text-left text-sm sm:text-[1rem] font-medium text-fg-secondary">{title}</h3>
-        </div>
-    );
-};
+// Cifra destacada del hero. Son datos, no titulos: van en <p> para no ensuciar el esquema de encabezados.
+const HeroFact = ({ num, title }: Props) => {
+  return (
+    <div className="flex flex-col items-start">
+      <p className="text-2xl sm:text-[2rem] font-semibold text-fg-primary">{num}</p>
+      <p className="text-left text-sm sm:text-[1rem] font-medium text-fg-secondary">{title}</p>
+    </div>
+  )
+}
 
-export default HeroFact;
+export default HeroFact

@@ -7,6 +7,8 @@ import facebook from "../../../public/socials/facebook.svg"
 import logo from "../../../public/logo-new-cream.png"
 import { useTranslations, useLocale } from "next-intl"
 import Newsletter from "../inputs/Newsletter"
+import { localePath } from "@/lib/seo"
+import { GUIDES } from "@/content/guides"
 
 // Estructura tomada del footer de bgdlaw.ch: logo a la izquierda, columnas a la derecha con rotulos chicos
 // en mayusculas muy espaciadas, una linea fina y una fila de cierre con el copyright y los links legales.
@@ -18,6 +20,8 @@ const listClass =
 const Footer = () => {
   const t = useTranslations("Footer")
   const tToast = useTranslations("Toast")
+  const tCrumbs = useTranslations("Breadcrumbs")
+  const tPages = useTranslations("Pages")
   const locale = useLocale()
 
   return (
@@ -26,7 +30,7 @@ const Footer = () => {
         <div className="flex flex-col gap-12">
           <Image
             src={logo}
-            alt="Litvin Marzorati Legales logo"
+            alt="Litvin Marzorati Legales"
             width={200}
             className="h-[120.59px] w-[200px] object-contain object-left-top"
           ></Image>
@@ -46,29 +50,30 @@ const Footer = () => {
         </div>
 
         {/* La columna del medio mide lo que su rotulo, asi "Litvin Marzorati Legales" no se parte en dos lineas. */}
-        <div className="grid gap-12 sm:grid-cols-[minmax(0,1fr)_max-content_minmax(0,1fr)] sm:gap-10">
+        <div className="grid gap-12 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_max-content_minmax(0,1fr)_minmax(0,1fr)] sm:gap-10">
           <div>
             <h2 className={labelClass}>{t("services")}</h2>
             <div className={listClass}>
               <Link
-                href={"/" + (locale || "") + "/servicios/propiedad-intelectual"}
+                href={localePath(locale, "/servicios/propiedad-intelectual")}
               >
                 {t("intelectual")}
               </Link>
               <Link
-                href={"/" + (locale || "") + "/servicios/asesoramiento-general"}
+                href={localePath(locale, "/servicios/asesoramiento-general")}
               >
                 {t("general")}
               </Link>
-              <Link href={"/" + (locale || "") + "/servicios/internet"}>
+              <Link href={localePath(locale, "/servicios/internet")}>
                 {t("internet")}
               </Link>
-              <Link href={"/" + (locale || "") + "/servicios/emprendedores"}>
+              <Link href={localePath(locale, "/servicios/emprendedores")}>
                 {t("projects")}
               </Link>
-              <Link href={"/" + (locale || "") + "/servicios/metaverso-e-ia"}>
+              <Link href={localePath(locale, "/servicios/metaverso-e-ia")}>
                 {t("meta")}
               </Link>
+
             </div>
           </div>
 
@@ -77,17 +82,17 @@ const Footer = () => {
               Litvin Marzorati Legales
             </h2>
             <div className={listClass}>
-              <Link href={"/" + (locale || "") + "/" + "#inicio"}>
+              <Link href={localePath(locale, "/", "inicio")}>
                 {t("inicio")}
               </Link>
-              <Link href={"/" + (locale || "") + "/about"}>
+              <Link href={localePath(locale, "/about")}>
                 {t("sobreNos")}
               </Link>
-              <Link href={"/" + (locale || "") + "/contacto"}>
+              <Link href={localePath(locale, "/contacto")}>
                 {t("contact")}
               </Link>
               <Link
-                href={"/" + (locale || "") + "/consulta-disponibilidad"}
+                href={localePath(locale, "/consulta-disponibilidad")}
                 className="text-fg-on-dark"
               >
                 {t("availability")}
@@ -95,10 +100,27 @@ const Footer = () => {
               <Link
                 href={"https://calendly.com/ip-lmlegales"}
                 target="_blank"
+                rel="noopener noreferrer"
                 className="text-fg-on-dark"
               >
                 {t("reunion")}
               </Link>
+            </div>
+          </div>
+
+          <div>
+            <h2 className={labelClass}>{tPages("resources")}</h2>
+            <div className={listClass}>
+              <Link href={localePath(locale, "/como-registrar-una-marca")}>{tCrumbs("guide")}</Link>
+              {GUIDES.map((g) => (
+                <Link key={g.href} href={localePath(locale, g.href)}>
+                  {g.title[locale === "en" ? "en" : "es"]}
+                </Link>
+              ))}
+              <Link href={localePath(locale, "/clases-de-niza")}>{tCrumbs("nice")}</Link>
+              <Link href={localePath(locale, "/honorarios")}>{t("fees")}</Link>
+              <Link href={localePath(locale, "/preguntas-frecuentes")}>{t("faq")}</Link>
+              <Link href={localePath(locale, "/prensa")}>{t("press")}</Link>
             </div>
           </div>
 
@@ -109,18 +131,19 @@ const Footer = () => {
               <a href="mailto:info@lmlegales.com.ar">
                 Mail: info@lmlegales.com.ar
               </a>
-              <p>
-                Avenida del Libertador 5990, piso 3, Buenos Aires, Argentina
-              </p>
+              <p>Av. del Libertador 5990, piso 3, of. 308, C1428ARP, Buenos Aires, Argentina</p>
+              <p>{t("hours")}</p>
+              <p>{t("offices")}</p>
             </div>
             <div className="mt-6 flex gap-3 invert items-center opacity-70 w-fit">
               <Link
                 href={"https://www.instagram.com/lmlegales/"}
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 <Image
                   src={insta}
-                  alt="instagram link"
+                  alt="Instagram"
                   className="w-6 h-6 object-contain"
                 ></Image>
               </Link>
@@ -129,17 +152,22 @@ const Footer = () => {
                   "https://www.linkedin.com/company/litvin-marzorati-legales/?originalSubdomain=ar"
                 }
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 <Image
                   src={linkedin}
-                  alt="linkedin link"
+                  alt="LinkedIn"
                   className="w-6 h-6 object-contain"
                 ></Image>
               </Link>
-              <Link href={"https://www.facebook.com/Lmlegales"} target="_blank">
+              <Link
+                href={"https://www.facebook.com/Lmlegales"}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Image
                   src={facebook}
-                  alt="facebook socials"
+                  alt="Facebook"
                   className="w-6 h-6 object-contain"
                 ></Image>
               </Link>
@@ -152,28 +180,17 @@ const Footer = () => {
         <p>© {new Date().getFullYear()} · Litvin Marzorati Legales</p>
         <div className="flex flex-col gap-3 sm:flex-row sm:gap-8">
           <Link
-            href={
-              "/" +
-              (locale === "en" ? "en/privacy-policy" : "es/politica-privacidad")
-            }
+            href={localePath(locale, "/politica-privacidad")}
           >
             {t("privacy")}
           </Link>
           <Link
-            href={
-              "/" +
-              (locale === "en"
-                ? "en/disclaimer"
-                : "es/descargo-de-responsabilidad")
-            }
+            href={localePath(locale, "/descargo-de-responsabilidad")}
           >
             {t("disclaimer")}
           </Link>
           <Link
-            href={
-              "/" +
-              (locale === "en" ? "en/terms-of-use" : "es/condiciones-de-uso")
-            }
+            href={localePath(locale, "/condiciones-de-uso")}
           >
             {t("condiciones")}
           </Link>

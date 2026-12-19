@@ -20,7 +20,7 @@
     "fact3": "Consulta sin cargo",
     "cta1": "Registra tu marca",
     "cta2": "Consultá disponibilidad gratis",
-    "description": "Estudio especializado en propiedad intelectual y tecnología. Registramos, protegemos y defendemos marcas, patentes, software y derechos de autor en Argentina y en el mundo."
+    "description": "Estudio internacional de propiedad intelectual y tecnología. Registramos, protegemos y defendemos marcas, patentes, software y derechos de autor en Argentina y, con nuestra red de corresponsales, en 120 países."
   },
   "Awards": {
     "label": "Reconocimientos"
@@ -58,7 +58,12 @@
     "privacy": "Política de Privacidad",
     "condiciones": "Condiciones de uso",
     "disclaimer": "Descargo de responsabilidad",
-    "availability": "Consultar disponibilidad"
+    "availability": "Consultar disponibilidad",
+    "hours": "Lunes a viernes de 9 a 18 h",
+    "offices": "Oficinas en Buenos Aires, Posadas y Los Ángeles. Red de corresponsales en 120 países.",
+    "fees": "Honorarios",
+    "faq": "Preguntas frecuentes",
+    "press": "Prensa"
   },
   "AboutCards": {
     "title": "Nuestro equipo",
@@ -66,19 +71,23 @@
   },
   "Team": {
     "eyebrow": "El estudio",
-    "title": "Un estudio jurídico boutique con visión global",
-    "subtitle": "Nos especializamos en propiedad intelectual, derecho digital y nuevas tecnologías, con sede en Buenos Aires y alcance internacional.",
+    "title": "Un estudio internacional de propiedad intelectual y tecnología",
+    "subtitle": "Fundado en 2010 por Melisa Litvin y Osvaldo J. Marzorati. Sede en Buenos Aires, oficinas en Posadas y Los Ángeles, y una red de corresponsales en 120 países.",
     "positions": {
-      "melisa": "Abogada - Socia Fundadora y Directora General",
-      "osvaldo": "Abogado - Socio",
+      "melisa": "Socia fundadora y Directora General",
+      "osvaldo": "Socio cofundador",
+      "antonio": "Socio, oficina Posadas",
+      "paula": "Legal Project Manager y Jefa de Derecho de Autor",
       "constanza": "Abogada",
-      "antonio": "Abogado",
-      "federico": "Agente de Propiedad Intelectual e Industrial",
-      "nicole": "Agente de Propiedad Intelectual e Industrial",
-      "gladis": "Agente de Propiedad Intelectual",
-      "paula": "Gerente de oficina",
-      "kiara": "Asistente Administrativa"
-    }
+      "nicole": "Agente de la Propiedad Intelectual e Industrial",
+      "federico": "Agente de la Propiedad Intelectual e Industrial",
+      "jonathan": "Equipo del estudio",
+      "manuela": "Equipo de Marcas",
+      "soledad": "Atención a clientes",
+      "helena": "Administración"
+    },
+    "profile": "Ver perfil",
+    "teamHeading": "Equipo"
   },
   "Contact": {
     "title": "Trabajamos para darle una respuesta pronto.",
@@ -129,7 +138,7 @@
     "eyebrow": "Instagram",
     "title": "Conectate con nosotros",
     "subtitle": "Mantenete al tanto de las últimas novedades y noticias de nuestro estudio.",
-    "alt": "imagen de instagram",
+    "alt": "Publicación de Litvin Marzorati Legales en Instagram",
     "cta": "Ver mas publicaciones"
   },
   "FAQ": {
@@ -165,7 +174,7 @@
       },
       "question6": {
         "q": "¿Cuánto tiempo lleva obtener el registro de una marca?",
-        "a": "El proceso de registro, en caso de no haber oposiciones, generalmente toma alrededor de 18 meses. Sin embargo, con nuestra gestión eficiente y el uso de software de última generación, trabajamos para minimizar los tiempos y costos involucrados."
+        "a": "Depende del examen del INPI y de si hay oposiciones. Tras la publicación en el Boletín de Marcas hay 30 días corridos para que terceros se opongan; sin oposiciones, el INPI informa un plazo de unos 6 meses (60 días por la vía rápida). En Litvin Marzorati Legales seguimos cada trámite para no perder ningún plazo."
       },
       "question7": {
         "q": "¿Cuánto tiempo dura la protección de una marca registrada?",
@@ -205,7 +214,7 @@
     "info2": "Gratis en todas las clases",
     "info3": "más IVA más TASAS",
     "brand-application": "Solicitud de marca",
-    "base-price": "Base: $300.000 por clase",
+    "base-price": "Base: {price} por clase",
     "plus-official-fees": "más tasas oficiales",
     "free": "Gratis",
     "class": "clase",
@@ -213,7 +222,7 @@
     "selected-classes": "Clases seleccionadas",
     "pay": "Total a pagar:",
     "button": "Continuar",
-    "bullet1": "Tasas oficiales del Instituto Nacional de Propiedad Industrial",
+    "bullet1": "Detalle por escrito de las tasas oficiales del INPI, que se abonan aparte",
     "bullet2": "Preparación y presentación de la solicitud",
     "bullet3": "Seguimiento del trámite",
     "bullet4": "Aviso de publicación de la marca en el boletín oficial",
@@ -266,7 +275,12 @@
   "chatbot": {
     "welcome": "Hola, soy el asistente virtual de LM Legales. ¿En qué puedo ayudarte?",
     "loader": "Pensando...",
-    "placeholder": "Tu mensaje..."
+    "placeholder": "Tu mensaje...",
+    "title": "Asistente virtual",
+    "online": "En línea",
+    "open": "Abrir el asistente virtual",
+    "close": "Cerrar el asistente virtual",
+    "send": "Enviar mensaje"
   },
   "payment-status": {
     "back-home": "Volver al inicio",
@@ -346,6 +360,334 @@
       "title": "¡Búsqueda de factibilidad en proceso!",
       "text": "Recibimos su consulta. Nuestro equipo va a analizar la marca y se va a contactar con usted en breve.",
       "cta": "Volver al inicio"
+    },
+    "pageTitle": "Consulta gratuita de disponibilidad de marca"
+  },
+  "Metadata": {
+    "siteName": "Litvin Marzorati Legales",
+    "home": {
+      "title": "Registro de marcas y patentes en Argentina | Litvin Marzorati Legales",
+      "description": "Estudio internacional de propiedad intelectual y tecnología con sede en Buenos Aires. Registramos y defendemos marcas, patentes, software y derechos de autor en 120 países."
+    },
+    "about": {
+      "title": "Abogados de propiedad intelectual",
+      "description": "Litvin Marzorati Legales: estudio internacional de PI y tecnología fundado en 2010, con 7 socios, oficinas en Buenos Aires, Posadas y Los Ángeles. Reconocido por Chambers y Legal 500."
+    },
+    "contact": {
+      "title": "Contacto",
+      "description": "Av. del Libertador 5990, piso 3, of. 308, Buenos Aires. Lunes a viernes de 9 a 18 h. Tel. +54 11 4782-9952, WhatsApp +54 9 11 6360-6526, info@lmlegales.com.ar."
+    },
+    "availability": {
+      "title": "Consulta gratis de disponibilidad de marca",
+      "description": "Averiguá sin cargo si tu marca está disponible antes de registrarla en Argentina. Completá el formulario y nuestro equipo de propiedad intelectual te responde."
+    },
+    "brandRegister": {
+      "title": "Registrá tu marca online",
+      "description": "Iniciá el registro de tu marca en Argentina: elegí las clases de Niza, completá tus datos y pagá online. Incluye informe de viabilidad y gestión completa del trámite."
+    },
+    "serviceIP": {
+      "title": "Registro de marcas, patentes y derechos de autor",
+      "description": "Asesoramiento en propiedad intelectual: registro y vigilancia de marcas, patentes, modelos de utilidad, derecho de autor, software y contratos de licencia."
+    },
+    "serviceGeneral": {
+      "title": "Asesoramiento legal para empresas",
+      "description": "Asesoramiento legal comercial para empresas: contratos, consultas cotidianas, acuerdos internacionales y litigios, con un enfoque orientado al negocio."
+    },
+    "serviceInternet": {
+      "title": "Abogados de internet, comercio electrónico y redes",
+      "description": "Derecho de internet y tecnología: términos y condiciones, políticas de privacidad, comercio electrónico, dominios, franquicias digitales y marketing en redes sociales."
+    },
+    "serviceStartups": {
+      "title": "Abogados para emprendedores y startups",
+      "description": "Acompañamos a emprendedores y startups desde la idea hasta el crecimiento: protección de marca, sociedades, contratos y propiedad intelectual del proyecto."
+    },
+    "serviceAI": {
+      "title": "Abogados de inteligencia artificial y metaverso",
+      "description": "Asesoramiento legal en inteligencia artificial y metaverso: propiedad intelectual de contenidos generados con IA, contratos, activos digitales y protección de marcas."
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "description": "Cómo Litvin Marzorati Legales recopila, usa y protege los datos personales de quienes visitan el sitio y nos contactan, y cómo ejercer tus derechos."
+    },
+    "disclaimer": {
+      "title": "Descargo de responsabilidad",
+      "description": "Alcance y limitaciones de la información publicada en el sitio de Litvin Marzorati Legales. El contenido del sitio no constituye asesoramiento legal."
+    },
+    "terms": {
+      "title": "Condiciones de uso",
+      "description": "Términos y condiciones que rigen el acceso y uso del sitio web de Litvin Marzorati Legales."
+    },
+    "payment": {
+      "title": "Confirmar compra",
+      "description": "Revisá los datos de tu solicitud de registro de marca antes de pagar."
+    },
+    "notFound": {
+      "title": "Página no encontrada",
+      "description": "La página que buscás no existe o cambió de dirección.",
+      "heading": "No encontramos esta página",
+      "body": "Puede que el enlace esté roto o que la página haya cambiado de dirección. Estos son algunos lugares por donde seguir:",
+      "home": "Ir al inicio",
+      "contact": "Contactarnos"
+    },
+    "guide": {
+      "title": "Cómo registrar una marca en Argentina: pasos, plazos y costos",
+      "description": "Guía para registrar una marca en Argentina: quién puede hacerlo, pasos ante el INPI, plazos, vigencia de 10 años, oposiciones, clases de Niza y honorarios."
+    },
+    "niceClasses": {
+      "title": "Clasificación de Niza: las 45 clases de marcas",
+      "description": "Las 45 clases de la Clasificación de Niza para registrar una marca en Argentina: 34 de productos y 11 de servicios. Qué abarca cada una y cómo elegir."
+    },
+    "faq": {
+      "title": "Preguntas frecuentes sobre marcas, patentes y derecho de autor",
+      "description": "Cuánto cuesta y cuánto tarda registrar una marca en Argentina, cuánto dura, cómo oponerse, patentes, software y derecho de autor: respuestas cortas del estudio."
+    },
+    "press": {
+      "title": "Prensa y eventos",
+      "description": "Notas, entrevistas, columnas y conferencias de Litvin Marzorati Legales y sus socios: Forbes, World IP Review, The Global Legal Post, INTA y más."
+    },
+    "fees": {
+      "title": "Honorarios",
+      "description": "Honorarios de Litvin Marzorati Legales para registro, renovación y oposición de marcas, derecho de autor, patentes y marcas en el exterior. Tasas oficiales aparte."
+    },
+    "guideRenewal": {
+      "title": "Renovación de marca en Argentina: plazos, requisitos y costos",
+      "description": "Cómo renovar una marca ante el INPI: vigencia de 10 años, ventana de 6 meses antes y después, declaración jurada de uso de medio término, plazos y honorarios."
+    },
+    "guideOpposition": {
+      "title": "Oposición de marca en Argentina: plazos y procedimiento",
+      "description": "Cómo oponerse a una marca en el INPI: 30 días corridos desde la publicación, negociación de 3 meses, resolución administrativa, apelación, vigilancia y honorarios."
+    },
+    "guidePatents": {
+      "title": "Patentes y modelos de utilidad en Argentina: plazos y costos",
+      "description": "Cuánto dura una patente en Argentina, pasos ante el INPI, examen de fondo, anualidades, 50 % de descuento para pymes y universidades, PCT y honorarios."
+    },
+    "guideCopyright": {
+      "title": "Registro de derecho de autor y software en Argentina (DNDA)",
+      "description": "Cómo registrar una obra o un software ante la DNDA: depósito de obra inédita, inscripción de obra publicada, duración del derecho de autor, IA y honorarios."
+    },
+    "guideAbroad": {
+      "title": "Registro de marca en el exterior desde Argentina",
+      "description": "Cómo registrar tu marca en otros países: prioridad del Convenio de París, Protocolo de Madrid, estrategia y presentación con corresponsales en 120 países."
     }
+  },
+  "Guide": {
+    "eyebrow": "Guía práctica",
+    "title": "Cómo registrar una marca en Argentina",
+    "intro": "Qué se puede registrar, cuáles son los pasos ante el INPI, cuánto tarda, cuánto dura la protección y cuánto cuesta hacerlo con nosotros.",
+    "summaryTitle": "En resumen",
+    "summary": [
+      "Plazo: sin oposiciones, el INPI informa unos 6 meses (60 días por la vía rápida).",
+      "Examen: desde el 1/03/2026 el INPI examina forma y registrabilidad antes de publicar (Res. INPI 583/2025).",
+      "Oposiciones: 30 días corridos desde la publicación en el Boletín de Marcas. El INPI ya no examina de oficio marcas anteriores: el titular tiene que oponerse.",
+      "Vigencia: 10 años desde la concesión, renovables si la marca se usó en los 5 años previos al vencimiento.",
+      "Clases: 45 en la Clasificación de Niza (34 de productos y 11 de servicios). Argentina no es multiclase: una solicitud por clase.",
+      "Validez: territorial. Una marca registrada en Argentina protege solo en Argentina.",
+      "Honorario: {price} + IVA por clase, más la tasa oficial del INPI, que se paga aparte. La búsqueda previa es gratis."
+    ],
+    "sections": [
+      {
+        "id": "que-es",
+        "title": "¿Qué es una marca y por qué registrarla?",
+        "body": [
+          "Una marca es un signo distintivo que permite diferenciar un producto o servicio de otros en el mercado.",
+          "Registrarla otorga la propiedad y el uso exclusivo del signo: podés usarla, defenderla contra usos no autorizados de terceros, licenciar su uso, venderla total o parcialmente y ejercer las acciones legales necesarias para protegerla."
+        ]
+      },
+      {
+        "id": "quien-puede",
+        "title": "¿Quién puede registrar una marca y qué se puede registrar?",
+        "body": [
+          "Cualquier persona física o jurídica puede solicitar el registro de una marca. Algunos sectores, además, exigen acreditar el registro para operar, como la Dirección Nacional de Aduanas en Argentina.",
+          "Se puede registrar una amplia variedad de signos, siempre que tengan capacidad distintiva: palabras, imágenes, logotipos y combinaciones de colores, entre otros."
+        ]
+      }
+    ],
+    "stepsTitle": "Paso a paso",
+    "steps": [
+      {
+        "name": "Búsqueda previa",
+        "text": "Se analiza si la marca está disponible y si puede registrarse en las clases que te interesan. La búsqueda de antecedentes es gratuita."
+      },
+      {
+        "name": "Elección de las clases",
+        "text": "Se definen las clases de la Clasificación de Niza que corresponden a tus productos o servicios. En Argentina no hay sistema multiclase: cada clase es una solicitud."
+      },
+      {
+        "name": "Presentación ante el INPI",
+        "text": "Se prepara y presenta la solicitud ante el Instituto Nacional de la Propiedad Industrial."
+      },
+      {
+        "name": "Examen previo",
+        "text": "Desde el 1/03/2026 el INPI examina la forma y la registrabilidad antes de publicar (Res. INPI 583/2025)."
+      },
+      {
+        "name": "Publicación",
+        "text": "La solicitud se publica por 1 día en el Boletín de Marcas."
+      },
+      {
+        "name": "Plazo de oposición",
+        "text": "Durante los 30 días corridos siguientes, quien se considere afectado puede oponerse. El INPI no avisa a los titulares de marcas anteriores: por eso existe la vigilancia de marcas."
+      },
+      {
+        "name": "Concesión",
+        "text": "Sin oposiciones, la marca se concede: el INPI informa un plazo de unos 6 meses (60 días por la vía rápida). El registro dura 10 años desde la concesión."
+      },
+      {
+        "name": "Declaración de uso y renovación",
+        "text": "Entre el 5.° y el 6.° año se presenta la declaración jurada de uso de medio término, y la renovación desde 6 meses antes del vencimiento. Te avisamos cuando corresponde."
+      }
+    ],
+    "sections2": [
+      {
+        "id": "clases",
+        "title": "Las clases de Niza",
+        "body": [
+          "Cada solicitud de marca se dirige a una clase específica de productos o servicios según la Clasificación de Niza, que tiene 34 clases de productos y 11 de servicios. Argentina no es multiclase: si tu marca abarca rubros distintos, se presenta una solicitud por cada clase."
+        ]
+      },
+      {
+        "id": "oposiciones",
+        "title": "¿Qué pasa si alguien intenta registrar una marca parecida a la mía?",
+        "body": [
+          "Podés oponerte dentro de los 30 días corridos desde su publicación en el Boletín de Marcas. Como el INPI ya no observa de oficio las marcas anteriores, nadie te avisa: por eso ofrecemos vigilancia de marcas para detectar a tiempo solicitudes similares y te acompañamos en la oposición."
+        ]
+      },
+      {
+        "id": "uso",
+        "title": "¿Cuándo conviene empezar a usar la marca?",
+        "body": [
+          "Es aconsejable empezar a usar la marca una vez obtenido el registro, para asegurar la protección legal completa. Para renovarla, la marca tiene que haberse usado en los 5 años previos al vencimiento."
+        ]
+      },
+      {
+        "id": "exterior",
+        "title": "¿El registro vale en otros países?",
+        "body": [
+          "No. El registro de marcas tiene validez territorial y Argentina no es parte del Protocolo de Madrid: las marcas se piden país por país. Coordinamos el registro en el exterior con nuestra red de corresponsales en 120 países, aprovechando la prioridad de 6 meses del Convenio de París."
+        ]
+      }
+    ],
+    "costTitle": "¿Cuánto cuesta registrar una marca con nosotros?",
+    "costBody": "El honorario es de {price} + IVA por clase. La tasa oficial del INPI se paga aparte, según el arancel vigente, y te la detallamos por escrito antes de presentar. La búsqueda previa es gratis. Para residentes en Argentina los honorarios son en pesos; para clientes del exterior, en USD.",
+    "includesTitle": "Qué incluye",
+    "includes": [
+      "Preparación y presentación de la solicitud",
+      "Seguimiento del trámite",
+      "Aviso de publicación de la marca en el Boletín de Marcas",
+      "Avisos de posibles oposiciones de terceros durante 10 años",
+      "Custodia de la marca",
+      "Aviso de declaración de uso y de renovación",
+      "Detalle por escrito de las tasas oficiales"
+    ],
+    "ctaTitle": "¿Empezamos por tu marca?",
+    "ctaBody": "Consultá gratis si está disponible o iniciá el registro online.",
+    "ctaPrimary": "Consultá disponibilidad gratis",
+    "ctaSecondary": "Registrá tu marca online",
+    "ctaNice": "Ver las 45 clases de Niza",
+    "disclaimer": "Información general. Los plazos son legales u oficiales y los tiempos de trámite, estimaciones del INPI que pueden variar. Fuentes: Ley 22.362 (arts. 5, 12 y 13) y Res. INPI 583/2025."
+  },
+  "Nice": {
+    "eyebrow": "Registro de marcas",
+    "title": "Clasificación de Niza: las 45 clases de marcas",
+    "intro": "Para registrar una marca en Argentina hay que indicar en qué clases de la Clasificación Internacional de Niza se va a usar. Son 45: de la 1 a la 34 corresponden a productos y de la 35 a la 45, a servicios. Cada clase es una solicitud de registro.",
+    "howTitle": "¿Cómo elegir las clases?",
+    "how": [
+      "Pensá en todo lo que vas a ofrecer con la marca, no solo en tu producto principal. Una misma marca puede necesitar varias clases: por ejemplo, ropa (clase 25) y su publicidad o comercialización (clase 35).",
+      "Si tenés dudas, hacé la consulta gratuita de disponibilidad: revisamos tu actividad y te indicamos qué clases corresponden."
+    ],
+    "products": "Productos (clases 1 a 34)",
+    "services": "Servicios (clases 35 a 45)",
+    "classLabel": "Clase {n}",
+    "source": "Títulos abreviados de la Clasificación Internacional de Niza (OMPI). Para la lista completa de productos y servicios de cada clase, consultá la edición vigente.",
+    "ctaTitle": "¿No sabés qué clases necesita tu marca?",
+    "ctaBody": "Contanos a qué te dedicás y te respondemos sin cargo con las clases que corresponden y si la marca está disponible.",
+    "ctaPrimary": "Consultá disponibilidad gratis",
+    "ctaSecondary": "Registrá tu marca online",
+    "guideLink": "Guía: cómo registrar una marca en Argentina"
+  },
+  "Breadcrumbs": {
+    "label": "Ruta de navegación",
+    "home": "Inicio",
+    "services": "Servicios",
+    "guide": "Cómo registrar una marca",
+    "nice": "Clases de Niza",
+    "faq": "Preguntas frecuentes",
+    "press": "Prensa",
+    "fees": "Honorarios",
+    "team": "Equipo",
+    "guides": "Guías"
+  },
+  "OtherServices": {
+    "title": "Otros servicios",
+    "guide": "Guía: cómo registrar una marca en Argentina",
+    "nice": "Las 45 clases de Niza"
+  },
+  "ContactInfo": {
+    "title": "Datos de contacto",
+    "address": "Dirección",
+    "phone": "Teléfono",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "addressValue": "Av. del Libertador 5990, piso 3, of. 308, C1428ARP, Ciudad Autónoma de Buenos Aires, Argentina",
+    "hours": "Horario"
+  },
+  "BrandHelp": {
+    "nice": "¿Qué clase elegir? Ver las 45 clases de Niza",
+    "guide": "Cómo es el trámite paso a paso"
+  },
+  "Pages": {
+    "resources": "Recursos",
+    "guides": "Guías",
+    "faqTitle": "Preguntas frecuentes",
+    "faqIntro": "Respuestas cortas a lo que más nos preguntan sobre marcas, patentes, derecho de autor, honorarios y el estudio.",
+    "pressTitle": "Prensa y eventos",
+    "pressIntro": "Notas, entrevistas, columnas y conferencias del estudio y de sus socios.",
+    "pressMedia": "Prensa",
+    "pressEvents": "Conferencias, eventos y docencia",
+    "sponsored": "Espacio publicitario",
+    "sponsoredNote": "Las notas marcadas como espacio publicitario son publicidad no tradicional del estudio en Perfil.",
+    "feesTitle": "Honorarios",
+    "feesIntro": "Honorarios claros y por escrito. Para residentes en Argentina se cotizan y facturan en pesos; para clientes del exterior, en USD. Los montos no incluyen IVA ni las tasas oficiales, que se abonan aparte según el arancel vigente y te detallamos antes de presentar.",
+    "feesPromo": "Honorarios 2026 hasta el 31/12/2026. Desde el 1/01/2027 suben un 20 %.",
+    "feesService": "Servicio",
+    "feesAmount": "Honorario",
+    "fees2027": "Desde el 1/01/2027",
+    "feesGuide": "Ver la guía",
+    "feesNote": "Tasas oficiales: INPI, DNDA/Fondo Nacional de las Artes, NIC Argentina y corresponsales del exterior se facturan aparte y sin IVA.",
+    "summary": "En resumen",
+    "sources": "Fuentes",
+    "relatedFaq": "Preguntas frecuentes",
+    "feesFor": "Honorarios",
+    "seeAllFees": "Ver todos los honorarios",
+    "estimates": "Los plazos son legales u oficiales; los tiempos de trámite son estimaciones del INPI y pueden variar. Información general: no reemplaza el asesoramiento sobre tu caso.",
+    "ctaTitle": "¿Te ayudamos con tu caso?",
+    "ctaBody": "Escribinos y te respondemos con los pasos, los plazos y un presupuesto por escrito.",
+    "ctaPrimary": "Contactanos",
+    "ctaSecondary": "Consultá disponibilidad gratis",
+    "profileAbout": "Trayectoria",
+    "profileCredentials": "Matrícula y formación",
+    "profileEducation": "Formación",
+    "profileMemberships": "Membresías",
+    "profileAwards": "Reconocimientos",
+    "profileLanguages": "Idiomas",
+    "profilePublications": "Libros",
+    "profileProfiles": "Perfiles",
+    "team": "Equipo",
+    "testimonialsEyebrow": "Lo que dicen de nosotros",
+    "testimonialsTitle": "Rankings y clientes",
+    "testimonialsSubtitle": "Citas textuales de los rankings internacionales del mundo legal, con su fuente.",
+    "translation": "Traducción del estudio",
+    "recognitionEyebrow": "Reconocimientos",
+    "casesEyebrow": "Casos",
+    "casesTitle": "Algunos casos publicables",
+    "offices": "Oficinas",
+    "network": "Red de corresponsales en 120 países de América, Europa y Asia, incluida China.",
+    "hours": "Horario",
+    "studioFacts": "El estudio en números",
+    "factFounded": "Fundado",
+    "factPartners": "socios, 4 de ellas mujeres",
+    "factCountries": "países con corresponsales",
+    "factFiles": "expedientes",
+    "factClients": "clientes"
   }
 }

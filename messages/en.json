@@ -6,6 +6,7 @@
     "contacto": "Contact"
   },
   "Hero": {
+    "title": "Legal advice that matches your business.",
     "head1": "Get advice from legal experts,",
     "head2": "we bring value to your",
     "type1": "ideas.",
@@ -19,7 +20,7 @@
     "fact3": "Free consultation",
     "cta1": "Register your trademark",
     "cta2": "Check availability for free",
-    "description": "A boutique intellectual property law firm. We register, protect and defend trademarks, patents, software and copyright, in Argentina and abroad."
+    "description": "An international intellectual property and technology firm. We register, protect and enforce trademarks, patents, software and copyright in Argentina and, through our network of correspondents, in 120 countries."
   },
   "Awards": {
     "label": "Recognition"
@@ -56,7 +57,12 @@
     "privacy": "Privacy Policy",
     "condiciones": "Terms of Use",
     "disclaimer": "Legal Disclaimer",
-    "availability": "Check availability"
+    "availability": "Check availability",
+    "hours": "Monday to Friday, 9 am to 6 pm",
+    "offices": "Offices in Buenos Aires, Posadas and Los Angeles. Correspondents in 120 countries.",
+    "fees": "Fees",
+    "faq": "FAQ",
+    "press": "Press"
   },
   "AboutCards": {
     "title": "About Us",
@@ -64,19 +70,23 @@
   },
   "Team": {
     "eyebrow": "The firm",
-    "title": "Our Team",
-    "subtitle": "We specialize in intellectual property, digital law and new technologies, with headquarters in Buenos Aires and international reach.",
+    "title": "An international intellectual property and technology firm",
+    "subtitle": "Founded in 2010 by Melisa Litvin and Osvaldo J. Marzorati. Head office in Buenos Aires, offices in Posadas and Los Angeles, and a network of correspondents in 120 countries.",
     "positions": {
-      "melisa": "Lawyer - Founding Partner and CEO",
-      "osvaldo": "Lawyer - Partner",
+      "melisa": "Founding Partner and CEO",
+      "osvaldo": "Co-founding Partner",
+      "antonio": "Partner, Posadas office",
+      "paula": "Legal Project Manager and Head of Copyright",
       "constanza": "Lawyer",
-      "antonio": "Lawyer",
-      "federico": "Intellectual and Industrial Property Agent",
       "nicole": "Intellectual and Industrial Property Agent",
-      "gladis": "Intellectual Property Agent",
-      "paula": "Office Manager",
-      "kiara": "Administrative Assistant"
-    }
+      "federico": "Intellectual and Industrial Property Agent",
+      "jonathan": "Firm team",
+      "manuela": "Trademarks team",
+      "soledad": "Client services",
+      "helena": "Administration"
+    },
+    "profile": "View profile",
+    "teamHeading": "Team"
   },
   "Contact": {
     "title": "We work to provide you with a prompt response.",
@@ -127,7 +137,7 @@
     "eyebrow": "Instagram",
     "title": "Connect with us",
     "subtitle": "Discover our latest publications, achievements and events. Stay informed.",
-    "alt": "instagram image",
+    "alt": "Litvin Marzorati Legales post on Instagram",
     "cta": "See more posts"
   },
   "FAQ": {
@@ -163,7 +173,7 @@
       },
       "question6": {
         "q": "How long does it take to get a trademark registered?",
-        "a": "The registration process, in the absence of oppositions, generally takes around 18 months. However, with our efficient management and the use of cutting-edge software, we work to minimize the times and costs involved."
+        "a": "It depends on INPI's examination and on whether there are oppositions. After publication in the Trademark Bulletin, third parties have 30 calendar days to oppose; without oppositions, INPI reports a timeline of about 6 months (60 days through the fast track). At Litvin Marzorati Legales we follow every application so that no deadline is missed."
       },
       "question7": {
         "q": "How long does trademark protection last?",
@@ -203,7 +213,7 @@
     "info2": "Free for all classes",
     "info3": "plus VAT plus FEES",
     "brand-application": "Brand application",
-    "base-price": "Base: $300,000 per class",
+    "base-price": "Base: {price} per class",
     "plus-official-fees": "plus official fees",
     "free": "Free",
     "class": "class",
@@ -211,7 +221,7 @@
     "selected-classes": "Selected classes",
     "pay": "Total to pay:",
     "button": "Continue",
-    "bullet1": "Official fees of the National Institute of Industrial Property",
+    "bullet1": "Written breakdown of INPI official fees, which are paid separately",
     "bullet2": "Preparation and submission of the application",
     "bullet3": "Monitoring of the process",
     "bullet4": "Notice of brand publication in the official gazette",
@@ -264,7 +274,12 @@
   "chatbot": {
     "welcome": "Hello, I am the LM Legales virtual assistant. How may I help you?",
     "loader": "Thinking...",
-    "placeholder": "Your message..."
+    "placeholder": "Your message...",
+    "title": "Virtual assistant",
+    "online": "Online",
+    "open": "Open the virtual assistant",
+    "close": "Close the virtual assistant",
+    "send": "Send message"
   },
   "payment-status": {
     "back-home": "Back to home",
@@ -344,6 +359,334 @@
       "title": "Feasibility search in progress!",
       "text": "We received your request. Our team will review the brand and get in touch with you shortly.",
       "cta": "Back to home"
+    },
+    "pageTitle": "Free trademark availability check"
+  },
+  "Metadata": {
+    "siteName": "Litvin Marzorati Legales",
+    "home": {
+      "title": "Trademark & Patent Attorneys in Argentina | Litvin Marzorati Legales",
+      "description": "International intellectual property and technology firm based in Buenos Aires. We register and enforce trademarks, patents, software and copyright in 120 countries."
+    },
+    "about": {
+      "title": "Our IP lawyers and trademark agents",
+      "description": "Litvin Marzorati Legales: international IP and technology firm founded in 2010, with 7 partners and offices in Buenos Aires, Posadas and Los Angeles. Ranked by Chambers and Legal 500."
+    },
+    "contact": {
+      "title": "Contact us",
+      "description": "Av. del Libertador 5990, 3rd floor, office 308, Buenos Aires. Monday to Friday, 9 am to 6 pm. Phone +54 11 4782-9952, WhatsApp +54 9 11 6360-6526, info@lmlegales.com.ar."
+    },
+    "availability": {
+      "title": "Free trademark availability check",
+      "description": "Find out for free whether your trademark is available before filing in Argentina. Fill in the form and our intellectual property team will get back to you."
+    },
+    "brandRegister": {
+      "title": "Register your trademark online",
+      "description": "Start your trademark registration in Argentina: pick your Nice classes, enter your details and pay online. Includes a viability report and full handling of the filing."
+    },
+    "serviceIP": {
+      "title": "Trademark, patent and copyright services",
+      "description": "Intellectual property advice: trademark registration and watch, patents, utility models, copyright, software and licensing agreements in Argentina and abroad."
+    },
+    "serviceGeneral": {
+      "title": "Corporate and business legal advice",
+      "description": "Business-focused legal advice for companies: contracts, day-to-day matters, international agreements and litigation."
+    },
+    "serviceInternet": {
+      "title": "Internet, e-commerce and social media lawyers",
+      "description": "Internet and technology law: terms of use, privacy policies, e-commerce, domain names, digital franchises and social media marketing."
+    },
+    "serviceStartups": {
+      "title": "Lawyers for entrepreneurs and startups",
+      "description": "We support entrepreneurs and startups from the idea to growth: brand protection, company setup, contracts and intellectual property."
+    },
+    "serviceAI": {
+      "title": "Artificial intelligence and metaverse lawyers",
+      "description": "Legal advice on artificial intelligence and the metaverse: IP in AI-generated content, contracts, digital assets and trademark protection."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "How Litvin Marzorati Legales collects, uses and protects the personal data of site visitors and people who contact us, and how to exercise your rights."
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "description": "Scope and limitations of the information published on the Litvin Marzorati Legales website. Site content is not legal advice."
+    },
+    "terms": {
+      "title": "Terms of use",
+      "description": "Terms and conditions governing access to and use of the Litvin Marzorati Legales website."
+    },
+    "payment": {
+      "title": "Confirm purchase",
+      "description": "Review your trademark application details before paying."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "The page you are looking for does not exist or has moved.",
+      "heading": "We couldn't find this page",
+      "body": "The link may be broken or the page may have moved. Here are a few places to go next:",
+      "home": "Go to home",
+      "contact": "Contact us"
+    },
+    "guide": {
+      "title": "How to register a trademark in Argentina: steps, timing, cost",
+      "description": "Guide to registering a trademark in Argentina: who can file, steps before INPI, timeline, 10-year term, oppositions, Nice classes and fees (official fees separate)."
+    },
+    "niceClasses": {
+      "title": "Nice Classification: the 45 trademark classes",
+      "description": "The 45 Nice Classification classes for registering a trademark in Argentina: 34 for goods and 11 for services. What each one covers and how to choose."
+    },
+    "faq": {
+      "title": "FAQ: trademarks, patents and copyright in Argentina",
+      "description": "How much it costs and how long it takes to register a trademark in Argentina, how long it lasts, oppositions, patents, software and copyright: short answers from the firm."
+    },
+    "press": {
+      "title": "Press and events",
+      "description": "Articles, interviews, columns and conferences by Litvin Marzorati Legales and its partners: Forbes, World IP Review, The Global Legal Post, INTA and more."
+    },
+    "fees": {
+      "title": "Fees",
+      "description": "Litvin Marzorati Legales fees for trademark registration, renewal and oppositions, copyright, patents and filings abroad. Official fees are charged separately."
+    },
+    "guideRenewal": {
+      "title": "Trademark renewal in Argentina: deadlines, requirements, cost",
+      "description": "How to renew a trademark before INPI: 10-year term, 6-month window before and after expiry, mid-term declaration of use, timing and fees."
+    },
+    "guideOpposition": {
+      "title": "Trademark opposition in Argentina: deadlines and procedure",
+      "description": "How to oppose a trademark at INPI: 30 calendar days from publication, 3-month negotiation, administrative decision, appeal, trademark watch and fees."
+    },
+    "guidePatents": {
+      "title": "Patents and utility models in Argentina: timing and cost",
+      "description": "How long a patent lasts in Argentina, steps before INPI, substantive examination, annuities, 50% discount for SMEs and universities, the PCT and fees."
+    },
+    "guideCopyright": {
+      "title": "Copyright and software registration in Argentina (DNDA)",
+      "description": "How to register a work or software with the DNDA: unpublished deposits, published works, copyright duration, AI-generated works and fees."
+    },
+    "guideAbroad": {
+      "title": "Registering a trademark abroad from Argentina",
+      "description": "How to register your brand in other countries: Paris Convention priority, the Madrid Protocol, strategy and filings through correspondents in 120 countries."
     }
+  },
+  "Guide": {
+    "eyebrow": "Practical guide",
+    "title": "How to register a trademark in Argentina",
+    "intro": "What can be registered, the steps before INPI, how long it takes, how long protection lasts and what it costs with us.",
+    "summaryTitle": "At a glance",
+    "summary": [
+      "Timeline: without oppositions, INPI reports about 6 months (60 days through the fast track).",
+      "Examination: since 1/03/2026 INPI examines formalities and registrability before publication (INPI Resolution 583/2025).",
+      "Oppositions: 30 calendar days from publication in the Trademark Bulletin. INPI no longer examines prior marks ex officio: the owner must oppose.",
+      "Term: 10 years from grant, renewable if the mark was used in the 5 years before expiry.",
+      "Classes: 45 in the Nice Classification (34 for goods and 11 for services). Argentina has no multi-class system: one application per class.",
+      "Scope: territorial. A trademark registered in Argentina is protected only in Argentina.",
+      "Fee: {price} + VAT per class, plus the official INPI fee, paid separately. The prior search is free."
+    ],
+    "sections": [
+      {
+        "id": "what-is",
+        "title": "What is a trademark and why register it?",
+        "body": [
+          "A trademark is a distinctive sign that sets a product or service apart from others in the market.",
+          "Registration grants ownership and exclusive use of the sign: you can use it, defend it against unauthorised use by third parties, license it, sell it in whole or in part, and take any legal action needed to protect it."
+        ]
+      },
+      {
+        "id": "who-can",
+        "title": "Who can register a trademark and what can be registered?",
+        "body": [
+          "Any individual or legal entity can apply to register a trademark. Some sectors also require proof of registration to operate, such as Argentina's National Customs Directorate.",
+          "A wide range of signs can be registered as long as they are distinctive: words, images, logos and colour combinations, among others."
+        ]
+      }
+    ],
+    "stepsTitle": "Step by step",
+    "steps": [
+      {
+        "name": "Prior search",
+        "text": "We check whether the trademark is available and registrable in the classes you need. The prior search is free."
+      },
+      {
+        "name": "Choosing the classes",
+        "text": "We define the Nice classes that match your goods or services. Argentina has no multi-class system: each class is a separate application."
+      },
+      {
+        "name": "Filing with INPI",
+        "text": "The application is prepared and filed with the National Institute of Industrial Property."
+      },
+      {
+        "name": "Examination",
+        "text": "Since 1/03/2026 INPI examines formalities and registrability before publication (INPI Resolution 583/2025)."
+      },
+      {
+        "name": "Publication",
+        "text": "The application is published for 1 day in the Trademark Bulletin."
+      },
+      {
+        "name": "Opposition period",
+        "text": "During the following 30 calendar days, anyone affected may oppose. INPI does not notify owners of earlier marks, which is why trademark watch exists."
+      },
+      {
+        "name": "Grant",
+        "text": "Without oppositions, the mark is granted: INPI reports about 6 months (60 days through the fast track). Registration lasts 10 years from grant."
+      },
+      {
+        "name": "Declaration of use and renewal",
+        "text": "The mid-term sworn declaration of use is filed between the 5th and 6th year, and the renewal from 6 months before expiry. We remind you when they are due."
+      }
+    ],
+    "sections2": [
+      {
+        "id": "classes",
+        "title": "The Nice classes",
+        "body": [
+          "Each trademark application targets a specific class of goods or services under the Nice Classification, which has 34 classes for goods and 11 for services. Argentina has no multi-class system: if your brand covers different fields, one application is filed per class."
+        ]
+      },
+      {
+        "id": "oppositions",
+        "title": "What if someone tries to register a similar trademark?",
+        "body": [
+          "You can oppose within 30 calendar days of its publication in the Trademark Bulletin. Since INPI no longer objects ex officio on the basis of earlier marks, nobody will notify you: that is why we offer trademark watch to detect similar applications in time, and we handle the opposition."
+        ]
+      },
+      {
+        "id": "use",
+        "title": "When should I start using the trademark?",
+        "body": [
+          "It is advisable to start using the trademark once registration has been granted, to secure full legal protection. To renew it, the mark must have been used in the 5 years before expiry."
+        ]
+      },
+      {
+        "id": "abroad",
+        "title": "Is the registration valid in other countries?",
+        "body": [
+          "No. Trademark registration is territorial and Argentina is not a party to the Madrid Protocol: trademarks are filed country by country. We coordinate filings abroad through our network of correspondents in 120 countries, using the 6-month Paris Convention priority."
+        ]
+      }
+    ],
+    "costTitle": "How much does it cost to register a trademark with us?",
+    "costBody": "The fee is {price} + VAT per class. The official INPI fee is paid separately, according to the current schedule, and we detail it in writing before filing. The prior search is free. Fees are in Argentine pesos for residents of Argentina and in USD for foreign clients.",
+    "includesTitle": "What is included",
+    "includes": [
+      "Preparation and filing of the application",
+      "Follow-up of the procedure",
+      "Notice of publication in the Trademark Bulletin",
+      "Alerts on possible third-party oppositions for 10 years",
+      "Trademark custody",
+      "Reminders for the declaration of use and renewal",
+      "Written breakdown of official fees"
+    ],
+    "ctaTitle": "Shall we start with your brand?",
+    "ctaBody": "Check for free whether it is available, or start your registration online.",
+    "ctaPrimary": "Check availability for free",
+    "ctaSecondary": "Register your trademark online",
+    "ctaNice": "See the 45 Nice classes",
+    "disclaimer": "General information. Deadlines are statutory or official and processing times are INPI estimates that may vary. Sources: Law 22,362 (ss. 5, 12 and 13) and INPI Resolution 583/2025."
+  },
+  "Nice": {
+    "eyebrow": "Trademark registration",
+    "title": "Nice Classification: the 45 trademark classes",
+    "intro": "To register a trademark in Argentina you must state in which classes of the International Nice Classification it will be used. There are 45: classes 1 to 34 cover goods and classes 35 to 45 cover services. Each class is a separate application.",
+    "howTitle": "How to choose your classes",
+    "how": [
+      "Think about everything you will offer under the brand, not only your main product. A single brand may need several classes: for example, clothing (class 25) and its advertising or retail (class 35).",
+      "If in doubt, use our free availability check: we review your business and tell you which classes apply."
+    ],
+    "products": "Goods (classes 1 to 34)",
+    "services": "Services (classes 35 to 45)",
+    "classLabel": "Class {n}",
+    "source": "Abbreviated headings of the International Nice Classification (WIPO). For the full list of goods and services in each class, see the current edition.",
+    "ctaTitle": "Not sure which classes your brand needs?",
+    "ctaBody": "Tell us what you do and we will reply free of charge with the classes that apply and whether the trademark is available.",
+    "ctaPrimary": "Check availability for free",
+    "ctaSecondary": "Register your trademark online",
+    "guideLink": "Guide: how to register a trademark in Argentina"
+  },
+  "Breadcrumbs": {
+    "label": "Breadcrumb",
+    "home": "Home",
+    "services": "Services",
+    "guide": "How to register a trademark",
+    "nice": "Nice classes",
+    "faq": "FAQ",
+    "press": "Press",
+    "fees": "Fees",
+    "team": "Team",
+    "guides": "Guides"
+  },
+  "OtherServices": {
+    "title": "Other services",
+    "guide": "Guide: how to register a trademark in Argentina",
+    "nice": "The 45 Nice classes"
+  },
+  "ContactInfo": {
+    "title": "Contact details",
+    "address": "Address",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "addressValue": "Av. del Libertador 5990, 3rd floor, office 308, C1428ARP, Buenos Aires, Argentina",
+    "hours": "Hours"
+  },
+  "BrandHelp": {
+    "nice": "Which class? See the 45 Nice classes",
+    "guide": "How the process works, step by step"
+  },
+  "Pages": {
+    "resources": "Resources",
+    "guides": "Guides",
+    "faqTitle": "Frequently asked questions",
+    "faqIntro": "Short answers to what we are asked most about trademarks, patents, copyright, fees and the firm.",
+    "pressTitle": "Press and events",
+    "pressIntro": "Articles, interviews, columns and conferences by the firm and its partners.",
+    "pressMedia": "Press",
+    "pressEvents": "Conferences, events and teaching",
+    "sponsored": "Sponsored",
+    "sponsoredNote": "Items marked as sponsored are paid content published by the firm in Perfil.",
+    "feesTitle": "Fees",
+    "feesIntro": "Clear fees, in writing. Clients resident in Argentina are quoted and invoiced in Argentine pesos; foreign clients, in USD. Amounts exclude VAT and official fees, which are paid separately according to the current schedule and detailed before filing.",
+    "feesPromo": "2026 fees apply until 31/12/2026. From 1/01/2027 fees rise by 20%.",
+    "feesService": "Service",
+    "feesAmount": "Fee",
+    "fees2027": "From 1/01/2027",
+    "feesGuide": "Read the guide",
+    "feesNote": "Official fees (INPI, DNDA/National Arts Fund, NIC Argentina) and foreign correspondents' fees are invoiced separately, without VAT.",
+    "summary": "At a glance",
+    "sources": "Sources",
+    "relatedFaq": "Frequently asked questions",
+    "feesFor": "Fees",
+    "seeAllFees": "See all fees",
+    "estimates": "Deadlines are statutory or official; processing times are INPI estimates and may vary. General information: it does not replace advice on your specific case.",
+    "ctaTitle": "Can we help with your case?",
+    "ctaBody": "Write to us and we will reply with the steps, the timeline and a written quote.",
+    "ctaPrimary": "Contact us",
+    "ctaSecondary": "Check availability for free",
+    "profileAbout": "Background",
+    "profileCredentials": "Licences and education",
+    "profileEducation": "Education",
+    "profileMemberships": "Memberships",
+    "profileAwards": "Recognition",
+    "profileLanguages": "Languages",
+    "profilePublications": "Books",
+    "profileProfiles": "Profiles",
+    "team": "Team",
+    "testimonialsEyebrow": "What they say about us",
+    "testimonialsTitle": "Rankings and clients",
+    "testimonialsSubtitle": "Verbatim quotes from the legal industry's international rankings, with their source.",
+    "translation": "Firm's translation",
+    "recognitionEyebrow": "Recognition",
+    "casesEyebrow": "Cases",
+    "casesTitle": "Selected public matters",
+    "offices": "Offices",
+    "network": "Network of correspondents in 120 countries across the Americas, Europe and Asia, including China.",
+    "hours": "Office hours",
+    "studioFacts": "The firm in numbers",
+    "factFounded": "Founded",
+    "factPartners": "partners, 4 of them women",
+    "factCountries": "countries with correspondents",
+    "factFiles": "case files",
+    "factClients": "clients"
   }
 }

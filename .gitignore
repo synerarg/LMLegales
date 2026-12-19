@@ -40,3 +40,6 @@ next-env.d.ts
 
 # material original entregado por el cliente (ya copiado a public/); no se versiona
 /FOTOS */
+
+# logs locales del servidor de desarrollo
+.next-local.*.log

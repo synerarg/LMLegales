@@ -8,6 +8,7 @@ import { ArrowLeft, Check, CircleAlert, Loader2 } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { AvailabilitySchema } from "@/lib/validations/Forms"
+import { localePath } from "@/lib/seo"
 
 // Formulario de una pregunta por pantalla, con la misma secuencia que el Typeform que usaba el estudio.
 // Visualmente sigue al formulario de contacto: numero chico en fg-muted, campos con linea inferior y el boton principal del sitio.
@@ -292,7 +293,7 @@ const AvailabilityForm = ({ locale }: { locale: string }) => {
           {t("done.text")}
         </p>
         <div className="mt-10">
-          <Link href={"/" + (locale || "")} className={buttonVariants()}>
+          <Link href={localePath(locale, "/")} className={buttonVariants()}>
             {t("done.cta")}
           </Link>
         </div>
@@ -331,9 +332,10 @@ const AvailabilityForm = ({ locale }: { locale: string }) => {
     <div className="flex-1 flex flex-col max-w-3xl w-full">
       {/* Avance: etiqueta, contador y una linea fina que se completa. */}
       <div className="flex items-center justify-between gap-4 text-sm">
-        <p className="font-semibold uppercase tracking-wide text-fg-muted">
-          {t("eyebrow")}
-        </p>
+        {/* Titulo de la pagina (h1) con el mismo estilo de etiqueta; la pregunta de cada paso es h2. */}
+        <h1 className="font-semibold uppercase tracking-wide text-fg-muted">
+          {t("pageTitle")}
+        </h1>
         <p className="text-fg-muted tabular-nums" aria-live="polite">
           {t("step", { current: stepIndex + 1, total: STEPS.length })}
         </p>
@@ -369,7 +371,7 @@ const AvailabilityForm = ({ locale }: { locale: string }) => {
                 {number}
               </span>
               <div className="min-w-0">
-                <h1
+                <h2
                   ref={focusHeading}
                   data-focus={step.kind !== "text"}
                   tabIndex={-1}
@@ -380,7 +382,7 @@ const AvailabilityForm = ({ locale }: { locale: string }) => {
                   <span className="text-fg-muted" aria-hidden="true">
                     *
                   </span>
-                </h1>
+                </h2>
 
                 {step.id === "offer" && (
                   <p className="mt-4 max-w-2xl text-lg text-fg-secondary">

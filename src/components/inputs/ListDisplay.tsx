@@ -20,8 +20,8 @@ const ListDisplay = ({heading, options}: Props) => {
     return (
         <div className="flex flex-col gap-4">
             <div onClick={handleClick} className="flex gap-2 items-center group">
-                <h2>{heading}</h2>
-                <h2 className={`transition-all ${!isOpen ? 'rotate-0' : 'rotate-90'}`}>{`>`}</h2>
+                <span>{heading}</span>
+                <span aria-hidden="true" className={`transition-all ${!isOpen ? 'rotate-0' : 'rotate-90'}`}>{`>`}</span>
             </div>
             <AnimatePresence>
                 {   
