@@ -1,9 +1,18 @@
 import { getTranslations } from "next-intl/server"
 import { teamData } from "@/utils/team-data"
 import { NICE_CLASSES } from "@/utils/nice-classes"
-import { PRICE_PER_CLASS } from "./pricing"
+import { isFees2026, pricePerClass } from "./pricing"
+import {
+  CORRESPONDENT_COUNTRIES,
+  FIRM_PROFILES,
+  FOUNDING_YEAR,
+  HOURS,
+  OFFICES,
+  RECOGNITIONS,
+} from "@/content/firm"
 import {
   type Locale,
+  type PageKey,
   SERVICE_PAGES,
   SITE_NAME,
   SITE_URL,
@@ -12,20 +21,23 @@ import {
 
 // Datos estructurados (schema.org / JSON-LD). Le dicen a Google y a los buscadores con IA
 // (ChatGPT, Perplexity, Gemini, Claude) quien es el estudio, donde esta, que hace y quien lo integra.
-// Solo se declaran datos que ya figuran en el sitio: no inventar horarios, coordenadas ni resenas.
+// Solo se declaran datos que ya figuran en el sitio o en src/content/firm.ts (validados por el estudio).
 
 const ORG_ID = `${SITE_URL}/#organization`
 const WEBSITE_ID = `${SITE_URL}/#website`
+export const personId = (slug: string) => `${SITE_URL}/#${slug}`
+
+const HQ = OFFICES[0]
 
 export const CONTACT = {
   phone: "+54 11 4782-9952",
   whatsapp: "+54 9 11 6360-6526",
   email: "info@lmlegales.com.ar",
-  street: "Av. del Libertador 5990, piso 3, oficina 308",
-  locality: "Ciudad Autónoma de Buenos Aires",
-  region: "CABA",
-  postalCode: "C1428",
-  country: "AR",
+  street: HQ.street,
+  locality: HQ.locality,
+  region: HQ.region,
+  postalCode: HQ.postalCode,
+  country: HQ.country,
 } as const
 
 export const SOCIAL = [
@@ -34,47 +46,47 @@ export const SOCIAL = [
   "https://www.facebook.com/Lmlegales",
 ] as const
 
-// Rankings que aparecen como logos en la franja de reconocimientos de la home.
-// INTA, Latin Lawyer y WIPR no van aca: el logo no dice si es premio, mencion o membresia.
-const AWARDS = [
-  "Chambers and Partners Latin America 2023 – Top Ranked",
-  "The Legal 500 Latin America – Leading Firm",
-  "WTR 1000 (World Trademark Review)",
-  "IP Stars – Managing IP",
-  "Leaders League – Ranked Firm 2022",
-  "Best Lawyers",
-]
-
 const KNOWS_ABOUT: Record<Locale, string[]> = {
   es: [
-    "Propiedad intelectual",
     "Registro de marcas",
+    "Oposiciones de marcas",
+    "Vigilancia de marcas",
     "Patentes",
     "Modelos de utilidad",
     "Derecho de autor",
     "Software",
-    "Derecho de internet",
+    "Propiedad intelectual e inteligencia artificial",
+    "Franquicias",
+    "Enforcement digital y anticopia",
+    "Nombres de dominio",
     "Comercio electrónico",
-    "Inteligencia artificial",
-    "Metaverso",
-    "Contratos comerciales",
-    "Startups y emprendedores",
+    "Litigios y arbitraje",
   ],
   en: [
-    "Intellectual property",
     "Trademark registration",
+    "Trademark oppositions",
+    "Trademark watch",
     "Patents",
     "Utility models",
     "Copyright",
     "Software",
-    "Internet law",
+    "Intellectual property and artificial intelligence",
+    "Franchising",
+    "Digital enforcement and anti-counterfeiting",
+    "Domain names",
     "E-commerce",
-    "Artificial intelligence",
-    "Metaverse",
-    "Commercial contracts",
-    "Startups and entrepreneurs",
+    "Litigation and arbitration",
   ],
 }
+
+const postalAddress = (o: (typeof OFFICES)[number]) => ({
+  "@type": "PostalAddress",
+  streetAddress: o.street,
+  addressLocality: o.locality,
+  addressRegion: o.region,
+  ...(o.postalCode && { postalCode: o.postalCode }),
+  addressCountry: o.country,
+})
 
 /** Estudio juridico + sitio web. Va en todas las paginas (layout). */
 export async function siteSchema(locale: Locale) {
@@ -83,34 +95,47 @@ export async function siteSchema(locale: Locale) {
 
   const employees = teamData.map((person) => ({
     "@type": "Person",
+    ...(person.profile && { "@id": personId(person.profile) }),
     name: person.name,
     jobTitle: tTeam(`positions.${person.positionKey}`),
-    sameAs: [person.linkedIn],
-    worksFor: { "@id": ORG_ID },
+    ...(person.linkedIn && { sameAs: [person.linkedIn] }),
   }))
 
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "LegalService",
+        "@type": ["LegalService", "Organization"],
         "@id": ORG_ID,
         name: SITE_NAME,
-        alternateName: ["LM Legales", "LMLegales", "Litvin Legales"],
+        alternateName: ["LML", "LM Legales", "LMLegales"],
         url: `${SITE_URL}/${locale}`,
         logo: `${SITE_URL}/logo-new.png`,
         image: `${SITE_URL}/${locale}/opengraph-image`,
         description: tMeta("home.description"),
+        slogan:
+          locale === "es"
+            ? `Estudio internacional de propiedad intelectual y tecnología con red de corresponsales en ${CORRESPONDENT_COUNTRIES} países`
+            : `International intellectual property and technology firm with a network of correspondents in ${CORRESPONDENT_COUNTRIES} countries`,
+        foundingDate: String(FOUNDING_YEAR),
         email: CONTACT.email,
         telephone: CONTACT.phone,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: CONTACT.street,
-          addressLocality: CONTACT.locality,
-          addressRegion: CONTACT.region,
-          postalCode: CONTACT.postalCode,
-          addressCountry: CONTACT.country,
-        },
+        address: postalAddress(HQ),
+        openingHours: HOURS.schema,
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            opens: HOURS.opens,
+            closes: HOURS.closes,
+          },
+        ],
+        // Oficinas de Posadas y Los Angeles (validadas por el estudio).
+        location: OFFICES.map((o) => ({
+          "@type": "Place",
+          name: `${SITE_NAME} – ${o.name[locale]}`,
+          address: postalAddress(o),
+        })),
         contactPoint: [
           {
             "@type": "ContactPoint",
@@ -118,6 +143,12 @@ export async function siteSchema(locale: Locale) {
             telephone: CONTACT.phone,
             email: CONTACT.email,
             availableLanguage: ["Spanish", "English"],
+            hoursAvailable: {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+              opens: HOURS.opens,
+              closes: HOURS.closes,
+            },
           },
           {
             "@type": "ContactPoint",
@@ -129,17 +160,23 @@ export async function siteSchema(locale: Locale) {
         ],
         areaServed: [
           { "@type": "Country", name: "Argentina" },
-          { "@type": "Place", name: locale === "es" ? "Latinoamérica" : "Latin America" },
+          { "@type": "Place", name: locale === "es" ? "América Latina" : "Latin America" },
+          { "@type": "Country", name: "United States" },
           { "@type": "Place", name: locale === "es" ? "Todo el mundo" : "Worldwide" },
         ],
         knowsAbout: KNOWS_ABOUT[locale],
         knowsLanguage: ["es", "en"],
-        award: AWARDS,
-        founder: employees
-          .filter((e) => ["Melisa Litvin", "Osvaldo Marzorati"].includes(e.name))
-          .map((p) => ({ "@type": p["@type"], name: p.name, jobTitle: p.jobTitle, sameAs: p.sameAs })),
+        numberOfEmployees: { "@type": "QuantitativeValue", value: teamData.length },
+        award: RECOGNITIONS.flatMap((r) => (r.award ? [r.award] : [])),
+        memberOf: [
+          { "@type": "Organization", name: "International Trademark Association (INTA)", url: "https://www.inta.org/" },
+        ],
+        founder: [
+          { "@id": personId("melisa-litvin") },
+          { "@id": personId("osvaldo-marzorati") },
+        ],
         employee: employees,
-        sameAs: SOCIAL,
+        sameAs: [...SOCIAL, ...FIRM_PROFILES],
       },
       {
         "@type": "WebSite",
@@ -191,10 +228,12 @@ export async function trademarkOfferSchema(locale: Locale) {
       "@type": "Offer",
       url: pageUrl("brandRegister", locale),
       priceCurrency: "ARS",
-      price: PRICE_PER_CLASS,
+      price: pricePerClass(),
+      // Promo aprobada: honorarios 2026 hasta el 31/12; desde el 1/01/2027 suben 20 %.
+      ...(isFees2026() && { priceValidUntil: "2026-12-31" }),
       priceSpecification: {
         "@type": "UnitPriceSpecification",
-        price: PRICE_PER_CLASS,
+        price: pricePerClass(),
         priceCurrency: "ARS",
         valueAddedTaxIncluded: false,
         unitText: locale === "es" ? "por clase de Niza, más IVA y tasas oficiales" : "per Nice class, plus VAT and official fees",
@@ -222,7 +261,7 @@ export async function guideSchema(locale: Locale) {
     estimatedCost: {
       "@type": "MonetaryAmount",
       currency: "ARS",
-      value: PRICE_PER_CLASS,
+      value: pricePerClass(),
     },
     step: steps.map((s, i) => ({
       "@type": "HowToStep",
@@ -270,5 +309,84 @@ export async function faqSchema(locale: Locale) {
       name: q,
       acceptedAnswer: { "@type": "Answer", text: a },
     })),
+  }
+}
+
+/** HowTo generico para las guias de tramites. */
+export function howToSchema(
+  locale: Locale,
+  page: PageKey,
+  name: string,
+  description: string,
+  steps: { name: string; text: string }[]
+) {
+  const url = pageUrl(page, locale)
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "@id": `${url}#howto`,
+    name,
+    description,
+    inLanguage: locale,
+    url,
+    publisher: { "@id": ORG_ID },
+    step: steps.map((s, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      name: s.name,
+      text: s.text,
+      url: `${url}#paso-${i + 1}`,
+    })),
+  }
+}
+
+/** FAQPage a partir de pares pregunta/respuesta ya resueltos. */
+export function faqPageSchema(locale: Locale, items: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: locale,
+    mainEntity: items.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  }
+}
+
+/** Servicio con sus honorarios en ARS (OfferCatalog). */
+export function feesServiceSchema(
+  locale: Locale,
+  page: PageKey,
+  name: string,
+  offers: { name: string; price: number; plusOfficialFee?: boolean }[]
+) {
+  const url = pageUrl(page, locale)
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name,
+    url,
+    provider: { "@id": ORG_ID },
+    areaServed: { "@type": "Country", name: "Argentina" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name,
+      itemListElement: offers.map((o) => ({
+        "@type": "Offer",
+        name: o.name,
+        priceCurrency: "ARS",
+        price: o.price,
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          price: o.price,
+          priceCurrency: "ARS",
+          valueAddedTaxIncluded: false,
+        },
+        ...(isFees2026() && { priceValidUntil: "2026-12-31" }),
+        seller: { "@id": ORG_ID },
+      })),
+    },
   }
 }

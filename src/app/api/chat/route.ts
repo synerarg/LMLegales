@@ -1,5 +1,6 @@
 import { convertToModelMessages, streamText, UIMessage } from "ai"
 import { responses } from "@/lib/chat/responses"
+import { brandFeeText } from "@/content/fees"
 
 // Se utiliza el modelo openai
 import { openai } from "@ai-sdk/openai"
@@ -79,6 +80,16 @@ export async function POST(request: Request) {
 
               Teléfono:
               - +54 9 11 6360-6526
+
+              Datos verificados del estudio (usar estos y no otros):
+              - Estudio internacional de propiedad intelectual y tecnología, fundado en 2010 por Melisa Litvin y Osvaldo J. Marzorati.
+              - Sede: Av. del Libertador 5990, piso 3, of. 308, C1428ARP, Buenos Aires. Lunes a viernes de 9 a 18 h.
+              - Oficinas en Posadas (Misiones) y Los Ángeles (California); red de corresponsales en 120 países.
+              - Registro de marca: ${brandFeeText("es")} + IVA por clase, más la tasa del INPI, que se paga aparte. La búsqueda de disponibilidad es gratuita.
+              - Sin oposiciones, el INPI informa un plazo de unos 6 meses. Hay 30 días corridos para oponerse desde la publicación.
+              - La marca dura 10 años desde la concesión y se renueva por períodos iguales.
+              - En Argentina no hay sistema multiclase: una solicitud por clase.
+              - Honorarios completos: https://lmlegales.com.ar/es/honorarios · Preguntas frecuentes: https://lmlegales.com.ar/es/preguntas-frecuentes
             `,
     messages: await convertToModelMessages(messages),
     maxOutputTokens: 300,

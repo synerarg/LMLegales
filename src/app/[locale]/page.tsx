@@ -7,6 +7,7 @@ import Hero from "@/components/sections/landing/Hero"
 import AwardsStrip from "@/components/sections/landing/AwardsStrip"
 import Media from "@/components/sections/landing/Media"
 import Services from "@/components/sections/landing/Services"
+import Testimonials from "@/components/sections/landing/Testimonials"
 import JsonLd from "@/components/seo/JsonLd"
 import { asLocale, buildMetadata, type LocalePageProps } from "@/lib/seo"
 import { faqSchema } from "@/lib/structured-data"
@@ -55,6 +56,7 @@ export default function Home({ params }: LocalePageProps) {
       <AwardsStrip />
       <Services />
       <AboutSection />
+      <Testimonials />
       <Media
         header={{
           eyebrow: tMedia("eyebrow"),

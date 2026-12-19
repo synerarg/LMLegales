@@ -22,6 +22,14 @@ export const PAGES = {
   brandRegister: "/brand-register",
   guide: "/como-registrar-una-marca",
   niceClasses: "/clases-de-niza",
+  guideRenewal: "/renovacion-de-marca",
+  guideOpposition: "/oposicion-de-marca",
+  guidePatents: "/patentes",
+  guideCopyright: "/derecho-de-autor-y-software",
+  guideAbroad: "/marcas-en-el-exterior",
+  fees: "/honorarios",
+  faq: "/preguntas-frecuentes",
+  press: "/prensa",
   serviceIP: "/servicios/propiedad-intelectual",
   serviceGeneral: "/servicios/asesoramiento-general",
   serviceInternet: "/servicios/internet",
@@ -36,9 +44,31 @@ export const PAGES = {
  * Ruta publica (con prefijo de idioma) de una ruta interna: localePath("es", "/about") -> "/es/sobre-nosotros".
  * Acepta tambien rutas que no estan en el mapa (las devuelve con el prefijo) y un ancla opcional.
  */
-export const localePath = (locale: string, href: string, hash?: string) => {
-  const entry = (routing.pathnames as Record<string, string | Record<string, string>>)[href]
-  const slug = entry === undefined ? href : typeof entry === "string" ? entry : entry[locale]
+export const localePath = (
+  locale: string,
+  href: string,
+  hash?: string,
+  params?: Record<string, string>
+) => {
+  const map = routing.pathnames as Record<string, string | Record<string, string>>
+  let key = href
+  let values = { ...params }
+  // Ruta interna con parametros ya completados (/equipo/melisa-litvin): buscar su plantilla.
+  if (map[key] === undefined) {
+    for (const template of Object.keys(map).filter((k) => k.includes("["))) {
+      const names = [...template.matchAll(/\[(\w+)\]/g)].map((m) => m[1])
+      const re = new RegExp(`^${template.replace(/\[\w+\]/g, "([^/]+)")}$`)
+      const match = href.match(re)
+      if (match) {
+        key = template
+        values = { ...Object.fromEntries(names.map((n, i) => [n, match[i + 1]])), ...params }
+        break
+      }
+    }
+  }
+  const entry = map[key]
+  let slug = entry === undefined ? href : typeof entry === "string" ? entry : entry[locale]
+  for (const [name, value] of Object.entries(values)) slug = slug.replace(`[${name}]`, value)
   return `/${locale}${slug === "/" ? "" : slug}${hash ? `#${hash}` : ""}`
 }
 

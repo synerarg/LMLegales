@@ -11,7 +11,7 @@ import { toast } from "react-toastify"
 import { useLocale, useTranslations } from "next-intl"
 import Link from "next/link"
 import { localePath } from "@/lib/seo"
-import { calculateBasePrice, calculateBrandPrice } from "@/lib/pricing"
+import { calculateBasePrice, calculateBrandPrice, pricePerClass } from "@/lib/pricing"
 
 type BrandFormProps = {
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>
@@ -170,7 +170,9 @@ const BrandForm = ({ setIsOpen }: BrandFormProps) => {
                             )
                           </p>
                           <p className="text-sm text-muted-foreground">
-                            {tBrandRegister("base-price")}
+                            {tBrandRegister("base-price", {
+                              price: `$${pricePerClass().toLocaleString(locale === "es" ? "es-AR" : "en-US")}`,
+                            })}
                           </p>
                         </div>
                         <div className="text-left sm:text-right">

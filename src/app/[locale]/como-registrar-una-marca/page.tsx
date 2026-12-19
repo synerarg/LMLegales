@@ -2,11 +2,10 @@ import Nav from "@/components/Nav"
 import CtaButton from "@/components/inputs/Button"
 import Breadcrumbs from "@/components/seo/Breadcrumbs"
 import JsonLd from "@/components/seo/JsonLd"
-import { PRICE_PER_CLASS } from "@/lib/pricing"
+import { brandFeeText } from "@/content/fees"
 import {
   asLocale,
   buildMetadata,
-  formatArs,
   localePath,
   type LocalePageProps,
 } from "@/lib/seo"
@@ -24,6 +23,22 @@ export async function generateMetadata({ params }: LocalePageProps) {
 
 type Section = { id: string; title: string; body: string[] }
 
+// El honorario cambia el 1/01/2027 (src/lib/pricing.ts): la pagina se regenera cada hora.
+export const revalidate = 3600
+
+const SectionBlock = ({ s }: { s: Section }) => (
+  <section id={s.id} className="scroll-mt-28 space-y-4">
+    <h2 className="font-dmSerif font-normal text-fg-primary text-[1.75rem] sm:text-[2.25rem] leading-[1.15]">
+      {s.title}
+    </h2>
+    {s.body.map((p, i) => (
+      <p key={i} className="text-fg-secondary text-lg leading-relaxed max-w-prose">
+        {p}
+      </p>
+    ))}
+  </section>
+)
+
 // Guia de registro de marca. Todos los datos (plazos, vigencia, oposiciones, clases, precio, que incluye)
 // son los que el estudio ya publica en el FAQ y en el registro online: si cambian alla, cambiar aca
 // (messages/*.json -> Guide). El precio sale de src/lib/pricing.ts, el mismo que cobra el checkout.
@@ -33,7 +48,8 @@ export default function GuidePage({ params }: LocalePageProps) {
   const tNav = useTranslations("Nav")
   const tCrumbs = useTranslations("Breadcrumbs")
   const t = useTranslations("Guide")
-  const price = formatArs(PRICE_PER_CLASS, locale)
+  const tPages = useTranslations("Pages")
+  const price = brandFeeText(locale)
 
   const summary = t.raw("summary") as string[]
   const sections = t.raw("sections") as Section[]
@@ -41,18 +57,6 @@ export default function GuidePage({ params }: LocalePageProps) {
   const steps = t.raw("steps") as { name: string; text: string }[]
   const includes = t.raw("includes") as string[]
 
-  const SectionBlock = ({ s }: { s: Section }) => (
-    <section id={s.id} className="scroll-mt-28 space-y-4">
-      <h2 className="font-dmSerif font-normal text-fg-primary text-[1.75rem] sm:text-[2.25rem] leading-[1.15]">
-        {s.title}
-      </h2>
-      {s.body.map((p, i) => (
-        <p key={i} className="text-fg-secondary text-lg leading-relaxed max-w-prose">
-          {p}
-        </p>
-      ))}
-    </section>
-  )
 
   return (
     <>
@@ -142,6 +146,14 @@ export default function GuidePage({ params }: LocalePageProps) {
               </h2>
               <p className="text-fg-secondary text-lg leading-relaxed max-w-prose">
                 {t("costBody").replace("{price}", price)}
+              </p>
+              <p>
+                <Link
+                  href={localePath(locale, "/honorarios")}
+                  className="text-base font-medium text-fg-primary border-b border-border-control pb-1 hover:border-fg-primary"
+                >
+                  {tPages("seeAllFees")} →
+                </Link>
               </p>
               <h3 className="text-base font-semibold text-fg-primary pt-2">{t("includesTitle")}</h3>
               <ul className="grid gap-3 sm:grid-cols-2">

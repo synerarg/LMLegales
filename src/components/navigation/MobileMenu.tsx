@@ -5,7 +5,8 @@ import Facebook from '../../../public/socials/facebook.svg';
 import Image from "next/image";
 import ListDisplay from "../inputs/ListDisplay";
 import { useLocale } from "next-intl";
-import { usePathname } from "@/i18n/navigation";
+import { usePathname } from "@/i18n/navigation"
+import { useParams } from "next/navigation";
 import { localePath } from "@/lib/seo";
 import serviceData from "@/utils/service-data";
 import serviceDataEng from "@/utils/service-data-eng";
@@ -23,6 +24,7 @@ interface Props {
 
 const MobileMenu = ({scrollPosition, isOpen, white, tAbout, tContacto, tInicio, tServicios, locale}: Props) => {
     const pathname = usePathname();
+    const routeParams = useParams() as Record<string, string>;
 
     // Mismos servicios y titulos que el menu de escritorio y la home (src/utils/service-data*.ts).
     const services = (useLocale() === 'es' ? serviceData : serviceDataEng).map((service) => ({
@@ -38,9 +40,9 @@ const MobileMenu = ({scrollPosition, isOpen, white, tAbout, tContacto, tInicio, 
         <Link href={localePath(locale, '/contacto')}>{tContacto}</Link>
         <span className="w-full h-px bg-border-hairline"></span>
         <div className="flex gap-2 items-center justify-start mr-4">
-            <Link href={localePath('es', pathname)} hrefLang="es" className={`${locale === 'es' ? 'font-semibold text-fg-primary' : 'font-medium text-fg-muted'}`}>ES</Link>
+            <Link href={localePath('es', pathname, undefined, routeParams)} hrefLang="es" className={`${locale === 'es' ? 'font-semibold text-fg-primary' : 'font-medium text-fg-muted'}`}>ES</Link>
             <span className={`w-px h-5 ${scrollPosition > 20 ? 'bg-border-strong' : `${white ? 'bg-border-strong' : 'bg-border-strong'}` } `}></span>
-            <Link href={localePath('en', pathname)} hrefLang="en" className={`${locale === 'en' ? 'font-semibold text-fg-primary' : 'font-medium text-fg-muted'}`}>EN</Link>
+            <Link href={localePath('en', pathname, undefined, routeParams)} hrefLang="en" className={`${locale === 'en' ? 'font-semibold text-fg-primary' : 'font-medium text-fg-muted'}`}>EN</Link>
         </div>
         <span className="w-full h-px bg-border-hairline"></span>
         <div className="flex gap-2">

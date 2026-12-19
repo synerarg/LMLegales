@@ -5,7 +5,7 @@ import JsonLd from "@/components/seo/JsonLd"
 import { SITE_URL, localePath } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
-export type Crumb = { name: string; href: string; hash?: string }
+export type Crumb = { name: string; href: string; hash?: string; params?: Record<string, string> }
 
 // Migas de pan visibles + su BreadcrumbList en JSON-LD, siempre iguales entre si.
 // `items` no incluye "Inicio": se agrega solo. El ultimo item es la pagina actual (sin enlace).
@@ -22,7 +22,7 @@ const Breadcrumbs = ({
 }) => {
   const t = useTranslations("Breadcrumbs")
   const all: Crumb[] = [{ name: t("home"), href: "/" }, ...items]
-  const url = (c: Crumb) => localePath(locale, c.href, c.hash)
+  const url = (c: Crumb) => localePath(locale, c.href, c.hash, c.params)
 
   return (
     <>

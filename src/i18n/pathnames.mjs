@@ -19,6 +19,30 @@ export const pathnames = /** @type {const} */ ({
     en: "/how-to-register-a-trademark-in-argentina",
   },
   "/clases-de-niza": { es: "/clases-de-niza", en: "/nice-classification" },
+  "/equipo/[slug]": { es: "/equipo/[slug]", en: "/team/[slug]" },
+  "/honorarios": { es: "/honorarios", en: "/fees" },
+  "/preguntas-frecuentes": { es: "/preguntas-frecuentes", en: "/faq" },
+  "/prensa": { es: "/prensa", en: "/press" },
+  "/renovacion-de-marca": {
+    es: "/renovacion-de-marca",
+    en: "/trademark-renewal-in-argentina",
+  },
+  "/oposicion-de-marca": {
+    es: "/oposicion-de-marca",
+    en: "/trademark-opposition-in-argentina",
+  },
+  "/patentes": {
+    es: "/patentes-y-modelos-de-utilidad",
+    en: "/patents-and-utility-models-in-argentina",
+  },
+  "/derecho-de-autor-y-software": {
+    es: "/registro-de-derecho-de-autor-y-software",
+    en: "/copyright-and-software-registration-in-argentina",
+  },
+  "/marcas-en-el-exterior": {
+    es: "/registro-de-marca-en-el-exterior",
+    en: "/international-trademark-registration",
+  },
   "/servicios/propiedad-intelectual": {
     es: "/servicios/propiedad-intelectual",
     en: "/services/intellectual-property",

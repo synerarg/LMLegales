@@ -15,6 +15,7 @@ import useScrollPosition from "@/hooks/useScrollPosition"
 import { useState } from "react"
 import ServicesHoverCard from "./navigation/ServicesHoverCard"
 import { usePathname } from "@/i18n/navigation"
+import { useParams } from "next/navigation"
 import { ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { localePath } from "@/lib/seo"
@@ -46,6 +47,8 @@ const Nav = ({
   const [isHovering, setIsHovering] = useState(false)
 
   const pathname = usePathname()
+  // Parametros de la ruta actual (por ejemplo el slug de un perfil) para armar el link al otro idioma.
+  const routeParams = useParams() as Record<string, string>
   // El nav esta sobre una foto oscura cuando la pagina lo pide (white), no se scrolleo y el menu mobile esta cerrado.
   const onDark = !!white && scrollPosition <= 20 && !isOpen
   const linkClass = `motion-safe:transition-colors ${
@@ -136,7 +139,7 @@ const Nav = ({
         {/* Se muestra solo el idioma al que se puede cambiar. */}
         <Link
           // usePathname de next-intl devuelve la ruta interna: localePath la traduce al slug del otro idioma.
-          href={localePath(locale === "es" ? "en" : "es", pathname)}
+          href={localePath(locale === "es" ? "en" : "es", pathname, undefined, routeParams)}
           className={linkClass}
           hrefLang={locale === "es" ? "en" : "es"}
           lang={locale === "es" ? "en" : "es"}

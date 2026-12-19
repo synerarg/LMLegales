@@ -18,9 +18,13 @@ const localizedRedirects = () => {
       const candidates = [internal, ...locales.map(slug)]
       for (const from of candidates) {
         if (from === target || from === "/") continue
-        const source = `/${locale}${from}`
+        const source = `/${locale}${from}`.replace(/\[(\w+)\]/g, ":$1")
         if (!bySource.has(source)) {
-          bySource.set(source, { source, destination: `/${locale}${target}`, permanent: true })
+          bySource.set(source, {
+            source,
+            destination: `/${locale}${target}`.replace(/\[(\w+)\]/g, ":$1"),
+            permanent: true,
+          })
         }
       }
     }

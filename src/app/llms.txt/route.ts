@@ -2,16 +2,31 @@ import es from "../../../messages/es.json"
 import en from "../../../messages/en.json"
 import { teamData } from "@/utils/team-data"
 import { NICE_CLASSES } from "@/utils/nice-classes"
-import { PRICE_PER_CLASS } from "@/lib/pricing"
+import { BIOS } from "@/content/bios"
+import { FAQ_GROUPS, faqAnswer } from "@/content/faq"
+import { FEE_GROUPS, brandFeeText, feeLabel } from "@/content/fees"
+import {
+  CASES,
+  CORRESPONDENT_COUNTRIES,
+  FOUNDING_YEAR,
+  HOURS,
+  OFFICES,
+  PARTNERS,
+  POSITIONING,
+  RECOGNITIONS,
+  STATS,
+  TESTIMONIALS,
+} from "@/content/firm"
+import { GUIDES } from "@/content/guides"
 import { CONTACT, SOCIAL } from "@/lib/structured-data"
-import { type Locale, type PageKey, SERVICE_PAGES, SITE_NAME, SITE_URL, formatArs, pageUrl } from "@/lib/seo"
+import { type Locale, type PageKey, SERVICE_PAGES, SITE_NAME, SITE_URL, localePath, pageUrl } from "@/lib/seo"
 
 // llms.txt (https://llmstxt.org): resumen en Markdown para asistentes y buscadores con IA.
-// Se arma con los mismos textos del sitio (messages/*.json), asi no queda desactualizado.
-export const dynamic = "force-static"
+// Se arma con los mismos datos del sitio (messages/*.json y src/content), asi no queda desactualizado.
+// Se regenera cada hora porque los honorarios cambian el 1/01/2027.
+export const revalidate = 3600
 
 const messages = { es, en }
-
 type Meta = { title: string; description: string }
 
 const SERVICE_NAMESPACE: Record<(typeof SERVICE_PAGES)[number], keyof typeof es> = {
@@ -30,70 +45,80 @@ const link = (page: PageKey, locale: Locale) => {
 function section(locale: Locale) {
   const m = messages[locale]
   const isEs = locale === "es"
-  const services = SERVICE_PAGES.map((page) => {
-    const ns = m[SERVICE_NAMESPACE[page]] as { title: string; subtitle: string }
-    return `- [${ns.title}](${pageUrl(page, locale)}): ${ns.subtitle}`
-  })
-  const team = teamData.map(
-    (p) =>
-      `- ${p.name}: ${(m.Team.positions as Record<string, string>)[p.positionKey]} (${p.linkedIn})`
-  )
-  const faq = Object.values(
-    m.FAQ.questions as Record<string, { q: string; a: string }>
-  ).map(({ q, a }) => `### ${q}\n\n${a}`)
+  const positions = m.Team.positions as Record<string, string>
 
   return [
     isEs ? "## Datos clave" : "## Key facts",
     "",
     isEs
-      ? `- Estudio jurídico boutique especializado en propiedad intelectual, derecho digital y nuevas tecnologías, con sede en Buenos Aires (Argentina) y alcance internacional.`
-      : `- Boutique law firm specialized in intellectual property, digital law and new technologies, based in Buenos Aires (Argentina) with international reach.`,
+      ? `- Litvin Marzorati Legales es un ${POSITIONING.es} con sede en Buenos Aires, fundado en ${FOUNDING_YEAR} por Melisa Litvin y Osvaldo J. Marzorati.`
+      : `- Litvin Marzorati Legales is an ${POSITIONING.en} based in Buenos Aires, founded in ${FOUNDING_YEAR} by Melisa Litvin and Osvaldo J. Marzorati.`,
     isEs
-      ? `- Más de 21.500 expedientes gestionados y más de 3.700 clientes.`
-      : `- More than 21,500 case files handled and more than 3,700 clients.`,
+      ? `- Oficinas en Buenos Aires (sede), Posadas (Misiones) y Los Ángeles (California), y una red de corresponsales en ${CORRESPONDENT_COUNTRIES} países.`
+      : `- Offices in Buenos Aires (head office), Posadas (Misiones) and Los Angeles (California), and a network of correspondents in ${CORRESPONDENT_COUNTRIES} countries.`,
     isEs
-      ? `- La primera consulta es sin cargo. La consulta de disponibilidad de marca es gratuita: ${pageUrl("availability", locale)}`
-      : `- The first consultation is free of charge. Trademark availability checks are free: ${pageUrl("availability", locale)}`,
+      ? `- ${PARTNERS.total} socios, ${PARTNERS.women} de ellas mujeres. Más de ${STATS.caseFiles} expedientes y más de ${STATS.clients} clientes.`
+      : `- ${PARTNERS.total} partners, ${PARTNERS.women} of them women. More than ${STATS.caseFiles.replace(".", ",")} case files and more than ${STATS.clients.replace(".", ",")} clients.`,
     isEs
-      ? `- Reconocimientos: Chambers and Partners Latin America, The Legal 500 Latin America, WTR 1000, IP Stars (Managing IP), Leaders League, Best Lawyers, Latin Lawyer, WIPR, INTA.`
-      : `- Recognition: Chambers and Partners Latin America, The Legal 500 Latin America, WTR 1000, IP Stars (Managing IP), Leaders League, Best Lawyers, Latin Lawyer, WIPR, INTA.`,
-    isEs
-      ? `- Atiende en español e inglés.`
-      : `- Services provided in Spanish and English.`,
+      ? `- Honorario de registro de marca: ${brandFeeText(locale)} + IVA por clase, más la tasa oficial del INPI, que se paga aparte. La búsqueda de disponibilidad es gratuita: ${pageUrl("availability", locale)}`
+      : `- Trademark registration fee: ${brandFeeText(locale)} + VAT per class, plus the official INPI fee, paid separately. The availability search is free: ${pageUrl("availability", locale)}`,
+    isEs ? "- Atiende en español e inglés." : "- Services in Spanish and English.",
+    "",
+    isEs ? "## Reconocimientos" : "## Recognition",
+    "",
+    ...RECOGNITIONS.map((r) => `- ${r.name}: ${r.detail[locale]}`),
+    "",
+    isEs ? "## Qué dicen los rankings (citas textuales)" : "## What the rankings say (verbatim quotes)",
+    "",
+    ...TESTIMONIALS.map((q) => `- "${q.quote}" — ${q.source[locale]}`),
+    "",
+    isEs ? "## Casos publicables" : "## Public matters",
+    "",
+    ...CASES.map((c) => `- ${c.title[locale]}: ${c.text[locale]}`),
     "",
     isEs ? "## Servicios" : "## Services",
     "",
-    ...services,
+    ...SERVICE_PAGES.map((page) => {
+      const ns = m[SERVICE_NAMESPACE[page]] as { title: string; subtitle: string }
+      return `- [${ns.title}](${pageUrl(page, locale)}): ${ns.subtitle}`
+    }),
+    "",
+    isEs ? "## Guías de trámites" : "## Procedure guides",
+    "",
+    link("guide", locale),
+    ...GUIDES.map((g) => link(g.page, locale)),
+    link("niceClasses", locale),
+    "",
+    isEs ? "## Honorarios (sin IVA ni tasas oficiales)" : "## Fees (excluding VAT and official fees)",
+    "",
+    ...FEE_GROUPS.flatMap((g) => g.fees.map((f) => `- ${g.title[locale]} – ${f.name[locale]}: ${feeLabel(f, locale)}`)),
+    `- ${pageUrl("fees", locale)}`,
     "",
     isEs ? "## Páginas principales" : "## Main pages",
     "",
     link("home", locale),
-    link("guide", locale),
-    link("niceClasses", locale),
-    link("availability", locale),
-    link("brandRegister", locale),
     link("about", locale),
+    link("faq", locale),
+    link("press", locale),
     link("contact", locale),
+    link("brandRegister", locale),
     "",
-    isEs ? "## Registro de marca en Argentina" : "## Trademark registration in Argentina",
+    isEs ? "## Equipo" : "## Team",
     "",
-    ...(m.Guide.summary as string[]).map((line) => `- ${line.replace("{price}", formatArs(PRICE_PER_CLASS, locale))}`),
+    ...teamData.map((p) => {
+      const bio = BIOS.find((b) => b.slug === p.profile)
+      const url = bio ? ` (${SITE_URL}${localePath(locale, "/equipo/[slug]", undefined, { slug: bio.slug })})` : ""
+      return `- ${p.name}: ${positions[p.positionKey]}${url}`
+    }),
     "",
-    ...(m.Guide.steps as { name: string; text: string }[]).map(
-      (step, i) => `${i + 1}. ${step.name}: ${step.text}`
-    ),
+    ...BIOS.flatMap((b) => [`### ${b.name}`, "", ...b.bio[locale], ""]),
+    isEs ? "## Preguntas frecuentes" : "## Frequently asked questions",
     "",
+    ...FAQ_GROUPS.flatMap((g) => g.items).flatMap((item) => [`### ${item.q[locale]}`, "", faqAnswer(item, locale), ""]),
     isEs ? "## Clases de Niza" : "## Nice classes",
     "",
     ...NICE_CLASSES.map((c) => `- ${isEs ? "Clase" : "Class"} ${c.n}: ${c[locale]}`),
     "",
-    isEs ? "## Equipo" : "## Team",
-    "",
-    ...team,
-    "",
-    isEs ? "## Preguntas frecuentes" : "## Frequently asked questions",
-    "",
-    ...faq.flatMap((f) => [f, ""]),
   ].join("\n")
 }
 
@@ -110,7 +135,10 @@ export function GET() {
     `- Email: ${CONTACT.email}`,
     `- Teléfono / Phone: ${CONTACT.phone}`,
     `- WhatsApp: ${CONTACT.whatsapp}`,
-    `- Dirección / Address: ${CONTACT.street}, ${CONTACT.locality}, Argentina`,
+    `- Horario / Hours: ${HOURS.label.es} / ${HOURS.label.en}`,
+    ...OFFICES.map(
+      (o) => `- ${o.name.es}: ${o.street}, ${o.locality}${o.postalCode ? ` (${o.postalCode})` : ""}, ${o.countryName.es}`
+    ),
     ...SOCIAL.map((s) => `- ${s}`),
     "",
     "# Español",
