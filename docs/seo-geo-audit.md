@@ -137,31 +137,28 @@ Lo que el documento marca como pendiente o propuesta **no** se publicó: cliente
 ## 3. Qué falta para un 10/10
 
 Lo técnico y el contenido disponible están completos. Lo que queda depende de acciones externas o de aprobaciones.
+Search Console, Bing Webmaster y el Perfil de Empresa de Google los gestiona el equipo, que ya tiene acceso.
 
-### A. Configuración externa (alto impacto)
-1. **Google Search Console** (dominio `lmlegales.com.ar`): enviar `/sitemap.xml` y pedir indexación de las páginas nuevas.
-2. **Bing Webmaster Tools** (alimenta a ChatGPT y Copilot): importar desde Search Console.
-3. **Perfil de Empresa de Google**: verificar la ficha de Libertador (Google pidió otro video), unificar las dos fichas, cargar horario y servicios, y pedir las 15 reseñas previstas.
-4. **Unificar el año de fundación (2010)** en LinkedIn ("Aug 2008 / 18 years"), perfiles de rankings (2011 o 2015), Google Business y redes.
-5. Pedir a WIPR, Legal 500, Luxury y Global Legal Post que reemplacen "boutique" donde el perfil lo permita.
-6. Validar los datos estructurados en <https://search.google.com/test/rich-results> tras el deploy.
+### A. Pedidos al estudio
+1. **Unificar el año de fundación (2010)** en LinkedIn ("Aug 2008 / 18 years"), perfiles de rankings (2011 o 2015), Google Business y redes.
+2. **OK de cada cliente** para publicar su caso (lista de la sección 8 del documento v5).
+3. **Fotos y cargo** de Jonathan Herscovich, Manuela Iraolagoitia, Soledad Errea y Helena Andino (hoy se muestran iniciales; el cargo de Jonathan figura como "Equipo del estudio").
+4. **Bios** de Antonio López Forastier y Paula Vallejo Staghezza para sumar sus perfiles.
 
-### B. Aprobaciones pendientes (del propio documento)
-7. OK de cada cliente para publicar sus casos (lista de la sección 8).
-8. Si la bio de Melisa nombra a Allende & Brea.
-9. Perfil de Melisa en chambers.com (da 404): confirmar edición vigente.
-10. Las 3 citas de The Legal 500 2026 "por verificar".
-11. Fotos de Jonathan Herscovich, Manuela Iraolagoitia, Soledad Errea y Helena Andino (hoy se muestran iniciales) y cargo de Jonathan (hoy "Equipo del estudio").
+### B. Otras aprobaciones del documento
+5. Si la bio de Melisa nombra a Allende & Brea.
+6. Perfil de Melisa en chambers.com (da 404): confirmar edición vigente.
+7. Las 3 citas de The Legal 500 2026 "por verificar".
+8. Pedir a WIPR, Legal 500, Luxury y Global Legal Post que reemplacen "boutique" donde el perfil lo permita.
 
 ### C. Contenido para seguir creciendo
-12. Bios de Antonio López Forastier y Paula Vallejo Staghezza para sumar perfiles.
-13. Blog/novedades con la serie de derecho de autor y los temas del calendario (PCT, examen previo, IA).
-14. Landing local de Posadas ("registro de marcas Posadas Misiones").
+9. Blog/novedades con la serie de derecho de autor y los temas del calendario (PCT, examen previo, IA).
+10. Landing local de Posadas ("registro de marcas Posadas Misiones").
 
-### D. Decisiones
-15. **H1 de la home**: hoy "Asesoramiento legal a la altura de tu negocio." El documento sugiere copys como "Protegemos marcas, tecnología y creatividad desde Argentina para América Latina y el mundo." [propuesta].
-16. **CTA principal**: los servicios llevan a Calendly y el hero a la consulta gratuita.
-17. **Consentimiento de cookies** para GTM, Meta y Loona (Ley 25.326 / RGPD) y revisión de la política de privacidad, que no cita la Ley 25.326.
+### D. Técnico y decisiones
+11. Validar los datos estructurados en <https://search.google.com/test/rich-results> tras el deploy.
+12. **CTA principal**: los servicios llevan a Calendly y el hero a la consulta gratuita.
+13. **Consentimiento de cookies** para GTM, Meta y Loona (Ley 25.326 / RGPD) y revisión de la política de privacidad, que no cita la Ley 25.326.
 
 ---
 
@@ -169,13 +166,13 @@ Lo técnico y el contenido disponible están completos. Lo que queda depende de 
 
 | # | Dato | Para qué |
 | --- | --- | --- |
-| 1 | Acceso a Search Console, Bing Webmaster y Perfil de Empresa de Google | Sitemap, indexación y ficha local |
+| 1 | Año de fundación corregido en LinkedIn, rankings, Google Business y redes | Que Google y las IA vean un solo dato (2010) |
 | 2 | OK de los clientes de la sección 8 | Casos publicables |
 | 3 | Fotos y cargo exacto de Jonathan, Manuela, Soledad y Helena | Tarjetas de equipo |
 | 4 | Bios de Antonio y Paula | Perfiles con schema `Person` |
 | 5 | Si se nombra a Allende & Brea en la bio de Melisa | Bio |
 | 6 | Confirmación de las citas "por verificar" de Legal 500 2026 y del perfil de Chambers | Testimonios y links |
-| 7 | Decisión sobre H1 de la home, CTA principal y herramienta de cookies | Conversión y cumplimiento |
+| 7 | Decisión sobre CTA principal y herramienta de cookies | Conversión y cumplimiento |
 
 ---
 
