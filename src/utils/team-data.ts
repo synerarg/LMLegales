@@ -63,7 +63,6 @@ const teamData: Member[] = [
     image: federico,
     linkedIn: "https://www.linkedin.com/in/federico-ostrovsky-944a87300/",
   },
-  { name: "Jonathan Herscovich", positionKey: "jonathan" },
   { name: "Manuela Iraolagoitia", positionKey: "manuela" },
   { name: "Soledad Errea", positionKey: "soledad" },
   { name: "Helena Andino", positionKey: "helena" },

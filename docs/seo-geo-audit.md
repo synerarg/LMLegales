@@ -116,7 +116,7 @@ problemas graves de esta lista (soft 404, falta de canonical, hreflang y sitemap
 Se aplicaron todas las correcciones aprobadas para la web:
 
 - **Sin "boutique"**: el posicionamiento es "estudio internacional de propiedad intelectual y tecnología" en la home, Sobre nosotros, metadata, imagen OG, schema y `llms.txt`.
-- **Equipo con cargos actuales**: Melisa Litvin, Osvaldo J. Marzorati, Antonio López Forastier, Paula Vallejo Staghezza, Constanza Capici, Nicole Pessaj, Federico Ostrovsky, Jonathan Herscovich, Manuela Iraolagoitia, Soledad Errea y Helena Andino. Sin Kiara Herscovich. Quienes no tienen foto se muestran con sus iniciales.
+- **Equipo con cargos actuales**: Melisa Litvin, Osvaldo J. Marzorati, Antonio López Forastier, Paula Vallejo Staghezza, Constanza Capici, Nicole Pessaj, Federico Ostrovsky, Manuela Iraolagoitia, Soledad Errea y Helena Andino. Sin Kiara ni Jonathan Herscovich. Quienes no tienen foto se muestran con sus iniciales.
 - **NAP completo**: CPA C1428ARP, horario (lunes a viernes de 9 a 18 h) en footer, contacto y schema (`openingHoursSpecification`).
 - **Fundación 2010** en schema, Sobre nosotros, FAQ y `llms.txt`.
 - **Reconocimientos con nombre y año** (no solo logos); link solo en Chambers, The Legal 500, Luxury Law Awards e INTA.
@@ -142,7 +142,7 @@ Search Console, Bing Webmaster y el Perfil de Empresa de Google los gestiona el 
 ### A. Pedidos al estudio
 El año de fundación (2010) ya está unificado y los clientes dieron su OK para publicar los casos. Falta:
 
-1. **Fotos, cargo y LinkedIn** de Jonathan Herscovich, Manuela Iraolagoitia, Soledad Errea y Helena Andino (hoy se muestran iniciales; el cargo de Jonathan figura como "Equipo del estudio").
+1. **Fotos, confirmación de cargo y LinkedIn** de Manuela Iraolagoitia, Soledad Errea y Helena Andino (hoy se muestran iniciales).
 2. **Bios** de Antonio López Forastier y Paula Vallejo Staghezza para sumar sus perfiles.
 3. **Oficinas de Posadas y Los Ángeles**: código postal, teléfono y horario.
 4. **Vigilancia de marca**: a qué corresponde el honorario de $300.000 + IVA (por marca, por año o por cartera).
@@ -169,7 +169,7 @@ El año de fundación (2010) ya está unificado y los clientes dieron su OK para
 
 | # | Dato | Para qué |
 | --- | --- | --- |
-| 1 | Fotos, cargo y LinkedIn de Jonathan, Manuela, Soledad y Helena | Tarjetas de equipo |
+| 1 | Fotos, cargo y LinkedIn de Manuela, Soledad y Helena | Tarjetas de equipo |
 | 2 | Bios de Antonio y Paula | Perfiles con schema `Person` |
 | 3 | Código postal, teléfono y horario de Posadas y Los Ángeles | Datos de las oficinas |
 | 4 | Alcance del honorario de vigilancia | Honorarios |
