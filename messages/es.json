@@ -679,7 +679,7 @@
     "translation": "Traducción del estudio",
     "recognitionEyebrow": "Reconocimientos",
     "casesEyebrow": "Casos",
-    "casesTitle": "Algunos casos publicables",
+    "casesTitle": "Casos destacados",
     "offices": "Oficinas",
     "network": "Red de corresponsales en 120 países de América, Europa y Asia, incluida China.",
     "hours": "Horario",
@@ -688,6 +688,9 @@
     "factPartners": "socios, 4 de ellas mujeres",
     "factCountries": "países con corresponsales",
     "factFiles": "expedientes",
-    "factClients": "clientes"
+    "factClients": "clientes",
+    "clientsTitle": "Algunos de nuestros clientes",
+    "clientsArgentina": "Argentina",
+    "clientsAbroad": "Exterior"
   }
 }

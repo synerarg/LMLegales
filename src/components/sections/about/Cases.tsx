@@ -1,8 +1,18 @@
 import SectionHeader from "@/components/text/SectionHeader"
-import { CASES } from "@/content/firm"
+import { CASES, CLIENTS } from "@/content/firm"
 import { useLocale, useTranslations } from "next-intl"
 
-// Casos publicables: solo los que tienen autorizacion registrada o ya son publicos (src/content/firm.ts).
+const EN_COUNTRIES: Record<string, string> = {
+  "EE. UU.": "USA",
+  Francia: "France",
+  "Reino Unido": "UK",
+  Luxemburgo: "Luxembourg",
+  Brasil: "Brazil",
+}
+const clientName = (name: string, locale: "es" | "en") =>
+  locale === "es" ? name : name.replace(/\(([^)]+)\)$/, (_, c) => `(${EN_COUNTRIES[c] ?? c})`)
+
+// Casos y clientes publicables, todos con autorizacion del cliente o ya publicos (src/content/firm.ts).
 const Cases = () => {
   const t = useTranslations("Pages")
   const locale = useLocale() === "en" ? "en" : "es"
@@ -17,6 +27,26 @@ const Cases = () => {
           </li>
         ))}
       </ul>
+      <div className="space-y-6 pt-4">
+        <h2 className="font-dmSerif font-normal text-fg-primary text-[1.75rem] sm:text-[2.25rem] leading-[1.15]">
+          {t("clientsTitle")}
+        </h2>
+        <div className="grid gap-10 md:grid-cols-2">
+          {([
+            ["clientsArgentina", CLIENTS.argentina],
+            ["clientsAbroad", CLIENTS.abroad],
+          ] as const).map(([label, list]) => (
+            <div key={label}>
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">{t(label)}</h3>
+              <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 text-base text-fg-secondary">
+                {list.map((name) => (
+                  <li key={name}>{clientName(name, locale)}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   )
 }

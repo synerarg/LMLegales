@@ -7,6 +7,7 @@ import { FAQ_GROUPS, faqAnswer } from "@/content/faq"
 import { FEE_GROUPS, brandFeeText, feeLabel } from "@/content/fees"
 import {
   CASES,
+  CLIENTS,
   CORRESPONDENT_COUNTRIES,
   FOUNDING_YEAR,
   HOURS,
@@ -72,9 +73,14 @@ function section(locale: Locale) {
     "",
     ...TESTIMONIALS.map((q) => `- "${q.quote}" — ${q.source[locale]}`),
     "",
-    isEs ? "## Casos publicables" : "## Public matters",
+    isEs ? "## Casos destacados" : "## Selected matters",
     "",
     ...CASES.map((c) => `- ${c.title[locale]}: ${c.text[locale]}`),
+    "",
+    isEs ? "## Clientes" : "## Clients",
+    "",
+    `- ${isEs ? "Argentina" : "Argentina"}: ${CLIENTS.argentina.join(", ")}.`,
+    `- ${isEs ? "Exterior" : "International"}: ${CLIENTS.abroad.join(", ")}.`,
     "",
     isEs ? "## Servicios" : "## Services",
     "",

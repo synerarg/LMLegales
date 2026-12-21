@@ -678,7 +678,7 @@
     "translation": "Firm's translation",
     "recognitionEyebrow": "Recognition",
     "casesEyebrow": "Cases",
-    "casesTitle": "Selected public matters",
+    "casesTitle": "Selected matters",
     "offices": "Offices",
     "network": "Network of correspondents in 120 countries across the Americas, Europe and Asia, including China.",
     "hours": "Office hours",
@@ -687,6 +687,9 @@
     "factPartners": "partners, 4 of them women",
     "factCountries": "countries with correspondents",
     "factFiles": "case files",
-    "factClients": "clients"
+    "factClients": "clients",
+    "clientsTitle": "Some of our clients",
+    "clientsArgentina": "Argentina",
+    "clientsAbroad": "International"
   }
 }

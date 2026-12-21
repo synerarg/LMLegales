@@ -127,10 +127,10 @@ Se aplicaron todas las correcciones aprobadas para la web:
 - **Páginas nuevas aprobadas**: Prensa (notas de Perfil rotuladas como espacio publicitario), FAQ con `FAQPage` (26 preguntas) y franja de 6 testimonios en la home.
 - **Bios** de Melisa y Osvaldo con schema `Person` (formación, matrícula, membresías, premios, perfiles en rankings).
 - **Guías**: renovación, oposición, patentes, derecho de autor y software, y marcas en el exterior, con fuentes legales y honorarios.
-- **Casos**: solo los autorizados o públicos (AFA – COPA PAÍS, Luxury Law Awards, AADESA, Tropea, SACOA).
+- **Casos y clientes**: 13 casos y la lista de clientes de Argentina y del exterior, con el OK de cada cliente (y los públicos: AFA – COPA PAÍS, Luxury Law Awards, AADESA, Tropea, SACOA).
 - El **chatbot** recibe los mismos datos (honorario vigente, tasas aparte, horario, oficinas, plazos).
 
-Lo que el documento marca como pendiente o propuesta **no** se publicó: clientes sin OK (Sbarro, Cormillot, Infinit/Buldey, Sucker, Via Bariloche, El Gaucho, Saroj Vanijya, Comercial Alpaca y la lista larga), nada de Garmin/Ultralight, postulaciones 2027, las 3 citas de The Legal 500 "por verificar", calendario editorial y copys marcados como [PROPUESTA].
+Lo que el documento marca como pendiente o propuesta **no** se publicó: nada de Garmin/Ultralight, postulaciones 2027, las 3 citas de The Legal 500 "por verificar", calendario editorial y copys marcados como [PROPUESTA].
 
 ---
 
@@ -140,10 +140,13 @@ Lo técnico y el contenido disponible están completos. Lo que queda depende de 
 Search Console, Bing Webmaster y el Perfil de Empresa de Google los gestiona el equipo, que ya tiene acceso.
 
 ### A. Pedidos al estudio
-1. **Unificar el año de fundación (2010)** en LinkedIn ("Aug 2008 / 18 years"), perfiles de rankings (2011 o 2015), Google Business y redes.
-2. **OK de cada cliente** para publicar su caso (lista de la sección 8 del documento v5).
-3. **Fotos y cargo** de Jonathan Herscovich, Manuela Iraolagoitia, Soledad Errea y Helena Andino (hoy se muestran iniciales; el cargo de Jonathan figura como "Equipo del estudio").
-4. **Bios** de Antonio López Forastier y Paula Vallejo Staghezza para sumar sus perfiles.
+El año de fundación (2010) ya está unificado y los clientes dieron su OK para publicar los casos. Falta:
+
+1. **Fotos, cargo y LinkedIn** de Jonathan Herscovich, Manuela Iraolagoitia, Soledad Errea y Helena Andino (hoy se muestran iniciales; el cargo de Jonathan figura como "Equipo del estudio").
+2. **Bios** de Antonio López Forastier y Paula Vallejo Staghezza para sumar sus perfiles.
+3. **Oficinas de Posadas y Los Ángeles**: código postal, teléfono y horario.
+4. **Vigilancia de marca**: a qué corresponde el honorario de $300.000 + IVA (por marca, por año o por cartera).
+5. **Prensa**: título y link de la nota de Fortuna 2019, de la sección Franquicias de Fortuna 2026 y de los artículos en Revista Noticias.
 
 ### B. Otras aprobaciones del documento
 5. Si la bio de Melisa nombra a Allende & Brea.
@@ -166,10 +169,10 @@ Search Console, Bing Webmaster y el Perfil de Empresa de Google los gestiona el 
 
 | # | Dato | Para qué |
 | --- | --- | --- |
-| 1 | Año de fundación corregido en LinkedIn, rankings, Google Business y redes | Que Google y las IA vean un solo dato (2010) |
-| 2 | OK de los clientes de la sección 8 | Casos publicables |
-| 3 | Fotos y cargo exacto de Jonathan, Manuela, Soledad y Helena | Tarjetas de equipo |
-| 4 | Bios de Antonio y Paula | Perfiles con schema `Person` |
+| 1 | Fotos, cargo y LinkedIn de Jonathan, Manuela, Soledad y Helena | Tarjetas de equipo |
+| 2 | Bios de Antonio y Paula | Perfiles con schema `Person` |
+| 3 | Código postal, teléfono y horario de Posadas y Los Ángeles | Datos de las oficinas |
+| 4 | Alcance del honorario de vigilancia | Honorarios |
 | 5 | Si se nombra a Allende & Brea en la bio de Melisa | Bio |
 | 6 | Confirmación de las citas "por verificar" de Legal 500 2026 y del perfil de Chambers | Testimonios y links |
 | 7 | Decisión sobre CTA principal y herramienta de cookies | Conversión y cumplimiento |
