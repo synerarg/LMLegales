@@ -24,6 +24,7 @@ const services = [
   "internet",
   "metaverso-e-ia",
   "propiedad-intelectual",
+  "registro-de-marca",
 ]
 
 const PAGES = [

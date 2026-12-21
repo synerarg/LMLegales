@@ -55,6 +55,9 @@ const Footer = () => {
               >
                 {t("intelectual")}
               </Link>
+              <Link href={"/" + (locale || "") + "/servicios/registro-de-marca"}>
+                {t("marca")}
+              </Link>
               <Link
                 href={"/" + (locale || "") + "/servicios/asesoramiento-general"}
               >

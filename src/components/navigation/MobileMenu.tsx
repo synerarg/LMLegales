@@ -31,6 +31,10 @@ const MobileMenu = ({scrollPosition, isOpen, white, tAbout, tContacto, tInicio, 
             url: '/es/servicios/propiedad-intelectual'
         },
         {
+            title: 'Asesoramiento en registro de marca.',
+            url: '/es/servicios/registro-de-marca'
+        },
+        {
             title: 'Asesoramiento en internet.',
             url: '/es/servicios/internet'
         },
@@ -52,6 +56,10 @@ const MobileMenu = ({scrollPosition, isOpen, white, tAbout, tContacto, tInicio, 
         {
             title: 'Legal Advice on Intellectual Property.',
             url: '/en/servicios/propiedad-intelectual'
+        },
+        {
+            title: 'Legal Advice on Trademark Registration.',
+            url: '/en/servicios/registro-de-marca'
         },
         {
             title: 'Legal Advice on Internet.',
