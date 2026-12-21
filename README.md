@@ -20,6 +20,15 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
+## SEO y GEO
+
+- Dominio canónico: `NEXT_PUBLIC_SITE_URL` (por defecto `https://lmlegales.com.ar`, sin www).
+- Slugs por idioma y sus redirecciones 308: `src/i18n/pathnames.mjs`. Para enlazar: `localePath(locale, "/ruta-interna")`.
+- Títulos y descripciones por página: `messages/{es,en}.json` → `Metadata`.
+- Rutas, canonical y hreflang: `src/lib/seo.ts`. Datos estructurados (JSON-LD): `src/lib/structured-data.ts`.
+- Archivos generados: `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/manifest.webmanifest`, `/{es,en}/opengraph-image`.
+- Auditoría completa y pendientes: [`docs/seo-geo-audit.md`](docs/seo-geo-audit.md).
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

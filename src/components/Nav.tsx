@@ -14,9 +14,11 @@ import LogoCream from "../../public/logo-new-cream.png"
 import useScrollPosition from "@/hooks/useScrollPosition"
 import { useState } from "react"
 import ServicesHoverCard from "./navigation/ServicesHoverCard"
-import { usePathname } from "next/navigation"
+import { usePathname } from "@/i18n/navigation"
+import { useParams } from "next/navigation"
 import { ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { localePath } from "@/lib/seo"
 
 interface Props {
   white?: boolean
@@ -45,6 +47,8 @@ const Nav = ({
   const [isHovering, setIsHovering] = useState(false)
 
   const pathname = usePathname()
+  // Parametros de la ruta actual (por ejemplo el slug de un perfil) para armar el link al otro idioma.
+  const routeParams = useParams() as Record<string, string>
   // El nav esta sobre una foto oscura cuando la pagina lo pide (white), no se scrolleo y el menu mobile esta cerrado.
   const onDark = !!white && scrollPosition <= 20 && !isOpen
   const linkClass = `motion-safe:transition-colors ${
@@ -52,7 +56,7 @@ const Nav = ({
   }`
 
   return (
-    <div
+    <header
       className={`w-full h-20 fixed top-0 left-0 z-50 main-padding flex items-center justify-between duration-200 border-b ${
         scrollPosition > 20
           ? "bg-surface-page text-fg-primary border-border-hairline"
@@ -63,7 +67,7 @@ const Nav = ({
             }`
       }`}
     >
-      <Link href={"/" + (locale || "")}>
+      <Link href={localePath(locale, "/")}>
         <Image
           src={onDark ? LogoCream : Logo}
           alt="Litvin Marzorati Legales"
@@ -74,21 +78,35 @@ const Nav = ({
       {/* For Desktop */}
       {/* Logo a la izquierda y todo el menu agrupado a la derecha: links en mayusculas, separador y el otro idioma. */}
       <nav className="md:flex hidden items-center gap-7 lg:gap-10 xl:gap-14 text-sm font-semibold uppercase tracking-wide">
-        <Link href={"/" + (locale || "")} className={linkClass}>
+        <Link href={localePath(locale, "/")} className={linkClass}>
           {tInicio}
         </Link>
         <Link
-          href={"/" + (locale || "") + "/#about-us"}
+          href={localePath(locale, "/", "about-us")}
           className={cn(linkClass, "whitespace-nowrap")}
         >
           {tAbout}
         </Link>
+        {/* Mouse: se abre al pasar por encima. Teclado: el disparador es un boton (Enter/Espacio),
+            Escape cierra y el menu se cierra solo cuando el foco sale del grupo. */}
         <div
-          onMouseOver={() => setIsHovering(true)}
-          onMouseOut={() => setIsHovering(false)}
+          onMouseEnter={() => setIsHovering(true)}
+          onMouseLeave={() => setIsHovering(false)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsHovering(false)
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setIsHovering(false)
+          }}
           className="group relative h-20 flex items-center"
         >
-          <div className="cursor-default flex items-center gap-2">
+          <button
+            type="button"
+            aria-expanded={isHovering}
+            aria-controls="services-menu"
+            onClick={() => setIsHovering((open) => !open)}
+            className="flex items-center gap-2 uppercase font-semibold tracking-wide"
+          >
             <span>{tServicios}</span>
             <ChevronDown
               aria-hidden="true"
@@ -97,10 +115,11 @@ const Nav = ({
                 !isHovering ? "rotate-0" : "rotate-180"
               }`}
             />
-          </div>
+          </button>
           <AnimatePresence>
             {isHovering && (
               <motion.div
+                id="services-menu"
                 initial={{ y: -8, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: 0, opacity: 0 }}
@@ -111,7 +130,7 @@ const Nav = ({
             )}
           </AnimatePresence>
         </div>
-        <Link href={"/" + (locale || "") + "/contacto"} className={linkClass}>
+        <Link href={localePath(locale, "/contacto")} className={linkClass}>
           {tContacto}
         </Link>
         <span
@@ -119,12 +138,12 @@ const Nav = ({
         ></span>
         {/* Se muestra solo el idioma al que se puede cambiar. */}
         <Link
-          href={
-            locale === "es"
-              ? pathname.replace("/es", "/en")
-              : pathname.replace("/en", "/es")
-          }
+          // usePathname de next-intl devuelve la ruta interna: localePath la traduce al slug del otro idioma.
+          href={localePath(locale === "es" ? "en" : "es", pathname, undefined, routeParams)}
           className={linkClass}
+          hrefLang={locale === "es" ? "en" : "es"}
+          lang={locale === "es" ? "en" : "es"}
+          aria-label={locale === "es" ? "English version" : "Versión en español"}
         >
           {locale === "es" ? "EN" : "ES"}
         </Link>
@@ -171,7 +190,10 @@ const Nav = ({
       </nav>
       {/* For mobile */}
       <button
+        type="button"
         onClick={handleClick}
+        aria-expanded={isOpen}
+        aria-label={locale === "es" ? "Abrir o cerrar el menú" : "Open or close the menu"}
         className="md:hidden flex flex-col justify-center items-center"
       >
         <span
@@ -226,7 +248,7 @@ const Nav = ({
           isOpen ? "opacity-100" : "opacity-0 hidden"
         }`}
       ></div>
-    </div>
+    </header>
   )
 }
 

@@ -1,8 +1,11 @@
-import FAQ from "../faq/FAQ"
 import FinalCTA from "../landing/FinalCTA"
 import { buttonVariants } from "@/components/ui/button"
 import { useTranslations } from "next-intl"
 import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+import { localePath } from "@/lib/seo"
+import serviceData from "@/utils/service-data"
+import serviceDataEng from "@/utils/service-data-eng"
 
 interface ServiceData {
   title: string
@@ -11,11 +14,23 @@ interface ServiceData {
 
 interface Props {
   data: ServiceData[]
+  locale: string
+  /** Ruta interna de la pagina actual, para no listarla en "Otros servicios". */
+  current: string
 }
 
-const ServiceBody = ({ data }: Props) => {
+const ServiceBody = ({ data, locale, current }: Props) => {
   const t = useTranslations("ServicePage")
   const tHero = useTranslations("Hero")
+  const tOther = useTranslations("OtherServices")
+  // Enlazado interno: los otros servicios y las dos guias de marcas.
+  const others = [
+    ...(locale === "es" ? serviceData : serviceDataEng)
+      .filter((s) => s.redirect !== current)
+      .map((s) => ({ title: s.title, href: s.redirect })),
+    { title: tOther("guide"), href: "/como-registrar-una-marca" },
+    { title: tOther("nice"), href: "/clases-de-niza" },
+  ]
 
   // En las cinco paginas el primer bloque es la presentacion del servicio: va en la columna fija.
   // El resto son los puntos del servicio, numerados en la columna derecha.
@@ -81,6 +96,32 @@ const ServiceBody = ({ data }: Props) => {
                 </li>
               ))}
             </ol>
+
+            <nav aria-labelledby="other-services" className="mt-16">
+              <h2
+                id="other-services"
+                className="text-sm font-medium text-fg-muted pb-3 border-b border-border-hairline"
+              >
+                {tOther("title")}
+              </h2>
+              <ul>
+                {others.map((o) => (
+                  <li key={o.href} className="border-b border-border-hairline">
+                    <Link
+                      href={localePath(locale, o.href)}
+                      className="group flex items-center justify-between gap-4 py-4 text-base sm:text-lg text-fg-primary hover:text-fg-muted motion-safe:transition-colors"
+                    >
+                      <span>{o.title}</span>
+                      <ArrowRight
+                        aria-hidden="true"
+                        strokeWidth={1.5}
+                        className="h-5 w-5 shrink-0 motion-safe:transition-transform group-hover:translate-x-1"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
       </section>

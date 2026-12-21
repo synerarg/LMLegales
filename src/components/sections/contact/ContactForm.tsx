@@ -95,24 +95,27 @@ const ContactForm = ({
       className="md:w-[45%] w-full grid gap-6 items-start h-fit"
     >
       <div className="flex flex-col gap-2">
-        <InputLabel pos="01" text={name}></InputLabel>
+        <InputLabel pos="01" text={name} htmlFor="contact-name"></InputLabel>
         <input
+          id="contact-name"
           name="name"
           type="text"
           className="bg-transparent border-b border-border-control text-fg-primary focus-visible:border-focus-ring"
         />
       </div>
       <div className="flex flex-col gap-2">
-        <InputLabel pos="02" text={email}></InputLabel>
+        <InputLabel pos="02" text={email} htmlFor="contact-email"></InputLabel>
         <input
+          id="contact-email"
           name="email"
           type="text"
           className="bg-transparent border-b border-border-control text-fg-primary focus-visible:border-focus-ring"
         />
       </div>
       <div className="flex flex-col gap-2">
-        <InputLabel pos="03" text={phone}></InputLabel>
+        <InputLabel pos="03" text={phone} htmlFor="contact-phone"></InputLabel>
         <input
+          id="contact-phone"
           name="phone"
           type="tel"
           autoComplete="tel"
@@ -120,16 +123,18 @@ const ContactForm = ({
         />
       </div>
       <div className="flex flex-col gap-2">
-        <InputLabel pos="04" text={subject}></InputLabel>
+        <InputLabel pos="04" text={subject} htmlFor="contact-subject"></InputLabel>
         <input
+          id="contact-subject"
           name="subject"
           type="text"
           className="bg-transparent border-b border-border-control text-fg-primary focus-visible:border-focus-ring"
         />
       </div>
       <div className="flex flex-col gap-2">
-        <InputLabel pos="05" text={message}></InputLabel>
+        <InputLabel pos="05" text={message} htmlFor="contact-message"></InputLabel>
         <textarea
+          id="contact-message"
           name="message"
           className="w-full resize-none bg-transparent border-b border-border-control text-fg-primary focus-visible:border-focus-ring"
         />
@@ -146,8 +151,9 @@ const ContactForm = ({
           checked={isChecked}
           onChange={() => {}}
           className="accent-action-bg"
+          aria-label={accept}
         />
-        <h3 className="cursor-default">{accept}</h3>
+        <span className="cursor-default">{accept}</span>
       </div>
       <div className="w-full flex justify-start">
         <button
