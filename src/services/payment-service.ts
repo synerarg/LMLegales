@@ -3,7 +3,7 @@ import {
   CreatePreferenceValues,
   ErrorResponse,
 } from "@/types"
-import MercadoPagoConfig, { Preference } from "mercadopago"
+import MercadoPagoConfig, { Payment, Preference } from "mercadopago"
 import { PreferenceResponse } from "mercadopago/dist/clients/preference/commonTypes"
 import { v4 as UUIDv4 } from "uuid"
 
@@ -82,5 +82,22 @@ export class PaymentService {
         userMessage: "Hubo un error al crear el pago.",
       }
     }
+  }
+}
+
+// Estado real de un pago segun Mercado Pago (approved, pending, rejected, ...).
+// Devuelve null si el id no es valido o el pago no existe en esta cuenta.
+export async function getPaymentStatus(paymentId: string): Promise<string | null> {
+  const accessToken = process.env.ACCESS_TOKEN_MP
+  if (!accessToken || !/^\d+$/.test(paymentId)) return null
+
+  try {
+    const payment = await new Payment(new MercadoPagoConfig({ accessToken })).get({
+      id: paymentId,
+    })
+    return payment.status ?? null
+  } catch (error) {
+    console.error("No se pudo consultar el pago en Mercado Pago:", error)
+    return null
   }
 }

@@ -20,6 +20,7 @@ const ContactHero = () => {
       <ContactForm
         name={t("name")}
         email={t("email")}
+        phone={t("phone")}
         subject={t("subject")}
         message={t("message")}
         btn={t("btn")}

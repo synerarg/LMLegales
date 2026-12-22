@@ -15,6 +15,8 @@ import { useRouter } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import axios from "axios"
 import { toast } from "react-toastify"
+import { SelectedClassesSchema } from "@/lib/pricing"
+import { readStoredBrandClasses, saveCheckout } from "@/lib/checkout"
 
 type PaidmentFormProps = {
   isOpen: boolean
@@ -27,7 +29,7 @@ export default function PaidmentForm({ isOpen, setIsOpen }: PaidmentFormProps) {
   const tBrandRegister = useTranslations("client-form")
   const locale = useLocale()
   const [isChecked, setIsChecked] = React.useState<boolean>(false)
-  const [price, setPrice] = React.useState("")
+  const [isSubmitting, setIsSubmitting] = React.useState(false)
   const [formData, setFormData] = React.useState({
     name: "",
     email: "",
@@ -43,38 +45,22 @@ export default function PaidmentForm({ isOpen, setIsOpen }: PaidmentFormProps) {
     enterpriseName: "",
   })
 
-  React.useEffect(() => {
-    if (localStorage.getItem("brand")) {
-      const price = JSON.parse(localStorage.getItem("brand")!).price
-
-      // localStorage solo existe en el cliente: leerlo tras el montaje evita
-      // un desajuste de hidratacion. La regla apunta a estado derivado, no a este caso.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setPrice(price)
-    }
-  }, [])
-
-  const sendBillingData = async (result: z.infer<typeof PaidmentFormSchema>) => {
+  // Devuelve true solo si /api/billing confirmo el guardado.
+  const sendBillingData = async (
+    result: z.infer<typeof PaidmentFormSchema>
+  ): Promise<boolean> => {
     try {
-      await axios.post(
-        process.env.NODE_ENV === "development"
-          ? "http://localhost:3000/api/billing"
-          : "https://lmlegales.com.ar/api/billing",
-        result
-      )
-
-      return toast.success("Datos guardados correctamente")
+      await axios.post("/api/billing", result)
+      return true
     } catch (error) {
-      if (error instanceof ZodError) {
-        error.issues.map((err) => toast.info(err.message))
-      } else {
-        return toast.error("Error al enviar los datos")
-      }
+      console.error(error)
+      return false
     }
   }
 
   const handleNextStep = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (isSubmitting) return
 
     try {
       const values = {
@@ -88,14 +74,33 @@ export default function PaidmentForm({ isOpen, setIsOpen }: PaidmentFormProps) {
         return toast.warning("Por favor acepte los términos y condiciones")
       }
 
-      sendBillingData(result)
+      // Se lee al enviar (no al montar): este formulario existe desde que carga
+      // la pagina, antes de que el paso de clases guarde "brand".
+      const classes = readStoredBrandClasses()
+      if (!classes || !SelectedClassesSchema.safeParse(classes).success) {
+        return toast.warning("Volvé a elegir las clases y tocá Continuar")
+      }
 
-      router.push(
-        `/${locale}/payment?name=${formData.name}&email=${formData.email}&phone=${formData.phone}&enterprisePhone=${formData.enterprisePhone}&registration=${formData.registration}&rent=${formData.rent}&address=${formData.address}&postalCode=${formData.postalCode}&locality=${formData.locality}&website=${formData.website}&instutionalEmail=${formData.instutionalEmail}&enterpriseName=${formData.enterpriseName}&client=${personType}&price=${price}`
-      )
+      setIsSubmitting(true)
+      const saved = await sendBillingData(result)
+      if (!saved) {
+        setIsSubmitting(false)
+        return toast.error("Error al enviar los datos")
+      }
 
-      return toast.success("Datos guardados correctamente")
+      saveCheckout({
+        name: result.name,
+        email: result.email,
+        registration: result.registration,
+        enterprisePhone: result.enterprisePhone,
+        classes,
+      })
+
+      toast.success("Datos guardados correctamente")
+      // Navegacion interna sin datos en la URL (la medicion de Tag Manager depende de esto).
+      router.push(`/${locale}/payment`)
     } catch (error) {
+      setIsSubmitting(false)
       if (error instanceof ZodError) {
         error.issues.map((err) => toast.warning(err.message))
       }
@@ -246,6 +251,7 @@ export default function PaidmentForm({ isOpen, setIsOpen }: PaidmentFormProps) {
                 onClick={handleNextStep}
                 className="w-full"
                 type="submit"
+                disabled={isSubmitting}
               >
                 {tBrandRegister("button")}
               </Button>

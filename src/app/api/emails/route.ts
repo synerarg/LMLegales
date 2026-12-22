@@ -20,7 +20,7 @@ export async function POST(req: Request) {
       })
     }
 
-    const { name, email, message, subject } = data as BodyEmail
+    const { name, email, phone, message, subject } = data as BodyEmail
 
     if (!name || !email || !message || !subject) {
       return NextResponse.json({
@@ -40,6 +40,7 @@ export async function POST(req: Request) {
       react: EmailTemplate({
         name,
         email,
+        phone,
         message,
         subject,
       }),

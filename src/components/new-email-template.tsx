@@ -16,7 +16,7 @@ import * as React from "react"
 
 const baseUrl = "https://lmlegales.com.ar"
 
-export const EmailTemplate = ({ email, message, name, subject }: BodyEmail) => {
+export const EmailTemplate = ({ email, phone, message, name, subject }: BodyEmail) => {
   return (
     <Html>
       <Head />
@@ -37,6 +37,7 @@ export const EmailTemplate = ({ email, message, name, subject }: BodyEmail) => {
             <Text style={paragraph}>
               Email del usuario al que habria que contactarse: {email}
             </Text>
+            {phone && <Text style={paragraph}>Teléfono: {phone}</Text>}
             <Text style={paragraph}>Hola, soy {name}</Text>
             <Text style={paragraph}>Mensaje: {message}</Text>
           </Section>

@@ -83,6 +83,7 @@
     "title": "We work to provide you with a prompt response.",
     "name": "Full Name*",
     "email": "Email Address*",
+    "phone": "Phone Number",
     "subject": "Subject",
     "message": "Message*",
     "btn": "Submit",

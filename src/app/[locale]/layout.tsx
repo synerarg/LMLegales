@@ -164,6 +164,19 @@ export default async function LocaleLayout({
             </main>
           </TagManagerProvider>
         </NextIntlClientProvider>
+
+        {/* Loona: atribución de clics de anuncios (Google/Meta) */}
+        <script
+          async
+          src="https://loona.com.ar/ads.js"
+          data-key="lna_pk_vnswm4f2fre3xyo37eschvhf"
+        />
+        {/* Loona: envía al CRM los formularios con inputs `email` o `phone` (ver ContactForm) */}
+        <script
+          async
+          src="https://loona.com.ar/forms-capture.js"
+          data-connection="formulario-de-contacto-web-bc776"
+        />
       </body>
     </html>
   )

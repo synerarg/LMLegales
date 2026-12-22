@@ -14,6 +14,7 @@ import { ZodError } from "zod"
 interface Props {
   name: string
   email: string
+  phone: string
   subject: string
   message: string
   btn: string
@@ -26,6 +27,7 @@ interface Props {
 const ContactForm = ({
   name,
   email,
+  phone,
   subject,
   message,
   btn,
@@ -43,12 +45,14 @@ const ContactForm = ({
     try {
       const name = formData.get("name")
       const email = formData.get("email")
+      const phone = formData.get("phone")
       const subject = formData.get("subject")
       const message = formData.get("message")
 
       const values = {
         name: name as string,
         email: email as string,
+        phone: phone as string,
         subject: subject as string,
         message: message as string,
       } as BodyEmail
@@ -107,7 +111,16 @@ const ContactForm = ({
         />
       </div>
       <div className="flex flex-col gap-2">
-        <InputLabel pos="03" text={subject}></InputLabel>
+        <InputLabel pos="03" text={phone}></InputLabel>
+        <input
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          className="bg-transparent border-b border-border-control text-fg-primary focus-visible:border-focus-ring"
+        />
+      </div>
+      <div className="flex flex-col gap-2">
+        <InputLabel pos="04" text={subject}></InputLabel>
         <input
           name="subject"
           type="text"
@@ -115,7 +128,7 @@ const ContactForm = ({
         />
       </div>
       <div className="flex flex-col gap-2">
-        <InputLabel pos="04" text={message}></InputLabel>
+        <InputLabel pos="05" text={message}></InputLabel>
         <textarea
           name="message"
           className="w-full resize-none bg-transparent border-b border-border-control text-fg-primary focus-visible:border-focus-ring"

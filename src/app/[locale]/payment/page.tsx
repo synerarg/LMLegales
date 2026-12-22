@@ -9,48 +9,68 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
-import { useRouter, useSearchParams } from "next/navigation"
+import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { useLocale, useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
 import { createPayment } from "@/controller/payment-controller"
-import { toast } from "react-toastify"
+import { toast, ToastContainer } from "react-toastify"
+import * as React from "react"
+import { CheckoutData, readCheckout } from "@/lib/checkout"
+import { calculateBrandPrice, SelectedClassesSchema } from "@/lib/pricing"
+
+const formatPrice = (value: number) =>
+  `$${value.toLocaleString("es-AR", { maximumFractionDigits: 0 })}`
 
 export default function CheckoutSummary() {
   const tPayment = useTranslations("confirm-purchase")
-  const searchParams = useSearchParams()
   const locale = useLocale()
-  const name = searchParams.get("name")
-  const email = searchParams.get("email")
-  const registration = searchParams.get("registration")
-  const enterprisePhone = searchParams.get("enterprisePhone")
-  const price = searchParams.get("price")
   const router = useRouter()
+  const [checkout, setCheckout] = React.useState<CheckoutData | null>(null)
+  const [isCreating, setIsCreating] = React.useState(false)
+
+  React.useEffect(() => {
+    // sessionStorage solo existe en el cliente: se lee tras el montaje para no
+    // desajustar la hidratacion.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCheckout(readCheckout())
+  }, [])
+
+  const hasValidClasses =
+    !!checkout && SelectedClassesSchema.safeParse(checkout.classes).success
+  // Solo para mostrar: el importe que se cobra lo calcula el servidor con la misma formula.
+  const price = hasValidClasses ? calculateBrandPrice(checkout.classes.length) : null
+  const priceLabel = price ? formatPrice(price) : "—"
+  const { name, email, registration, enterprisePhone } = checkout ?? {}
 
   const handleCreatePayment = async () => {
+    if (!checkout || !hasValidClasses) {
+      return toast.warning("Volvé a elegir las clases y tocá Continuar")
+    }
+
+    setIsCreating(true)
     try {
       const result = await createPayment({
-        title: "Registro de marca",
-        quantity: 1,
-        price: Number(price),
+        classes: checkout.classes,
         locale,
       })
 
       if (!("init_point" in result)) {
+        setIsCreating(false)
         return toast.error(result.userMessage)
       }
 
-      if ("init_point" in result) {
-        router.push(result.init_point)
-      }
+      router.push(result.init_point)
     } catch (error) {
       console.log(error)
+      setIsCreating(false)
       return toast.error("Hubo un error al crear el pago")
     }
   }
 
   return (
     <div className="min-h-screen bg-surface-page flex items-center justify-center p-4">
+      <ToastContainer autoClose={3000} />
       <div className="absolute top-3 left-3 z-10">
         <Button asChild variant="default" size="sm">
           <Link href={`/${locale}/brand-register`}>
@@ -118,7 +138,7 @@ export default function CheckoutSummary() {
                     {tPayment("price-label")}
                   </p>
                   <p className="text-2xl font-semibold text-fg-primary">
-                    {price}$
+                    {priceLabel}
                   </p>
                 </div>
               </div>
@@ -132,7 +152,7 @@ export default function CheckoutSummary() {
             <div>
               <p className="text-fg-muted">{tPayment("total-label")}</p>
               <p className="text-2xl sm:text-3xl font-semibold text-fg-primary">
-                {price}$
+                {priceLabel}
               </p>
             </div>
             <div className="text-left sm:text-right text-sm text-fg-muted">
@@ -144,6 +164,7 @@ export default function CheckoutSummary() {
           <Button
             className="w-full"
             onClick={handleCreatePayment}
+            disabled={!hasValidClasses || isCreating}
           >
             {tPayment("confirm-purchase")}
           </Button>
