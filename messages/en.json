@@ -41,6 +41,7 @@
   "Footer": {
     "services": "Services",
     "intelectual": "Legal Advice on Intellectual Property",
+    "marca": "Legal Advice on Trademark Registration",
     "general": "General Legal Advice",
     "internet": "Legal Advice on Internet",
     "projects": "Entrepreneurs and New Projects",
@@ -107,6 +108,14 @@
   "Intelectual": {
     "title": "Legal Advice on Intellectual Property",
     "subtitle": "Our legal advice is characterized by being innovative, personalized, and efficient."
+  },
+  "Marca": {
+    "title": "Legal Advice on Trademark Registration",
+    "subtitle": "Legal solutions for entrepreneurs, companies, and brands looking to grow in Argentina and around the world.",
+    "eyebrow": "Litvin Marzorati Legales",
+    "heading": "Register and protect your trademark",
+    "cta": "Talk to a specialist",
+    "note": "Fees are for guidance only and apply to clients residing in Argentina. They are subject to change and to the particulars of each filing. Registration fees are stated per class."
   },
   "Privacidad": {
     "title": "Privacy Policy"

@@ -260,4 +260,83 @@ const emprendedoresDataEng = [
     },
 ];
 
-export { metaverseData, propIntelecualData, internetData, generalData, emprendedoresData, metaverseDataEng, propIntelecualDataEng, internetDataEng, generalDataEng, emprendedoresDataEng };
+// Bloque de servicios de la pagina de registro de marca. Textos y honorarios del PDF enviado por el cliente.
+const marcaData = [
+    {
+        icon: 'search',
+        title: 'Búsqueda de disponibilidad',
+        p: 'Conocé las posibilidades de registro de tu marca.',
+        fee: 'Sin cargo',
+    },
+    {
+        icon: 'register',
+        title: 'Registro de marca',
+        p: 'Asesoramiento, presentación ante el INPI y seguimiento.',
+        fee: 'Desde AR$ 300.000 + IVA y tasas',
+    },
+    {
+        icon: 'watch',
+        title: 'Vigilancia marcaria',
+        p: 'Protección y monitoreo durante 10 años, sin abonos mensuales.',
+        fee: 'Consultar honorarios',
+    },
+    {
+        icon: 'renewal',
+        title: 'Renovaciones y declaraciones de uso',
+        p: 'Mantené tus derechos marcarios vigentes.',
+        fee: 'Consultar honorarios',
+    },
+    {
+        icon: 'defense',
+        title: 'Oposiciones y defensa de marcas',
+        p: 'Protegemos tus derechos frente a terceros.',
+        fee: 'Presupuesto personalizado',
+    },
+    {
+        icon: 'international',
+        title: 'Registro internacional',
+        p: 'Expandí la protección de tu marca a nuevos mercados.',
+        fee: 'Cotización por país',
+    },
+];
+
+const marcaDataEng = [
+    {
+        icon: 'search',
+        title: 'Availability search',
+        p: 'Find out whether your trademark can be registered.',
+        fee: 'Free of charge',
+    },
+    {
+        icon: 'register',
+        title: 'Trademark registration',
+        p: 'Advice, filing with the INPI (Argentine trademark office), and follow-up.',
+        fee: 'From AR$ 300,000 + VAT and official fees',
+    },
+    {
+        icon: 'watch',
+        title: 'Trademark watch',
+        p: 'Protection and monitoring for 10 years, with no monthly fees.',
+        fee: 'Fees on request',
+    },
+    {
+        icon: 'renewal',
+        title: 'Renewals and declarations of use',
+        p: 'Keep your trademark rights in force.',
+        fee: 'Fees on request',
+    },
+    {
+        icon: 'defense',
+        title: 'Oppositions and trademark defense',
+        p: 'We protect your rights against third parties.',
+        fee: 'Personalized quote',
+    },
+    {
+        icon: 'international',
+        title: 'International registration',
+        p: 'Extend the protection of your trademark to new markets.',
+        fee: 'Quote by country',
+    },
+];
+
+export { marcaData, marcaDataEng, metaverseData, propIntelecualData, internetData, generalData, emprendedoresData, metaverseDataEng, propIntelecualDataEng, internetDataEng, generalDataEng, emprendedoresDataEng };
