@@ -1,4 +1,5 @@
 import Nav from "@/components/Nav"
+import CtaButton from "@/components/inputs/Button"
 import FinalCTA from "@/components/sections/landing/FinalCTA"
 import ServiceHero from "@/components/sections/servicios/ServiceHero"
 import TrademarkServices from "@/components/sections/servicios/TrademarkServices"
@@ -7,6 +8,7 @@ import { useLocale, useTranslations } from "next-intl"
 
 export default function RegistroDeMarca() {
   const t = useTranslations("Marca")
+  const tHero = useTranslations("Hero")
   const tNav = useTranslations("Nav")
   const locale = useLocale()
 
@@ -24,7 +26,29 @@ export default function RegistroDeMarca() {
         tServicios={tNav("servicios")}
       />
       <div className="z-10">
-        <ServiceHero title={t("title")} subtitle={t("subtitle")} />
+        {/* Los mismos dos botones de la home, con los colores invertidos porque van sobre foto oscura. */}
+        <ServiceHero
+          title={t("title")}
+          subtitle={t("subtitle")}
+          actions={
+            <>
+              <CtaButton
+                url="/consulta-disponibilidad"
+                locale={locale}
+                text={tHero("cta2")}
+                variant="inverse"
+                className="focus-visible:outline-focus-ring-on-dark"
+              />
+              <CtaButton
+                url="/brand-register"
+                locale={locale}
+                text={tHero("cta1")}
+                variant="outline"
+                className="inset-ring-fg-on-dark text-fg-on-dark hover:bg-action-inverse-bg hover:text-action-inverse-fg active:bg-action-inverse-bg-active active:text-action-inverse-fg focus-visible:outline-focus-ring-on-dark"
+              />
+            </>
+          }
+        />
         <TrademarkServices data={locale === "es" ? marcaData : marcaDataEng} />
         <FinalCTA />
       </div>
