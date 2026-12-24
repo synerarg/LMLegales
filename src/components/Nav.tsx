@@ -51,6 +51,9 @@ const Nav = ({
     onDark ? "hover:text-fg-on-dark-2" : "hover:text-fg-muted"
   }`
 
+  // Un solo color por vez: con las dos clases juntas ganaba siempre el oscuro.
+  const barColor = onDark ? "bg-fg-on-dark" : "bg-fg-primary"
+
   return (
     <div
       className={`w-full h-20 fixed top-0 left-0 z-50 main-padding flex items-center justify-between duration-200 border-b ${
@@ -68,7 +71,9 @@ const Nav = ({
           src={onDark ? LogoCream : Logo}
           alt="Litvin Marzorati Legales"
           className="h-14 w-[92.88px] object-contain"
-          priority
+          // Sin sizes se pedia el logo a 3840px para mostrarlo a 93px.
+          sizes="93px"
+          preload
         ></Image>
       </Link>
       {/* For Desktop */}
@@ -175,29 +180,17 @@ const Nav = ({
         className="md:hidden flex flex-col justify-center items-center"
       >
         <span
-          className={`bg-fg-primary ${
-            scrollPosition > 20
-              ? "bg-fg-primary"
-              : `${white && !isOpen && "bg-fg-on-dark"}`
-          } block transition-all duration-300 ease-out h-0.5 w-6 rounded-xs ${
+          className={`${barColor} block transition-all duration-300 ease-out h-0.5 w-6 rounded-xs ${
             isOpen ? "rotate-45 translate-y-1" : "-translate-y-1"
           }`}
         ></span>
         <span
-          className={`bg-fg-primary ${
-            scrollPosition > 20
-              ? "bg-fg-primary"
-              : `${white && !isOpen && "bg-fg-on-dark"}`
-          } block transition-all duration-300 ease-out h-0.5 w-6 rounded-xs ${
+          className={`${barColor} block transition-all duration-300 ease-out h-0.5 w-6 rounded-xs ${
             isOpen ? "opacity-0" : "opacity-100"
           }`}
         ></span>
         <span
-          className={`bg-fg-primary ${
-            scrollPosition > 20
-              ? "bg-fg-primary"
-              : `${white && !isOpen && "bg-fg-on-dark"}`
-          } block transition-all duration-300 ease-out h-0.5 w-6 rounded-xs ${
+          className={`${barColor} block transition-all duration-300 ease-out h-0.5 w-6 rounded-xs ${
             isOpen ? "-rotate-45" : "translate-y-1"
           }`}
         ></span>
