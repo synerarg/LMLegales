@@ -42,6 +42,7 @@
   "Footer": {
     "services": "Services",
     "intelectual": "Legal Advice on Intellectual Property",
+    "marca": "Legal Advice on Trademark Registration",
     "general": "General Legal Advice",
     "internet": "Legal Advice on Internet",
     "projects": "Entrepreneurs and New Projects",
@@ -116,6 +117,15 @@
   "Intelectual": {
     "title": "Legal Advice on Intellectual Property",
     "subtitle": "Our legal advice is characterized by being innovative, personalized, and efficient."
+  },
+  "Marca": {
+    "title": "Legal Advice on Trademark Registration",
+    "subtitle": "Legal solutions for entrepreneurs, companies, and brands looking to grow in Argentina and around the world.",
+    "eyebrow": "Litvin Marzorati Legales",
+    "heading": "Register and protect your trademark",
+    "cta": "Talk to a specialist",
+    "note": "Fees are for guidance only and apply to clients residing in Argentina. They are subject to change and to the particulars of each filing. Registration fees are stated per class.",
+    "linksTitle": "More on trademark registration"
   },
   "Privacidad": {
     "title": "Privacy Policy"
@@ -466,6 +476,10 @@
     "guideAbroad": {
       "title": "Registering a trademark abroad from Argentina",
       "description": "How to register your brand in other countries: Paris Convention priority, the Madrid Protocol, strategy and filings through correspondents in 120 countries."
+    },
+    "serviceTrademark": {
+      "title": "Trademark registration lawyers in Argentina",
+      "description": "Trademark registration, watch, renewal and enforcement in Argentina and abroad. Free availability search and clear fees. INPI official fees charged separately."
     }
   },
   "Guide": {

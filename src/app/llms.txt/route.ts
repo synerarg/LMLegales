@@ -31,6 +31,7 @@ const messages = { es, en }
 type Meta = { title: string; description: string }
 
 const SERVICE_NAMESPACE: Record<(typeof SERVICE_PAGES)[number], keyof typeof es> = {
+  serviceTrademark: "Marca",
   serviceIP: "Intelectual",
   serviceGeneral: "ServiceGeneral",
   serviceInternet: "Internet",

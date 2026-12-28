@@ -42,6 +42,7 @@
   "Footer": {
     "services": "Servicios",
     "intelectual": "Asesoramiento en propiedad intelectual",
+    "marca": "Asesoramiento en registro de marca",
     "general": "Asesoramiento General",
     "internet": "Asesoramiento en Internet",
     "projects": "Emprendedores y nuevos proyectos",
@@ -117,6 +118,15 @@
   "Intelectual": {
     "title": "Asesoramiento legal en Propiedad Intelectual",
     "subtitle": "Nuestro asesoramiento legal se caracteriza por ser innovador, personalizado y eficiente"
+  },
+  "Marca": {
+    "title": "Asesoramiento legal en registro de marca",
+    "subtitle": "Soluciones legales para emprendedores, empresas y marcas que buscan crecer en Argentina y en el mundo.",
+    "eyebrow": "Litvin Marzorati Legales",
+    "heading": "Registrá y protegé tu marca",
+    "cta": "Consultar con un especialista",
+    "note": "Honorarios orientativos para clientes residentes en Argentina. Sujetos a actualización y a las particularidades de cada trámite. Los honorarios de registro se indican por clase.",
+    "linksTitle": "Más sobre registro de marca"
   },
   "Privacidad": {
     "title": "Política de privacidad"
@@ -467,6 +477,10 @@
     "guideAbroad": {
       "title": "Registro de marca en el exterior desde Argentina",
       "description": "Cómo registrar tu marca en otros países: prioridad del Convenio de París, Protocolo de Madrid, estrategia y presentación con corresponsales en 120 países."
+    },
+    "serviceTrademark": {
+      "title": "Abogados de registro de marca en Argentina",
+      "description": "Registro, vigilancia, renovación y defensa de marcas en Argentina y en el exterior. Búsqueda de disponibilidad sin cargo y honorarios claros. Tasas del INPI aparte."
     }
   },
   "Guide": {

@@ -8,6 +8,7 @@ const BUILD_DATE = new Date()
 
 const PRIORITY: Record<PageKey, number> = {
   home: 1,
+  serviceTrademark: 0.9,
   serviceIP: 0.9,
   serviceStartups: 0.8,
   serviceInternet: 0.8,

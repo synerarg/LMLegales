@@ -43,6 +43,10 @@ export const pathnames = /** @type {const} */ ({
     es: "/registro-de-marca-en-el-exterior",
     en: "/international-trademark-registration",
   },
+  "/servicios/registro-de-marca": {
+    es: "/servicios/registro-de-marca",
+    en: "/services/trademark-registration",
+  },
   "/servicios/propiedad-intelectual": {
     es: "/servicios/propiedad-intelectual",
     en: "/services/intellectual-property",

@@ -30,6 +30,7 @@ export const PAGES = {
   fees: "/honorarios",
   faq: "/preguntas-frecuentes",
   press: "/prensa",
+  serviceTrademark: "/servicios/registro-de-marca",
   serviceIP: "/servicios/propiedad-intelectual",
   serviceGeneral: "/servicios/asesoramiento-general",
   serviceInternet: "/servicios/internet",
@@ -75,6 +76,7 @@ export const localePath = (
 export type PageKey = keyof typeof PAGES
 
 export const SERVICE_PAGES = [
+  "serviceTrademark",
   "serviceIP",
   "serviceGeneral",
   "serviceInternet",

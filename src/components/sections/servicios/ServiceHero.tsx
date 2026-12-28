@@ -1,10 +1,14 @@
+import type { ReactNode } from "react";
+
 interface Props {
     title: string,
     subtitle: string,
-    breadcrumbs?: React.ReactNode,
+    breadcrumbs?: ReactNode,
+    /** Botones debajo de la bajada (opcional). */
+    actions?: ReactNode,
 }
 
-const ServiceHero = ({title, subtitle, breadcrumbs}: Props) => {
+const ServiceHero = ({title, subtitle, breadcrumbs, actions}: Props) => {
     return (
         <div className="sm:pb-96 pb-72">
             <div className="main-padding mt-64">
@@ -17,6 +21,7 @@ const ServiceHero = ({title, subtitle, breadcrumbs}: Props) => {
                             {title}
                         </h1>
                         <p className="font-poppins sm:text-[1.5rem] text-[1.25rem] font-medium">{subtitle}</p>
+                        {actions && <div className="mt-4 sm:mt-6 flex flex-col sm:flex-row items-start gap-3 sm:gap-5">{actions}</div>}
                     </div>
                 </div>
             </div>
