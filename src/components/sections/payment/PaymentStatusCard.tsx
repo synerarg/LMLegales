@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useLocale, useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { localePath } from "@/lib/seo"
 
 const ICONS: Record<"success" | "failure" | "pending", LucideIcon> = {
   success: CheckCircle2,
@@ -41,7 +42,7 @@ export default function PaymentStatusCard({ status }: PaymentStatusCardProps) {
             {t(`${status}.description`)}
           </p>
           <Button asChild className="w-full">
-            <Link href={`/${locale}`}>{t("back-home")}</Link>
+            <Link href={localePath(locale, "/")}>{t("back-home")}</Link>
           </Button>
         </CardContent>
       </Card>

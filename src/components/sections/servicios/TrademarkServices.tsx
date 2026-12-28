@@ -9,6 +9,8 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
+import Link from "next/link"
+import { localePath } from "@/lib/seo"
 
 const icons: Record<string, LucideIcon> = {
   search: Search,
@@ -27,7 +29,18 @@ interface Props {
 // (tres columnas en escritorio, una en celular), boton de contacto y aclaracion sobre los honorarios.
 const TrademarkServices = ({ data }: Props) => {
   const t = useTranslations("Marca")
+  const tCrumbs = useTranslations("Breadcrumbs")
+  const tFooter = useTranslations("Footer")
   const locale = useLocale()
+  // Enlazado interno hacia las paginas que responden en detalle (guia, clases, honorarios, FAQ).
+  const links = [
+    { href: "/como-registrar-una-marca", label: tCrumbs("guide") },
+    { href: "/clases-de-niza", label: tCrumbs("nice") },
+    { href: "/renovacion-de-marca", label: locale === "es" ? "Renovación de marca" : "Trademark renewal" },
+    { href: "/oposicion-de-marca", label: locale === "es" ? "Oposición de marca" : "Trademark opposition" },
+    { href: "/honorarios", label: tFooter("fees") },
+    { href: "/preguntas-frecuentes", label: tFooter("faq") },
+  ]
 
   return (
     <section className="relative bg-surface-page main-padding pt-4 pb-20 lg:pb-28">
@@ -86,6 +99,23 @@ const TrademarkServices = ({ data }: Props) => {
       <p className="mt-6 mx-auto max-w-4xl text-center text-sm text-fg-muted text-balance">
         {t("note")}
       </p>
+      <nav aria-label={t("linksTitle")} className="mt-12 pt-8 border-t border-border-hairline">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted text-center">
+          {t("linksTitle")}
+        </h2>
+        <ul className="mt-5 flex flex-wrap justify-center gap-x-8 gap-y-3 text-base">
+          {links.map((l) => (
+            <li key={l.href}>
+              <Link
+                href={localePath(locale, l.href)}
+                className="text-fg-primary border-b border-border-control pb-0.5 hover:border-fg-primary"
+              >
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </section>
   )
 }

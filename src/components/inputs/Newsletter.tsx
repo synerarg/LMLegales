@@ -56,9 +56,10 @@ const Newsletter = ({ label, accept, submit }: Props) => {
   return (
     <form action={FormAction} className="flex flex-col gap-4 text-sm">
       <div className="w-full flex flex-col gap-2">
-        <h3>{label}</h3>
+        <label htmlFor="newsletterEmail">{label}</label>
         <input
           // No se llama "email" a proposito: forms-capture.js de Loona mandaria la suscripcion al CRM como contacto.
+          id="newsletterEmail"
           name="newsletterEmail"
           type="text"
           autoComplete="email"
@@ -77,8 +78,9 @@ const Newsletter = ({ label, accept, submit }: Props) => {
           type="checkbox"
           checked={isChecked}
           className="accent-fg-on-dark"
+          aria-label={accept}
         />
-        <h3 className="cursor-default">{accept}</h3>
+        <span className="cursor-default">{accept}</span>
       </div>
       <div className="w-full flex justify-start">
         <button

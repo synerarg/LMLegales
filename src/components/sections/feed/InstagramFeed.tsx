@@ -1,23 +1,10 @@
-"use client"
-
 import Link from "next/link"
 import Image from "next/image"
-import axios from "axios"
-import { Skeleton } from "@/components/ui/skeleton"
 import SectionHeader from "@/components/text/SectionHeader"
 import { ArrowRight } from "lucide-react"
-import { useQuery } from "@tanstack/react-query"
 import { useTranslations } from "next-intl"
-import { useEffect } from "react"
 
-type InstagramPost = {
-  id: string
-  caption: string
-  media_type: string
-  media_url: string
-  permalink: string
-  timestamp: string
-}
+// Componente de servidor: las seis fotos son fijas (public/instagram), no hace falta JS en el cliente.
 
 export default function InstagramFeed() {
   const tInstagram = useTranslations("InstagramFeed")
@@ -85,6 +72,7 @@ export default function InstagramFeed() {
             href={"https://www.instagram.com/lmlegales/"}
             key={index}
             target="_blank"
+            rel="noopener noreferrer"
             className="block overflow-hidden rounded-md"
           >
             <Image
@@ -92,7 +80,7 @@ export default function InstagramFeed() {
               alt={tInstagram("alt")}
               width={400}
               height={400}
-              unoptimized
+              sizes="(min-width: 1024px) 16vw, (min-width: 640px) 33vw, 50vw"
               className="w-full aspect-square object-cover motion-safe:transition-transform duration-300 hover:scale-105"
             />
           </Link>

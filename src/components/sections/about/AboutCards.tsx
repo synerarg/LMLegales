@@ -5,11 +5,11 @@ import Heading from "@/components/text/Heading"
 import { aboutCardsData, aboutCardsDataEng } from "@/utils/aboutCards-data"
 import { useLocale, useTranslations } from "next-intl"
 
-const AboutCards = () => {
+const AboutCards = ({ as = "h2" }: { as?: "h1" | "h2" }) => {
   const t = useTranslations("AboutCards")
   return (
     <div className="mt-12 flex flex-col items-center justify-start main-padding cursor-default">
-      <Heading title={t("title")} subtitle={t("subtitle")}></Heading>
+      <Heading as={as} title={t("title")} subtitle={t("subtitle")}></Heading>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-8 w-full max-w-4xl">
         {useLocale() === "es"

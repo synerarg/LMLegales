@@ -272,7 +272,8 @@ const marcaData = [
         icon: 'register',
         title: 'Registro de marca',
         p: 'Asesoramiento, presentación ante el INPI y seguimiento.',
-        fee: 'Desde AR$ 300.000 + IVA y tasas',
+        // {fee}: honorario por clase vigente (src/lib/pricing.ts), cambia solo el 1/01/2027.
+        fee: 'Desde {fee} + IVA y tasas',
     },
     {
         icon: 'watch',
@@ -311,7 +312,7 @@ const marcaDataEng = [
         icon: 'register',
         title: 'Trademark registration',
         p: 'Advice, filing with the INPI (Argentine trademark office), and follow-up.',
-        fee: 'From AR$ 300,000 + VAT and official fees',
+        fee: 'From {fee} + VAT and official fees',
     },
     {
         icon: 'watch',

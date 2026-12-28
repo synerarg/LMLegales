@@ -9,6 +9,7 @@ import MediaCard from "@/components/cards/MediaCard"
 import ArrowButton from "@/components/inputs/ArrowButton"
 import SectionHeader from "@/components/text/SectionHeader"
 import { useRef } from "react"
+import { useLocale } from "next-intl"
 
 import mediaData from "@/utils/media-data"
 import useClicks from "@/hooks/useSliderClick"
@@ -20,6 +21,7 @@ interface Props {
 // Estructura tomada de "Nos dernieres nouvelles" de imk.ca: encabezado a la izquierda, control a la derecha
 // y debajo una fila de cuatro fichas a todo el ancho. Como son nueve recortes, la fila sigue siendo carrusel.
 const Media = ({ header }: Props) => {
+  const locale = useLocale() === "en" ? "en" : "es"
   const swiperLen = mediaData.length
   const { clicks, handleClick } = useClicks(0, swiperLen)
   const swiperRef = useRef<SwiperType | undefined>(undefined)
@@ -70,7 +72,7 @@ const Media = ({ header }: Props) => {
         >
           {mediaData.map((object, index) => (
             <SwiperSlide key={index}>
-              <MediaCard image={object.src}></MediaCard>
+              <MediaCard image={object.src} alt={object.alt[locale]}></MediaCard>
             </SwiperSlide>
           ))}
         </Swiper>

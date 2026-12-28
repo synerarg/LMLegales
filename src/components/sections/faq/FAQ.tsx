@@ -6,7 +6,9 @@ import {
 } from "@/components/ui/accordion"
 import { buttonVariants } from "@/components/ui/button"
 import { Mail, Plus } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
+import { ArrowRight } from "lucide-react"
+import { localePath } from "@/lib/seo"
 import Link from "next/link"
 
 export type Question = {
@@ -55,6 +57,8 @@ const WhatsappIcon = () => (
 )
 
 export default function FAQ({ questions, subtitle, title }: FAQProps) {
+  const locale = useLocale()
+  const tPages = useTranslations("Pages")
   return (
     <section className="main-padding py-20 lg:py-28">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-24">
@@ -99,6 +103,19 @@ export default function FAQ({ questions, subtitle, title }: FAQProps) {
               </Link>
             </div>
           </div>
+
+          {/* Enlace a todas las preguntas frecuentes: lleva autoridad de la home a la pagina completa. */}
+          <Link
+            href={localePath(locale, "/preguntas-frecuentes")}
+            className="group inline-flex items-center gap-2 w-fit text-base font-medium text-fg-primary border-b border-border-control pb-1 hover:border-fg-primary motion-safe:transition-colors"
+          >
+            {tPages("faqTitle")}
+            <ArrowRight
+              aria-hidden="true"
+              strokeWidth={1.5}
+              className="h-5 w-5 motion-safe:transition-transform duration-200 group-hover:translate-x-1"
+            />
+          </Link>
         </div>
 
         {/* Columna derecha: un solo acordeon para que haya una unica respuesta abierta a la vez. */}
@@ -122,7 +139,11 @@ export default function FAQ({ questions, subtitle, title }: FAQProps) {
                   >
                     {questions(`questions.${key}.q`)}
                   </AccordionTrigger>
-                  <AccordionContent className="text-base text-fg-muted leading-relaxed pb-6 pr-11 max-w-prose">
+                  {/* forceMount: la respuesta queda en el HTML aunque este cerrada (Google y buscadores con IA). */}
+                  <AccordionContent
+                    forceMount
+                    className="text-base text-fg-muted leading-relaxed pb-6 pr-11 max-w-prose"
+                  >
                     {questions(`questions.${key}.a`)}
                   </AccordionContent>
                 </AccordionItem>

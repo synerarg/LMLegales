@@ -8,8 +8,10 @@ import { Button } from "@/components/ui/button"
 import { BrandFormSchema } from "@/lib/validations/Forms"
 import { ZodError } from "zod"
 import { toast } from "react-toastify"
-import { useTranslations } from "next-intl"
-import { calculateBasePrice, calculateBrandPrice } from "@/lib/pricing"
+import { useLocale, useTranslations } from "next-intl"
+import Link from "next/link"
+import { localePath } from "@/lib/seo"
+import { calculateBasePrice, calculateBrandPrice, pricePerClass } from "@/lib/pricing"
 
 type BrandFormProps = {
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>
@@ -20,6 +22,8 @@ const BrandForm = ({ setIsOpen }: BrandFormProps) => {
   // The quantity of classes is how many of them are checked.
   const [selectedClasses, setSelectedClasses] = useState<number[]>([])
   const tBrandRegister = useTranslations("brand-register")
+  const tHelp = useTranslations("BrandHelp")
+  const locale = useLocale()
   const [formData, setFormData] = useState({
     name: "",
     type: "",
@@ -100,6 +104,22 @@ const BrandForm = ({ setIsOpen }: BrandFormProps) => {
               <p className="text-sm text-fg-secondary">
                 {tBrandRegister("chatbot-help")}
               </p>
+              <p className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                <Link
+                  href={localePath(locale, "/clases-de-niza")}
+                  target="_blank"
+                  className="font-medium text-fg-primary underline underline-offset-4"
+                >
+                  {tHelp("nice")}
+                </Link>
+                <Link
+                  href={localePath(locale, "/como-registrar-una-marca")}
+                  target="_blank"
+                  className="font-medium text-fg-primary underline underline-offset-4"
+                >
+                  {tHelp("guide")}
+                </Link>
+              </p>
               <CheckboxGrid
                 selectedClasses={selectedClasses}
                 setSelectedClasses={setSelectedClasses}
@@ -150,7 +170,9 @@ const BrandForm = ({ setIsOpen }: BrandFormProps) => {
                             )
                           </p>
                           <p className="text-sm text-muted-foreground">
-                            {tBrandRegister("base-price")}
+                            {tBrandRegister("base-price", {
+                              price: `$${pricePerClass().toLocaleString(locale === "es" ? "es-AR" : "en-US")}`,
+                            })}
                           </p>
                         </div>
                         <div className="text-left sm:text-right">

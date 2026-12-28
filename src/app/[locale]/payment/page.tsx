@@ -18,6 +18,7 @@ import { toast, ToastContainer } from "react-toastify"
 import * as React from "react"
 import { CheckoutData, readCheckout } from "@/lib/checkout"
 import { calculateBrandPrice, SelectedClassesSchema } from "@/lib/pricing"
+import { localePath } from "@/lib/seo"
 
 const formatPrice = (value: number) =>
   `$${value.toLocaleString("es-AR", { maximumFractionDigits: 0 })}`
@@ -73,7 +74,7 @@ export default function CheckoutSummary() {
       <ToastContainer autoClose={3000} />
       <div className="absolute top-3 left-3 z-10">
         <Button asChild variant="default" size="sm">
-          <Link href={`/${locale}/brand-register`}>
+          <Link href={localePath(locale, "/brand-register")}>
             <ArrowLeft className="h-4 w-4 mr-2" />
             {tPayment("link")}
           </Link>

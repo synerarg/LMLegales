@@ -3,18 +3,50 @@ import CtaButton from "@/components/inputs/Button"
 import FinalCTA from "@/components/sections/landing/FinalCTA"
 import ServiceHero from "@/components/sections/servicios/ServiceHero"
 import TrademarkServices from "@/components/sections/servicios/TrademarkServices"
+import Breadcrumbs from "@/components/seo/Breadcrumbs"
+import JsonLd from "@/components/seo/JsonLd"
+import { pricePerClass } from "@/lib/pricing"
+import { asLocale, buildMetadata, formatArs, type LocalePageProps } from "@/lib/seo"
+import { serviceSchema } from "@/lib/structured-data"
 import { marcaData, marcaDataEng } from "@/utils/servicePages-data"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
+import { setRequestLocale } from "next-intl/server"
+import { preload } from "react-dom"
+import { use } from "react"
 
-export default function RegistroDeMarca() {
+// El honorario de registro cambia el 1/01/2027 (src/lib/pricing.ts): la pagina se regenera cada hora.
+export const revalidate = 3600
+
+const BACKGROUND = "/assets/registroMarcaBg.webp"
+
+export async function generateMetadata({ params }: LocalePageProps) {
+  const { locale } = await params
+  return buildMetadata("serviceTrademark", asLocale(locale))
+}
+
+export default function RegistroDeMarca({ params }: LocalePageProps) {
+  const locale = asLocale(use(params).locale)
+  setRequestLocale(locale)
   const t = useTranslations("Marca")
   const tHero = useTranslations("Hero")
   const tNav = useTranslations("Nav")
-  const locale = useLocale()
+  const tCrumbs = useTranslations("Breadcrumbs")
+  // La foto de fondo es la imagen mas grande de la pagina: se pide temprano.
+  preload(BACKGROUND, { as: "image", fetchPriority: "high" })
+
+  const fee = formatArs(pricePerClass(), locale)
+  const data = (locale === "es" ? marcaData : marcaDataEng).map((s) => ({
+    ...s,
+    fee: s.fee.replace("{fee}", fee),
+  }))
 
   return (
     <>
-      <div className="absolute -top-16 bg-no-repeat bg-center bg-[url('/assets/registroMarcaBg.png')] w-full h-[124vh] -z-50">
+      <JsonLd data={serviceSchema(locale, "serviceTrademark", t("title"))} />
+      <div
+        className="absolute -top-16 bg-no-repeat bg-center w-full h-[124vh] -z-50"
+        style={{ backgroundImage: `url('${BACKGROUND}')` }}
+      >
         <div className="w-full absolute bottom-0 h-12 bg-linear-to-t from-surface-page"></div>
       </div>
       <Nav
@@ -30,6 +62,16 @@ export default function RegistroDeMarca() {
         <ServiceHero
           title={t("title")}
           subtitle={t("subtitle")}
+          breadcrumbs={
+            <Breadcrumbs
+              locale={locale}
+              onDark
+              items={[
+                { name: tCrumbs("services"), href: "/", hash: "servicios" },
+                { name: t("title"), href: "/servicios/registro-de-marca" },
+              ]}
+            />
+          }
           actions={
             <>
               <CtaButton
@@ -49,7 +91,7 @@ export default function RegistroDeMarca() {
             </>
           }
         />
-        <TrademarkServices data={locale === "es" ? marcaData : marcaDataEng} />
+        <TrademarkServices data={data} />
         <FinalCTA />
       </div>
     </>
