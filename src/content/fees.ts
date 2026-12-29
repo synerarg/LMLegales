@@ -1,8 +1,9 @@
 // Honorarios publicados (documento LML v5, seccion 7; aprobados por Melisa Litvin el 18/12/2026).
-// Montos 2026 en pesos, sin IVA y sin tasas oficiales. Desde el 1/01/2027 suben 20 % (ver lib/pricing).
+// Montos 2026 en pesos, sin IVA y sin tasas oficiales. Desde el 1/01/2027 suben 20 %, salvo los que
+// tienen ars2027 propio (ver lib/pricing).
 // Residentes en Argentina: en pesos. Clientes del exterior: en USD.
 
-import { BRAND_FEE_2026, currentFee, fee2027, isFees2026 } from "@/lib/pricing"
+import { BRAND_FEE_2026, BRAND_FEE_2027, currentFee, fee2027, isFees2026 } from "@/lib/pricing"
 import { formatArs } from "@/lib/seo"
 
 type L = { es: string; en: string }
@@ -12,6 +13,10 @@ export type Fee = {
   name: L
   /** Honorario 2026 en ARS. */
   ars?: number
+  /** Honorario 2027 en ARS cuando no es el 2026 + 20 %. */
+  ars2027?: number
+  /** Alcance del servicio (que incluye y que no), debajo del nombre. */
+  note?: L
   /** Texto en lugar de un monto (por ejemplo "a cotizar"). */
   quote?: L
   /** Se suma la tasa oficial del organismo. */
@@ -35,6 +40,11 @@ export const FEE_GROUPS: { id: string; title: L; guide?: string; fees: Fee[] }[]
         id: "registro",
         name: { es: "Registro de marca", en: "Trademark registration" },
         ars: BRAND_FEE_2026,
+        ars2027: BRAND_FEE_2027,
+        note: {
+          es: "Nueva solicitud en Argentina. Incluye presentación, procuración ordinaria, título, avisos y custodia durante 10 años. No incluye contestación de vistas u observaciones ni negociación de oposiciones.",
+          en: "New application in Argentina. Includes filing, ordinary prosecution, certificate, notices and safekeeping for 10 years. Does not include responses to office actions or objections, or negotiation of oppositions.",
+        },
         plusOfficialFee: true,
         unit: { es: "por clase", en: "per class" },
       },
@@ -134,11 +144,17 @@ export const FEE_GROUPS: { id: string; title: L; guide?: string; fees: Fee[] }[]
   },
 ]
 
+/** Honorario vigente de un servicio a una fecha (undefined si se cotiza). */
+export function feeAmount(fee: Fee, now: Date = new Date()) {
+  return fee.ars === undefined ? undefined : currentFee(fee.ars, now, fee.ars2027)
+}
+
 /** "$300.000 + IVA por clase + tasa" listo para mostrar, con el honorario vigente a la fecha. */
 export function feeLabel(fee: Fee, locale: "es" | "en", now: Date = new Date()) {
   if (fee.quote) return fee.quote[locale]
-  if (fee.ars === undefined) return ""
-  const parts = [`${formatArs(currentFee(fee.ars, now), locale)} + ${locale === "es" ? "IVA" : "VAT"}`]
+  const amount = feeAmount(fee, now)
+  if (amount === undefined) return ""
+  const parts = [`${formatArs(amount, locale)} + ${locale === "es" ? "IVA" : "VAT"}`]
   if (fee.plusOfficialFee) parts.push(locale === "es" ? "tasa oficial" : "official fee")
   return parts.join(" + ") + (fee.unit ? ` ${fee.unit[locale]}` : "")
 }
@@ -146,16 +162,16 @@ export function feeLabel(fee: Fee, locale: "es" | "en", now: Date = new Date()) 
 /** Monto 2027 (solo mientras rige la promo 2026), para mostrar "desde el 1/01/2027". */
 export function fee2027Label(fee: Fee, locale: "es" | "en", now: Date = new Date()) {
   if (!isFees2026(now) || fee.ars === undefined) return undefined
-  return formatArs(fee2027(fee.ars), locale)
+  return formatArs(fee2027(fee.ars, fee.ars2027), locale)
 }
 
 /**
  * Honorario de registro por clase para textos: durante 2026 incluye el aviso de la suba
- * ("$300.000 (desde el 1/01/2027, $360.000)"); desde 2027, solo el monto vigente.
+ * ("$300.000 (desde el 1/01/2027, $450.000)"); desde 2027, solo el monto vigente.
  */
 export function brandFeeText(locale: "es" | "en", now: Date = new Date()) {
-  const current = formatArs(currentFee(BRAND_FEE_2026, now), locale)
+  const current = formatArs(currentFee(BRAND_FEE_2026, now, BRAND_FEE_2027), locale)
   if (!isFees2026(now)) return current
-  const next = formatArs(fee2027(BRAND_FEE_2026), locale)
+  const next = formatArs(BRAND_FEE_2027, locale)
   return locale === "es" ? `${current} (desde el 1/01/2027, ${next})` : `${current} (from 1/01/2027, ${next})`
 }

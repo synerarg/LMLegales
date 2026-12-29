@@ -271,7 +271,7 @@ const marcaData = [
     {
         icon: 'register',
         title: 'Registro de marca',
-        p: 'Asesoramiento, presentación ante el INPI y seguimiento.',
+        p: 'Presentación ante el INPI, procuración ordinaria, título, avisos y custodia durante 10 años.',
         // {fee}: honorario por clase vigente (src/lib/pricing.ts), cambia solo el 1/01/2027.
         fee: 'Desde {fee} + IVA y tasas',
     },
@@ -311,7 +311,7 @@ const marcaDataEng = [
     {
         icon: 'register',
         title: 'Trademark registration',
-        p: 'Advice, filing with the INPI (Argentine trademark office), and follow-up.',
+        p: 'Filing with the INPI (Argentine trademark office), ordinary prosecution, certificate, notices and safekeeping for 10 years.',
         fee: 'From {fee} + VAT and official fees',
     },
     {

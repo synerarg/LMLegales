@@ -2,8 +2,8 @@ import CtaButton from "@/components/inputs/Button"
 import FeeTable from "@/components/content/FeeTable"
 import PageShell from "@/components/content/PageShell"
 import JsonLd from "@/components/seo/JsonLd"
-import { FEE_GROUPS } from "@/content/fees"
-import { currentFee, isFees2026 } from "@/lib/pricing"
+import { FEE_GROUPS, feeAmount } from "@/content/fees"
+import { isFees2026 } from "@/lib/pricing"
 import { asLocale, buildMetadata, type LocalePageProps } from "@/lib/seo"
 import { feesServiceSchema } from "@/lib/structured-data"
 import { useTranslations } from "next-intl"
@@ -33,7 +33,7 @@ export default function FeesPage({ params }: LocalePageProps) {
           locale,
           "fees",
           t("feesTitle"),
-          priced.map((f) => ({ name: f.name[locale], price: currentFee(f.ars!) }))
+          priced.map((f) => ({ name: f.name[locale], price: feeAmount(f)! }))
         )}
       />
       <PageShell

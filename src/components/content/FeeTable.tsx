@@ -52,7 +52,12 @@ const FeeTable = ({
               <tbody>
                 {group.fees.map((fee) => (
                   <tr key={fee.id} className="border-b border-border-hairline align-top">
-                    <th scope="row" className="py-4 pr-4 font-normal text-fg-primary">{fee.name[locale]}</th>
+                    <th scope="row" className="py-4 pr-4 font-normal text-fg-primary">
+                      {fee.name[locale]}
+                      {fee.note && (
+                        <span className="block mt-1 text-sm text-fg-muted max-w-md">{fee.note[locale]}</span>
+                      )}
+                    </th>
                     <td className="py-4 pr-4 text-fg-secondary">{feeLabel(fee, locale)}</td>
                     {anyPromo && <td className="py-4 text-fg-secondary tabular-nums">{fee2027Label(fee, locale) ?? "—"}</td>}
                   </tr>

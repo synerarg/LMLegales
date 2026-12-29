@@ -4,9 +4,8 @@ import FeeTable from "@/components/content/FeeTable"
 import PageShell, { H2 } from "@/components/content/PageShell"
 import JsonLd from "@/components/seo/JsonLd"
 import { ALL_FAQ, faqAnswer } from "@/content/faq"
-import { FEE_GROUPS } from "@/content/fees"
+import { FEE_GROUPS, feeAmount } from "@/content/fees"
 import type { Guide } from "@/content/guides"
-import { currentFee } from "@/lib/pricing"
 import { type Locale, localePath } from "@/lib/seo"
 import { feesServiceSchema, howToSchema } from "@/lib/structured-data"
 import { Check } from "lucide-react"
@@ -40,7 +39,7 @@ const GuideTemplate = ({ guide, locale }: { guide: Guide; locale: Locale }) => {
             locale,
             guide.page,
             guide.title[locale],
-            pricedFees.map((f) => ({ name: f.name[locale], price: currentFee(f.ars!) }))
+            pricedFees.map((f) => ({ name: f.name[locale], price: feeAmount(f)! }))
           )}
         />
       )}
