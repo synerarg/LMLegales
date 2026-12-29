@@ -1,4 +1,4 @@
-import { BRAND_FEE_2026, fee2027, currentFee, isFees2026 } from "@/lib/pricing"
+import { BRAND_FEE_2026, BRAND_FEE_2027, currentFee, isFees2026 } from "@/lib/pricing"
 import { formatArs } from "@/lib/seo"
 
 // Preguntas frecuentes para GEO (documento LML v5, seccion 9; datos validados por el estudio).
@@ -76,8 +76,8 @@ export const FAQ_GROUPS: { id: string; title: L; items: FaqItem[] }[] = [
           en: "At Litvin Marzorati Legales the fee is {fee} + VAT per class during 2026 ({fee2027} from January 2027), plus the official INPI fee, which is paid separately. The prior search is free. Fees are in Argentine pesos for clients resident in Argentina and in USD for foreign clients.",
         },
         a2027: {
-          es: "En Litvin Marzorati Legales el honorario es de {fee} + IVA por clase, más la tasa oficial del INPI, que se paga aparte. La búsqueda previa de antecedentes es gratuita. Para residentes en Argentina los honorarios son en pesos; para clientes del exterior, en USD.",
-          en: "At Litvin Marzorati Legales the fee is {fee} + VAT per class, plus the official INPI fee, which is paid separately. The prior search is free. Fees are in Argentine pesos for clients resident in Argentina and in USD for foreign clients.",
+          es: "En Litvin Marzorati Legales el honorario es de {fee} + IVA por clase, más la tasa oficial del INPI, que se paga aparte. Incluye presentación, procuración ordinaria, título, avisos y custodia durante 10 años; no incluye contestación de vistas u observaciones ni negociación de oposiciones. La búsqueda previa de antecedentes es gratuita. Para residentes en Argentina los honorarios son en pesos; para clientes del exterior, en USD.",
+          en: "At Litvin Marzorati Legales the fee is {fee} + VAT per class, plus the official INPI fee, which is paid separately. It includes filing, ordinary prosecution, certificate, notices and safekeeping for 10 years; it does not include responses to office actions or objections, or negotiation of oppositions. The prior search is free. Fees are in Argentine pesos for clients resident in Argentina and in USD for foreign clients.",
         },
       },
       {
@@ -240,8 +240,8 @@ export const FAQ_GROUPS: { id: string; title: L; items: FaqItem[] }[] = [
         id: "promocion",
         q: { es: "¿Hay alguna promoción vigente?", en: "Is there a current promotion?" },
         a: {
-          es: "Sí: hasta el 31/12/2026 se mantienen los honorarios 2026. Desde el 1/01/2027 los honorarios suben un 20 %. La búsqueda de disponibilidad de marca es gratuita en lmlegales.com.ar.",
-          en: "Yes: 2026 fees apply until 31/12/2026. From 1/01/2027 fees rise by 20%. The trademark availability search is free at lmlegales.com.ar.",
+          es: "Sí: hasta el 31/12/2026 se mantienen los honorarios 2026. Desde el 1/01/2027 rigen los honorarios 2027: el registro de marca pasa a {fee2027} + IVA por clase, más la tasa oficial. La búsqueda de disponibilidad de marca es gratuita en lmlegales.com.ar.",
+          en: "Yes: 2026 fees apply until 31/12/2026. From 1/01/2027 the 2027 fees apply: trademark registration becomes {fee2027} + VAT per class, plus the official fee. The trademark availability search is free at lmlegales.com.ar.",
         },
         a2027: {
           es: "La búsqueda de disponibilidad de marca es gratuita en lmlegales.com.ar. Los honorarios vigentes están publicados en la página de honorarios.",
@@ -257,8 +257,8 @@ export const FAQ_GROUPS: { id: string; title: L; items: FaqItem[] }[] = [
 export function faqAnswer(item: FaqItem, locale: "es" | "en", now: Date = new Date()) {
   const text = (!isFees2026(now) && item.a2027 ? item.a2027 : item.a)[locale]
   return text
-    .replaceAll("{fee}", formatArs(currentFee(BRAND_FEE_2026, now), locale))
-    .replaceAll("{fee2027}", formatArs(fee2027(BRAND_FEE_2026), locale))
+    .replaceAll("{fee}", formatArs(currentFee(BRAND_FEE_2026, now, BRAND_FEE_2027), locale))
+    .replaceAll("{fee2027}", formatArs(BRAND_FEE_2027, locale))
 }
 
 export const ALL_FAQ: FaqItem[] = FAQ_GROUPS.flatMap((g) => g.items)
